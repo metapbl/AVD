@@ -171,3 +171,22 @@ def test_window_geometry_restored(tmp_path, monkeypatch):
     for w in (first, second):
         w.download_manager.shutdown()
         w.deleteLater()
+
+
+def test_item_buttons_share_one_width_across_states():
+    # 행마다 보이는 버튼이 달라도 버튼 열 폭이 같아야 진행 막대 길이가 맞는다
+    rows = []
+    for status in (DownloadStatus.DOWNLOADING, DownloadStatus.DONE, DownloadStatus.ERROR, DownloadStatus.WAITING):
+        w = _widget()
+        w.resize(700, 96)
+        w.update_status(status)
+        w.show()
+        rows.append(w)
+    QApplication.processEvents()
+    widths = {b.width() for w in rows for b in (w.btn_cancel, w.btn_detail, w.btn_open, w.btn_play, w.btn_remove)}
+    assert len(widths) == 1, widths
+    assert len({w.progress_bar.width() for w in rows}) == 1
+    longest = max(rows[0].btn_open.fontMetrics().horizontalAdvance(t) for t in ("폴더 열기", "재시도", "자세히", "취소", "재생"))
+    assert widths.pop() > longest  # 가장 긴 이름도 잘리지 않는다
+    for w in rows:
+        w.hide()

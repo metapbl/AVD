@@ -388,6 +388,23 @@ class DownloadItemWidget(QWidget):
         self.btn_play.setToolTip(translate("DownloadItemWidget", "기본 앱으로 재생"))
         self.btn_remove.setToolTip(translate("DownloadItemWidget", "목록에서 제거"))
         self.lbl_status.setText(self._status_text())
+        self._fit_buttons()
+
+    def _fit_buttons(self):
+        """버튼을 모두 가장 긴 이름에 맞춘 같은 폭으로 — 행마다 보이는 버튼이 달라도 진행 막대 길이가 같다."""
+        buttons = (self.btn_cancel, self.btn_detail, self.btn_open, self.btn_play, self.btn_remove)
+        names = [
+            translate("DownloadItemWidget", "취소"), translate("DownloadItemWidget", "재시도"),
+            translate("DownloadItemWidget", "자세히"), translate("DownloadItemWidget", "폴더 열기"),
+            translate("DownloadItemWidget", "재생"), self.btn_remove.text(),
+        ]
+        for b in buttons:
+            b.ensurePolished()  # 창 QSS 의 글자 크기·여백이 들어간 뒤에 잰다
+        fm = self.btn_open.fontMetrics()
+        padding = self.btn_open.sizeHint().width() - fm.horizontalAdvance(self.btn_open.text())
+        width = max(60, max(fm.horizontalAdvance(n) for n in names) + padding)
+        for b in buttons:
+            b.setFixedWidth(width)
 
     def _status_text(self) -> str:
         """상태 라벨. 진행률·병합 % 처럼 곧 다시 오는 값은 다음 신호가 채운다."""
@@ -482,6 +499,7 @@ class DownloadItemWidget(QWidget):
                 font-size: 8.25pt;
             }
         """))
+        self._fit_buttons()
 
     # ── 사적 포맷 헬퍼 ───────────────────────────────
 
