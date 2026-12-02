@@ -29,7 +29,7 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
 - [x] 3. 테스트를 테마 무관하게 — `tests/conftest.py`·색 hex 비교 테스트 (구조 변경, 지금 테마에서 통과)
   - 테스트 시작 때 `apply_theme` 도우미, `"#57b884"`·`TOKENS["dark"][...]` 같은 비교를 `theme.color("success2")` 등으로
   - 확인: 1.4.3 테마 그대로 전체 테스트 통과, `tests/` 에 테마 색 hex 없음(표본 썸네일 등 데이터 색은 그대로 두고 목록에 적음)
-  - 결과: 2026-12-02 — `tests/conftest.py` 에 세션 시작 때 `apply_theme(app, "light")` 고정 장치, 상태 색 비교(`test_user_feedback.py` 5곳·`test_theme.py` 3곳)를 `theme.color(이름)` 으로. 1.4.3 그대로 전체 444 통과. 남은 hex: `test_theme.py` 의 동시 다운로드 위험 구간 색 허용 목록(`#c9a227`·`#b03030`·`#e6b800`, 테마와 무관한 앱 데이터 색 — 그대로 둠). `TOKENS` 키·`resolve`·`icon_path` 를 보는 테마 자체 테스트는 1.4.3 전용이라 작업 4에서 바꿈
+  - 결과: 2026-12-02 — `tests/conftest.py` 에 세션 시작 때 `apply_theme(app, "light")` 고정 장치, 상태 색 비교(`test_user_feedback.py` 5곳·`test_theme.py` 3곳)를 `theme.color(이름)` 으로. 1.4.3 그대로 전체 444 통과. 남은 hex: `test_theme.py` 의 허용 목록(`#c9a227`·`#b03030`·`#e6b800`) — 스펙 리뷰에서 이 색들이 코드 어디에도 없는 원래부터 죽은 목록으로 확인됨(손대지 않음). `TOKENS` 키·`resolve`·`icon_path` 를 보는 테마 자체 테스트는 1.4.3 전용이라 작업 4에서 바꿈
 - [x] 4. Arche 2.0.2 적용 — `ui/theme.py`·`AVD.spec`·`assets/icons/` (after: 3)
   - 빈 임시 폴더에 1.4.3 을 생성해 지금 `ui/theme.py` 와 비교 → AVD 에서 직접 고친 곳이 있으면 창 QSS 로 옮김
   - 앱 루트에 `generate.py --theme ui/theme.py --force` (먼저 묻기). 테마 SVG 8개와 spec 의 테마 아이콘 줄 삭제, spec 에 `qsvg` 제외가 없는지 확인
@@ -52,9 +52,10 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
   2. 설정 > 접근성 > 대비 테마를 켜고 앱을 연 채: 대비 색으로 다시 칠해지고, 환경설정의 테마 라디오가 꺼지고 안내가 보임. 대비 테마를 바꾸면 재시작 없이 다시 칠함, 끄면 저장된 모드로 돌아옴 (PRD F6 인수 기준 3)
   3. MP3 받기 + 음량 정규화가 1.2.0 때처럼 된다 ("완료 · 음량 ±xdB")
   4. 지난 감사 반영 확인: 완료 ✓, 창 크기·위치 기억, 테마를 바꿔도 환경설정 입력값 유지
-- [ ] 8. Acceptance — PRD F5·F6·F16 인수 기준과 이번 결정(D092~D094) (after: 7)
+- [x] 8. Acceptance — PRD F5·F6·F16 인수 기준과 이번 결정(D092~D094) (after: 7)
   - 확인: 전체 테스트 통과 | 실기 7 통과
   - Spec review: 맥락 없는 서브에이전트에게 이 계획·PRD F5·F6·F16·`git diff b4a6b8f..` 를 주고 빠진 것·요청 없이 더한 것·잘못 구현한 것을 받음
+  - 결과: 2026-12-02 — 전체 441 통과, 실기 7 통과. 스펙 리뷰(맥락 없는 서브에이전트): 요구 대비 구현 결함 없음. 지적 3건 처리 — PRD·D094 의 테마 버전 2.0.2 → 2.0.3, PROGRESS 머리 갱신, 작업 3 결과의 허용 목록 설명 정정(원래부터 죽은 목록, 손대지 않음). 요청 밖 추가로 짚힌 것(화질 선택 창 다시 칠하기·스크린샷 플랫폼 변경)은 결과란에 이유 기록됨. 남은 것: venv SciPy 제거·APP_VERSION 은 작업 9
 - [ ] 9. v1.8.0 빌드·게시 — `utils/updater.py > APP_VERSION`, `docs/RELEASE.md` 절차 (after: 8)
   - 확인: 빌드에 SciPy 없음·테마 체크 표시 보임(빌드에서 비면 qsvg 누락), exe 실기(사람), 태그·Release
 
