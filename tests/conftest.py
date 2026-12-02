@@ -4,6 +4,16 @@ import gc
 import pytest
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _theme_applied():
+    # 테마는 적용하기 전에는 색이 없다 — 창을 만들기 전에 한 번 칠해 둔다 (D094)
+    from PySide6.QtWidgets import QApplication
+
+    from ui import theme
+
+    theme.apply_theme(QApplication.instance() or QApplication([]), "light")
+
+
 @pytest.fixture(autouse=True)
 def _no_translator_left():
     # 언어를 바꾼 테스트 뒤에 번역기·글꼴이 남으면 다른 테스트의 문구·크기가 바뀐다

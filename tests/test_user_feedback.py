@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 
 import ui.main_window as mw
 from models.download_item import DownloadItem, DownloadStatus
+from ui import theme
 from ui.download_item_widget import DownloadItemWidget
 from ui.main_window import MainWindow
 
@@ -90,14 +91,14 @@ def _widget():
 
 
 @pytest.mark.parametrize("status, color", [
-    (DownloadStatus.WAITING, "#9a9a9a"),
-    (DownloadStatus.CANCELLED, "#9a9a9a"),
-    (DownloadStatus.ERROR, "#e5636b"),
+    (DownloadStatus.WAITING, "muted"),
+    (DownloadStatus.CANCELLED, "muted"),
+    (DownloadStatus.ERROR, "danger"),
 ])
 def test_status_color(status, color):
     w = _widget()
     w.update_status(status)
-    assert color in w.lbl_status.styleSheet()
+    assert theme.color(color) in w.lbl_status.styleSheet()
 
 
 def test_active_status_returns_to_accent_color():
@@ -111,9 +112,9 @@ def test_done_with_gain_failure_uses_warning_color():
     w = _widget()
     w.update_normalize_failed("실패")
     w.update_status(DownloadStatus.DONE)
-    assert "#e0b050" in w.lbl_status_mark.styleSheet()
+    assert theme.color("warn") in w.lbl_status_mark.styleSheet()
     assert w.lbl_status_mark.text() == "⚠"
-    assert "#e0b050" not in w.lbl_status.styleSheet()
+    assert theme.color("text") in w.lbl_status.styleSheet()
 
 
 def test_done_color_only_on_mark():
@@ -121,8 +122,8 @@ def test_done_color_only_on_mark():
     w = _widget()
     w.update_status(DownloadStatus.DONE)
     assert w.lbl_status_mark.text() == "✓"
-    assert "#57b884" in w.lbl_status_mark.styleSheet()
-    assert "#57b884" not in w.lbl_status.styleSheet()
+    assert theme.color("success2") in w.lbl_status_mark.styleSheet()
+    assert theme.color("text") in w.lbl_status.styleSheet()
     w.update_status(DownloadStatus.ERROR)
     assert w.lbl_status_mark.isHidden()
 

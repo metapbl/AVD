@@ -26,9 +26,10 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
   - venv 에서 SciPy 제거(실행 전 확인)
   - 확인: `gaindb/` 와 본체 코드에 `scipy` import 없음, `docs/`·CHANGELOG 밖에 SciPy 언급 없음, SciPy 없는 venv 에서 전체 테스트 통과(음량 정규화 테스트 포함)
   - 결과: 2026-12-02 — requirements 에서 `scipy==1.18.1`, NOTICE 의 "numpy, scipy" → "numpy", THIRD_PARTY_LICENSES 의 scipy 절(922줄), README 6개의 SciPy 링크 삭제. numpy 의 `libscipy_openblas` 고지는 numpy 것이라 둠. 코드에 scipy import 없음. SciPy import 를 막은 상태(`sys.modules["scipy"]=None`)에서 전체 444 통과. venv 의 SciPy 실제 제거는 사용자 확인 대기(빌드 전 필요, 작업 9)
-- [ ] 3. 테스트를 테마 무관하게 — `tests/conftest.py`·색 hex 비교 테스트 (구조 변경, 지금 테마에서 통과)
+- [x] 3. 테스트를 테마 무관하게 — `tests/conftest.py`·색 hex 비교 테스트 (구조 변경, 지금 테마에서 통과)
   - 테스트 시작 때 `apply_theme` 도우미, `"#57b884"`·`TOKENS["dark"][...]` 같은 비교를 `theme.color("success2")` 등으로
   - 확인: 1.4.3 테마 그대로 전체 테스트 통과, `tests/` 에 테마 색 hex 없음(표본 썸네일 등 데이터 색은 그대로 두고 목록에 적음)
+  - 결과: 2026-12-02 — `tests/conftest.py` 에 세션 시작 때 `apply_theme(app, "light")` 고정 장치, 상태 색 비교(`test_user_feedback.py` 5곳·`test_theme.py` 3곳)를 `theme.color(이름)` 으로. 1.4.3 그대로 전체 444 통과. 남은 hex: `test_theme.py` 의 동시 다운로드 위험 구간 색 허용 목록(`#c9a227`·`#b03030`·`#e6b800`, 테마와 무관한 앱 데이터 색 — 그대로 둠). `TOKENS` 키·`resolve`·`icon_path` 를 보는 테마 자체 테스트는 1.4.3 전용이라 작업 4에서 바꿈
 - [ ] 4. Arche 2.0.2 적용 — `ui/theme.py`·`AVD.spec`·`assets/icons/` (after: 3)
   - 빈 임시 폴더에 1.4.3 을 생성해 지금 `ui/theme.py` 와 비교 → AVD 에서 직접 고친 곳이 있으면 창 QSS 로 옮김
   - 앱 루트에 `generate.py --theme ui/theme.py --force` (먼저 묻기). 테마 SVG 8개와 spec 의 테마 아이콘 줄 삭제, spec 에 `qsvg` 제외가 없는지 확인
