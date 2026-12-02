@@ -49,8 +49,11 @@ from gaindb.tag import (
     read_mp3gain_tags,
     change_gain_and_tag,
     remove_mp3gain_ape_tag,
+    _write_mp3gain_tag,
 )
-from gaindb.apply_gain import apply_track_gain, _apply_one_album_file
+from gaindb.apply_gain import (
+    apply_track_gain, _apply_one_album_file, _fill_track_info, max_no_clip_steps,
+)
 
 
 # 목표 음량 기준: 89 dB ReplayGain 레퍼런스.
@@ -200,21 +203,30 @@ def recompute_target(result: dict, target_db: float) -> dict:
 
 
 def shift_after_apply(result: dict, applied_steps: int) -> dict:
-    """게인 적용/undo 후 표시값을 갱신한다(재분석 없음)."""
+    """게인 적용/undo 후 표시값을 갱신한다(재분석 없음).
+
+    진폭(peak·curr_max_amp)은 아는 행이면 상태와 관계없이 옮긴다(원본 AlterDb, D109).
+    """
     updated = dict(result)
+
+    factor = 2.0 ** (applied_steps / 4.0)
+    peak = result.get("peak")
+    cma = result.get("curr_max_amp")
+    if peak is not None:
+        updated["peak"] = peak * factor
+        new_cma = updated["peak"] * 32768.0
+    elif cma is not None:
+        new_cma = float(cma) * factor
+    else:
+        new_cma = None
+    if new_cma is not None:
+        updated["curr_max_amp"] = round(new_cma)
 
     if result.get("status") != "ok" or result.get("track_db") is None:
         return updated
 
     new_track_db = result["track_db"] - applied_steps * DB_PER_STEP
     updated["track_db"] = new_track_db
-
-    cma = result.get("curr_max_amp")
-    if cma is not None:
-        new_cma = float(cma) * (2.0 ** (applied_steps / 4.0))
-        updated["curr_max_amp"] = round(new_cma)
-    else:
-        new_cma = None
 
     target_db = result.get("target_db", DEFAULT_TARGET_DB)
     disp = _compute_display(new_track_db, new_cma, target_db)
@@ -282,6 +294,64 @@ def undo_file_gain(path: str, use_id3: bool = False,
                         wrap=info.undo_wrap, save_timestamp=save_timestamp,
                         use_id3=use_id3)
     return {"status": "ok", "undo_steps": undo_left}
+
+
+def apply_file_constant_gain(path: str, steps: int, channel: int | None = None,
+                             use_id3: bool = False, save_timestamp: bool = False,
+                             should_cancel: Callable[[], bool] | None = None,
+                             on_progress: Callable[[float], None] | None = None,
+                             ) -> dict:
+    """분석 없이 정해진 스텝을 적용한다(파괴적). CLI `-g` / `-l` 과 같은 결과.
+
+    channel: None 이면 양 채널, 0 이면 왼쪽, 그 밖은 오른쪽(STEREO 전용, writer 가 검사).
+    원본 GUI Constant Gain 과 Max No-clip 적용이 이 경로를 쓴다.
+    """
+    if channel is None:
+        left = right = steps
+    elif channel == 0:
+        left, right = steps, 0
+    else:
+        left, right = 0, steps
+    info, file_tags = read_mp3gain_tags(path, use_id3)
+    change_gain_and_tag(path, left, right, info, file_tags,
+                        save_timestamp=save_timestamp, use_id3=use_id3,
+                        should_cancel=should_cancel, on_progress=on_progress)
+    return {"status": "ok", "steps": steps}
+
+
+def analyze_file_max_amp(path: str, use_id3: bool = False,
+                         save_timestamp: bool = False,
+                         should_cancel: Callable[[], bool] | None = None,
+                         on_progress: Callable[[float], None] | None = None,
+                         ) -> dict:
+    """음량 분석 없이 최대 진폭만 구한다. 한 곡에 CLI `-x` 를 실행한 것과 같다.
+
+    원본 GUI Max No-clip analysis(한 곡씩 mp3gain /x)처럼 진폭·min/max 만 태그에
+    기록하고 gain 값은 건드리지 않는다(D108). max_noclip_steps 는 클리핑 없는 최대 스텝.
+    """
+    peak = 0.0
+
+    def feed(left, right):
+        nonlocal peak
+        if left.size:
+            peak = max(peak, track_peak(left, right))
+
+    decode_pcm_streaming(path, on_chunk=feed,
+                         should_cancel=should_cancel, on_progress=on_progress)
+    min_gain, max_gain = scan_gain(path)
+    info, file_tags = read_mp3gain_tags(path, use_id3)
+    _fill_track_info(info, None, peak, min_gain, max_gain)
+    if info.dirty:
+        _write_mp3gain_tag(path, info, file_tags, save_timestamp=save_timestamp,
+                           use_id3=use_id3)
+    return {
+        "status": "ok",
+        "peak": peak,
+        "curr_max_amp": round(peak * 32768.0),
+        "min_gain": min_gain,
+        "max_gain": max_gain,
+        "max_noclip_steps": max_no_clip_steps(peak),
+    }
 
 
 def remove_file_tags(path: str, use_id3: bool = False,

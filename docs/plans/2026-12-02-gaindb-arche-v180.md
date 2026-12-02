@@ -18,9 +18,10 @@ Global constraints:
 Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadItemWidget`(상태 색 이름), `gaindb.api` 두 함수(`apply_file_track_gain`·`analyze_file`)
 
 ## Tasks
-- [ ] 1. GaindB 1.6.0 교체 — `gaindb/`
+- [x] 1. GaindB 1.6.0 교체 — `gaindb/`
   - 상류 `../GaindB` 태그 v1.6.0 의 `gaindb/*.py` 와 루트 `LICENSE`·`NOTICE`·`THIRD_PARTY_LICENSES` 를 그대로 복사 (v1.2.0 때와 같은 방식, 지금 사본은 v1.2.0 과 일치함을 확인했음)
   - 확인: 줄바꿈을 무시한 비교로 상류 v1.6.0 과 차이 없음, `__version__` 1.6.0, 전체 테스트·ruff 통과, 정보 창의 GaindB 버전 1.6.0
+  - 결과: 2026-12-02 — `*.py` 9개·LICENSE·NOTICE·THIRD_PARTY_LICENSES 가 상류 v1.6.0 과 일치(바뀐 파일은 6개). `__version__` 1.6.0, 정보 창은 `gaindb.__version__` 을 읽음. 전체 444 통과, ruff 통과. 생성한 -20dB 사인 MP3: 분석 65.3 → 적용 16스텝 → 89.4
 - [ ] 2. SciPy 제거 — `requirements.txt`·루트 `NOTICE`·`THIRD_PARTY_LICENSES`·README 6개 (after: 1)
   - venv 에서 SciPy 제거(실행 전 확인)
   - 확인: `gaindb/` 와 본체 코드에 `scipy` import 없음, `docs/`·CHANGELOG 밖에 SciPy 언급 없음, SciPy 없는 venv 에서 전체 테스트 통과(음량 정규화 테스트 포함)
