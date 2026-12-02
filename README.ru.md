@@ -160,7 +160,7 @@ venv\Scripts\python main.py
 - [PySide6](https://doc.qt.io/qtforpython-6/) (Qt for Python) — графический интерфейс
 - [requests](https://requests.readthedocs.io/) — миниатюры и проверка обновлений
 - [psutil](https://pypi.org/project/psutil/) — остановка дочерних процессов ffmpeg/Node при отмене
-- [numpy](https://numpy.org/) и [SciPy](https://scipy.org/) — анализ громкости в `gaindb`
+- [numpy](https://numpy.org/) — анализ громкости в `gaindb`
 - [GainDB](https://github.com/metapbl/GainDB) — нормализация громкости MP3, основанная на mp3gain
 
 ## Лицензия

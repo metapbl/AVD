@@ -45,7 +45,7 @@ distribution are in THIRD_PARTY_LICENSES.
   Public-domain / Unlicense. Used as a library for media extraction and
   download.
 
-- numpy, scipy
+- numpy
   Licensed under the BSD 3-Clause License. Used by the bundled gaindb
   subpackage for ReplayGain loudness analysis.
 

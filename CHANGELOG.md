@@ -25,6 +25,7 @@
 
 ## 2026-12-02
 
+- **`chore(deps)`**: SciPy 제거 — GaindB 1.5 부터 numpy 만 쓴다. requirements·NOTICE·THIRD_PARTY_LICENSES·README 6개. **(D093)**
 - **`chore(gaindb)`**: 벤더링본을 GaindB 1.6.0 으로 갱신 — 상류 그대로. AVD 가 쓰는 `apply_file_track_gain`·`analyze_file` 은 바뀌지 않음. **(D093)**
 
 ## 2026-11-24

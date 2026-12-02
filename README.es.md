@@ -160,7 +160,7 @@ Este software se ofrece "tal cual", **sin ninguna garantía**, incluidas las gar
 - [PySide6](https://doc.qt.io/qtforpython-6/) (Qt for Python) — la interfaz gráfica
 - [requests](https://requests.readthedocs.io/) — miniaturas y comprobación de actualizaciones
 - [psutil](https://pypi.org/project/psutil/) — detener los procesos hijos de ffmpeg/Node al cancelar
-- [numpy](https://numpy.org/) y [SciPy](https://scipy.org/) — análisis del volumen en `gaindb`
+- [numpy](https://numpy.org/) — análisis del volumen en `gaindb`
 - [GainDB](https://github.com/metapbl/GainDB) — normalización del volumen MP3, derivada de mp3gain
 
 ## Licencia

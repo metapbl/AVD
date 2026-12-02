@@ -160,7 +160,7 @@ cookies.txt の作り方（Chrome、Edge）：
 - [PySide6](https://doc.qt.io/qtforpython-6/)（Qt for Python）— GUI
 - [requests](https://requests.readthedocs.io/) — サムネイルと更新確認
 - [psutil](https://pypi.org/project/psutil/) — キャンセル時の ffmpeg/Node 子プロセスの停止
-- [numpy](https://numpy.org/) と [SciPy](https://scipy.org/) — `gaindb` の音量分析
+- [numpy](https://numpy.org/) — `gaindb` の音量分析
 - [GainDB](https://github.com/metapbl/GainDB) — mp3gain から派生した MP3 音量の正規化
 
 ## ライセンス

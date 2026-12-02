@@ -160,7 +160,7 @@ venv\Scripts\python main.py
 - [PySide6](https://doc.qt.io/qtforpython-6/)（Qt for Python）——图形界面
 - [requests](https://requests.readthedocs.io/)——缩略图和更新检查
 - [psutil](https://pypi.org/project/psutil/)——取消时结束 ffmpeg/Node 子进程
-- [numpy](https://numpy.org/) 和 [SciPy](https://scipy.org/)——`gaindb` 中的音量分析
+- [numpy](https://numpy.org/)——`gaindb` 中的音量分析
 - [GainDB](https://github.com/metapbl/GainDB)——源自 mp3gain 的 MP3 音量标准化
 
 ## 许可证
