@@ -1,11 +1,11 @@
 # PROGRESS — AV_Downloader (AVD)
 
 ## 상태
-- 단계: 8 구현 · 서른세 번째 계획 `docs/plans/2026-12-02-gaindb-arche-v180.md` active (PRD 변경 D092~D094 승인 2026-12-02)
-- 갱신: 2026-12-02 · 미릴리스(v1.8.0 예정): GaindB 1.6.0·SciPy 제거(D093), Arche Light/Dark 2.0.3·고대비에서 테마 선택 끄기(D094), README macOS 소스 실행만(D092), 2026-11-24 주 화면 감사 7건·환경설정 입력값 유지·지연 호출 수정. 직전: v1.7.2 게시(태그 `da45531`, Latest). OPEN 미결 0
+- 단계: 7 계획 대기 · 서른세 번째 계획 `docs/plans/2026-12-02-gaindb-arche-v180.md` done
+- 갱신: 2026-12-02 · v1.8.0 게시(태그 `5131c3e`, Latest): Arche Light/Dark 2.0.3·고대비(D094), GaindB 1.6.0·SciPy 제거로 zip 108→74MB(D093), README macOS 소스 실행만(D092), 주 화면 감사 7건·"폴더 열기"·버튼 폭 정렬·음량 설명 글 9pt·환경설정 입력값 유지·화질 선택 창 테마 따름. 미릴리스 변경 없음. OPEN 미결 0
 
 ## 다음 할 일
-1. 서른세 번째 계획 작업 9 — v1.8.0 빌드·게시 (빌드 전 venv 에서 SciPy 제거, 사용자 확인). 작업 1~8 완료
+1. (없음) 정해진 다음 작업 없음. 열린 문제: 글자 크기가 Windows 텍스트 크기 설정을 따르지 않음(앱 글꼴 10pt·QSS pt 고정, Designarche 기준 should-fix)
 
 ## 미해결
 - (정보) 환경설정: 옛 설정 파일에 범위 밖 값이 있으면 열자마자 "적용" 이 켜짐(누르면 고친 값 저장, 해 없음) — 단서: `ui/preferences_dialog.py > _update_apply`

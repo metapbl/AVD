@@ -1,5 +1,5 @@
 # 서른세 번째 계획 — GaindB 1.6.0·SciPy 제거, Arche 테마·고대비, macOS 안내·v1.8.0
-Status: active | Started: 2026-12-02 | Source: PRD 변경 2026-12-02 (D092~D094, Q103~Q105), PRD F5·F6·F16
+Status: done (2026-12-02) | Started: 2026-12-02 | Source: PRD 변경 2026-12-02 (D092~D094, Q103~Q105), PRD F5·F6·F16
 
 Goal: 벤더링 GaindB 를 1.6.0 으로 올리고 SciPy 를 의존에서 뺀다. 화면 테마를 Arche Light/Dark 2.0.2 로 바꿔 색을 OS 팔레트에서 읽고 Windows 고대비를 따르며, 고대비일 때는 테마 선택을 끈다. README 의 macOS 안내를 "소스 실행만, 실기 미확인" 으로 고친다. 끝나면 v1.8.0 으로 배포한다.
 Structure:
@@ -56,10 +56,11 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
   - 확인: 전체 테스트 통과 | 실기 7 통과
   - Spec review: 맥락 없는 서브에이전트에게 이 계획·PRD F5·F6·F16·`git diff b4a6b8f..` 를 주고 빠진 것·요청 없이 더한 것·잘못 구현한 것을 받음
   - 결과: 2026-12-02 — 전체 441 통과, 실기 7 통과. 스펙 리뷰(맥락 없는 서브에이전트): 요구 대비 구현 결함 없음. 지적 3건 처리 — PRD·D094 의 테마 버전 2.0.2 → 2.0.3, PROGRESS 머리 갱신, 작업 3 결과의 허용 목록 설명 정정(원래부터 죽은 목록, 손대지 않음). 요청 밖 추가로 짚힌 것(화질 선택 창 다시 칠하기·스크린샷 플랫폼 변경)은 결과란에 이유 기록됨. 남은 것: venv SciPy 제거·APP_VERSION 은 작업 9
-- [ ] 9. v1.8.0 빌드·게시 — `utils/updater.py > APP_VERSION`, `docs/RELEASE.md` 절차 (after: 8)
+- [x] 9. v1.8.0 빌드·게시 — `utils/updater.py > APP_VERSION`, `docs/RELEASE.md` 절차 (after: 8)
   - 확인: 빌드에 SciPy 없음·테마 체크 표시 보임(빌드에서 비면 qsvg 누락), exe 실기(사람), 태그·Release
   - 빌드: 2026-12-02 — venv SciPy 제거(사용자 승인), `chore(release): v1.8.0` 5b16168. pip-audit yt-dlp 핀 9건만(기록, D002), venv yt-dlp 2026.11.23 = PyPI 최신. win64 73,933,351 B(v1.7.1 107,898,245 B 에서 줄어듦)·src 992,445 B. `_internal` 에 scipy 없음, qsvg 플러그인 있음, assets/icons 는 앱 아이콘만, gaindb 1.6.0, 번들 yt-dlp 2026.11.23, .qm 5개. `%USERPROFILE%\AVD-test-1.8.0` 에 풂. exe 실기 대기
   - 첫 빌드 exe 실기: 2026-12-02 사용자 "모두 예"(6항목) + 의견 2건 → 게시 전에 반영: "열기" → "폴더 열기"(시안 비교 뒤 사용자 선택), 음량 설명 글 10px → 9pt, 항목 버튼 여백 4 → 8px(80dc602), 항목 버튼을 모든 행에서 같은 폭(f3450c8, 스크린샷에서 발견·사용자 승인). 스크린샷 v4. 태그는 마지막 커밋에 단다
+  - 게시: 2026-12-02 — 다시 빌드(win64 73,934,912 B·src 993,779 B, scipy 없음), exe 재확인 사용자 "모두 예"(4항목). 태그 `v1.8.0` = `5131c3e`, main push(6587f86..5131c3e), Qt 링크 200, Release Latest·자산 크기 로컬과 같음 — https://github.com/metapbl/AVD/releases/tag/v1.8.0
 
 ## Self-review
 - PRD features missing: 없음 — D092(README 문구, 작업 6), D093(작업 1·2), D094(작업 3·4·5, 실기 7)
