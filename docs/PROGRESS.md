@@ -19,7 +19,7 @@
 - (정보) `language` 설정 키는 쓰지 않는다 — 화면 언어는 `ui_language`(D084). 예전 설정 파일의 `theme` 키는 무시된다 (D065) — 단서: `utils/config_manager.py > DEFAULT_CONFIG`
 
 ## 확인 대기 (사람만 확인 가능)
-- macOS 소스 실행 (F16) — `docs/plans/2026-11-18-macos-source-run.md` 작업 4 (2026-11-18 실기기 없어 보류). 기대 결과: 📂 → Finder 에서 파일 선택된 채 열림, 한글 UI 가 Apple SD Gothic Neo
+- macOS 소스 실행 (F16) — `docs/plans/2026-11-18-macos-source-run.md` 작업 4 (2026-11-18 실기기 없어 보류). 기대 결과: "폴더 열기" → Finder 에서 파일 선택된 채 열림, 한글 UI 가 Apple SD Gothic Neo
 - `docs/VERIFY_2026-07-09.md` 미확인 번호: 1-C(선택), 2-C 수동 재시도 버튼, 2-D 비공개 영상 — 기대 결과: 절차서대로
 <!-- head:end — 이 줄 위(40줄 이내)만 자동 주입된다. 갱신은 이 위만 고친다. -->
 
@@ -63,3 +63,5 @@
 - 2026-11-23 GaindB 1.2.0 벤더링 (35ecaa5), v1.7.0 릴리스 (3b5efd0, 태그 3b5efd0)
 - 2026-11-23 환경설정 왼쪽 목록+페이지 D090 (36f65f3), 확인·취소·적용 D091 (8955a1a), 실기 수정 T36·T37 (c0595ec, b4ffb41), v1.7.1 (a6f32ae)
 - 2026-11-23 닫은 환경설정 창 누수 수정 (22db40c), v1.7.2 (da45531), 서른두 번째 계획 done
+- 2026-11-24 designarche 주 화면 감사 7건 (f33efa0), 테스트 yt-dlp 업데이트 확인 끄기 (0b23dac), 환경설정 다시 그릴 때 입력값 유지 (d57edd8), 지연 호출 타이머를 객체 수명에 묶음 (6587f86), 비공개 취약점 제보 켬
+- 2026-12-02 PRD 변경 D092~D094 (b4a6b8f), 서른세 번째 계획: GaindB 1.6.0 (ee2fcbc), SciPy 제거 (bab0448), Arche 2.0.2→2.0.3·고대비 (cc6b7c4, 1edfcda, 402d0ab), "폴더 열기"·버튼 폭 정렬 (80dc602, f3450c8), v1.8.0 (5b16168, 태그 5131c3e), 계획 done (16daa7e)
