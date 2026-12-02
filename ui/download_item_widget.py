@@ -382,7 +382,7 @@ class DownloadItemWidget(QWidget):
                                 else translate("DownloadItemWidget", "취소"))
         self.btn_detail.setText(translate("DownloadItemWidget", "자세히"))
         self.btn_detail.setToolTip(translate("DownloadItemWidget", "오류 원인과 원문 보기"))
-        self.btn_open.setText(translate("DownloadItemWidget", "열기"))
+        self.btn_open.setText(translate("DownloadItemWidget", "폴더 열기"))
         self.btn_open.setToolTip(translate("DownloadItemWidget", "저장 폴더에서 파일 보기"))
         self.btn_play.setText(translate("DownloadItemWidget", "재생"))
         self.btn_play.setToolTip(translate("DownloadItemWidget", "기본 앱으로 재생"))
@@ -462,23 +462,23 @@ class DownloadItemWidget(QWidget):
             }
             QPushButton#btnCancel {
                 border-radius: 4px;
-                padding: 4px;
+                padding: 4px 8px;
                 font-size: 8.25pt;
             }
             /* 열기·재생은 공통 윤곽형 — 항목마다 채운 색 버튼이 둘씩 붙으면 목록이 색으로 덮인다 */
             QPushButton#btnOpen, QPushButton#btnPlay {
                 border-radius: 4px;
-                padding: 4px;
+                padding: 4px 8px;
                 font-size: 8.25pt;
             }
             QPushButton#btnDetail {
                 border-radius: 4px;
-                padding: 4px;
+                padding: 4px 8px;
                 font-size: 8.25pt;
             }
             QPushButton#btnRemove {
                 border-radius: 4px;
-                padding: 4px;
+                padding: 4px 8px;
                 font-size: 8.25pt;
             }
         """))
@@ -711,7 +711,7 @@ class DownloadItemWidget(QWidget):
         - WAITING   : 취소·열기 모두 숨김. ✕ 만 노출 — 큐 대기 중에는 취소할
                       워커가 없으므로 "취소" 버튼은 거짓말이 된다. 큐에서 빼는
                       동작은 ✕ 단일 경로로 통일.
-        - DONE      : 취소/재시도 숨김, "열기"·"재생" 노출 (재생은 DONE 에서만)
+        - DONE      : 취소/재시도 숨김, "폴더 열기"·"재생" 노출 (재생은 DONE 에서만)
         - ERROR     : "재시도" 라벨, 가시
         - CANCELLED : "재시도" 라벨, 가시 (사용자 취소도 재시도 가능)
         - 그 외(FETCHING/DOWNLOADING/MERGING) : "취소" 라벨로 복원

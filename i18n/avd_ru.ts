@@ -86,8 +86,8 @@
         <translation>Показать причину и исходный текст ошибки</translation>
     </message>
     <message>
-        <source>열기</source>
-        <translation>Открыть</translation>
+        <source>폴더 열기</source>
+        <translation>Открыть папку</translation>
     </message>
     <message>
         <source>저장 폴더에서 파일 보기</source>

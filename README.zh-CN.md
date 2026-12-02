@@ -40,12 +40,12 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 <table>
   <tr><th>浅色</th><th>深色</th></tr>
   <tr>
-    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (浅色)" src="docs/images/main-light-v3.png"></td>
-    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (深色)" src="docs/images/main-dark-v3.png"></td>
+    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (浅色)" src="docs/images/main-light-v4.png"></td>
+    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (深色)" src="docs/images/main-dark-v4.png"></td>
   </tr>
   <tr>
-    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (浅色)" src="docs/images/format-light-v3.png"></td>
-    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (深色)" src="docs/images/format-dark-v3.png"></td>
+    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (浅色)" src="docs/images/format-light-v4.png"></td>
+    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (深色)" src="docs/images/format-dark-v4.png"></td>
   </tr>
 </table>
 
@@ -85,7 +85,7 @@ venv\Scripts\python -m pip install -r requirements.txt
 venv\Scripts\python main.py
 ```
 
-会打开一个标题为 **AV Downloader** 加版本号的窗口，界面使用系统语言，列表为空并提示如何添加链接。复制一个视频链接，在窗口中按 **Ctrl+V**，选择画质后按 **下载**。文件保存到 `Downloads` 文件夹；完成后点击 **打开** 即可查看。
+会打开一个标题为 **AV Downloader** 加版本号的窗口，界面使用系统语言，列表为空并提示如何添加链接。复制一个视频链接，在窗口中按 **Ctrl+V**，选择画质后按 **下载**。文件保存到 `Downloads` 文件夹；完成后点击 **打开文件夹** 即可查看。
 
 ## 使用方法
 

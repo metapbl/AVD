@@ -802,11 +802,11 @@ class PreferencesDialog(QDialog):
             /* 게인 범위 안내 라벨 */
             QLabel#gainHint {
                 color: @muted;
-                font-size: 10px;
+                font-size: 9pt;
             }
             QLabel#gainClipNote {
                 color: @warn;
-                font-size: 10px;
+                font-size: 9pt;
             }
 
             QPushButton#btnBrowse {

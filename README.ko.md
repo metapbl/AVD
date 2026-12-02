@@ -40,12 +40,12 @@ AV Downloader 는 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 를 창 하나로 �
 <table>
   <tr><th>라이트</th><th>다크</th></tr>
   <tr>
-    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (라이트)" src="docs/images/main-light-v3.png"></td>
-    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (다크)" src="docs/images/main-dark-v3.png"></td>
+    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (라이트)" src="docs/images/main-light-v4.png"></td>
+    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (다크)" src="docs/images/main-dark-v4.png"></td>
   </tr>
   <tr>
-    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (라이트)" src="docs/images/format-light-v3.png"></td>
-    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (다크)" src="docs/images/format-dark-v3.png"></td>
+    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (라이트)" src="docs/images/format-light-v4.png"></td>
+    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (다크)" src="docs/images/format-dark-v4.png"></td>
   </tr>
 </table>
 
@@ -85,7 +85,7 @@ venv\Scripts\python -m pip install -r requirements.txt
 venv\Scripts\python main.py
 ```
 
-**AV Downloader** 와 버전이 제목인 창이 시스템 언어로 열리고, 빈 목록에 링크 추가 안내가 보입니다. 영상 링크를 복사해 창에서 **Ctrl+V** 를 누르고, 화질을 고른 뒤 **다운로드** 를 누릅니다. 파일은 `다운로드` 폴더에 저장되고, 끝나면 **열기** 로 볼 수 있습니다.
+**AV Downloader** 와 버전이 제목인 창이 시스템 언어로 열리고, 빈 목록에 링크 추가 안내가 보입니다. 영상 링크를 복사해 창에서 **Ctrl+V** 를 누르고, 화질을 고른 뒤 **다운로드** 를 누릅니다. 파일은 `다운로드` 폴더에 저장되고, 끝나면 **폴더 열기** 로 볼 수 있습니다.
 
 ## 사용법
 

@@ -86,8 +86,8 @@ Los avisos de los componentes incluidos están en el archivo THIRD_PARTY_LICENSE
         <translation>Ver la causa y el error original</translation>
     </message>
     <message>
-        <source>열기</source>
-        <translation>Abrir</translation>
+        <source>폴더 열기</source>
+        <translation>Abrir carpeta</translation>
     </message>
     <message>
         <source>저장 폴더에서 파일 보기</source>

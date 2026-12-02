@@ -17,7 +17,7 @@ from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication
 
 OUT = ROOT / "docs" / "images"
-VERSION = "v3"
+VERSION = "v4"
 
 
 def _thumbnail(top: str, bottom: str) -> bytes:

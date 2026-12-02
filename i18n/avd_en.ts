@@ -86,8 +86,8 @@ Notices for bundled components are in the THIRD_PARTY_LICENSES file.</translatio
         <translation>Show the cause and the original error</translation>
     </message>
     <message>
-        <source>열기</source>
-        <translation>Open</translation>
+        <source>폴더 열기</source>
+        <translation>Open folder</translation>
     </message>
     <message>
         <source>저장 폴더에서 파일 보기</source>

@@ -38,12 +38,12 @@ AV Downloader is a desktop app (PySide6) that puts [yt-dlp](https://github.com/y
 <table>
   <tr><th>Light</th><th>Dark</th></tr>
   <tr>
-    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Light)" src="docs/images/main-light-v3.png"></td>
-    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Dark)" src="docs/images/main-dark-v3.png"></td>
+    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Light)" src="docs/images/main-light-v4.png"></td>
+    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Dark)" src="docs/images/main-dark-v4.png"></td>
   </tr>
   <tr>
-    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Light)" src="docs/images/format-light-v3.png"></td>
-    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Dark)" src="docs/images/format-dark-v3.png"></td>
+    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Light)" src="docs/images/format-light-v4.png"></td>
+    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Dark)" src="docs/images/format-dark-v4.png"></td>
   </tr>
 </table>
 
@@ -83,7 +83,7 @@ This creates a virtual environment and installs the app's packages into it. On m
 venv\Scripts\python main.py
 ```
 
-A window titled **AV Downloader** and its version opens, in your system language, with an empty list and a hint for adding links. Copy a video link, press **Ctrl+V** in the window, choose a quality and press **Download**. The file goes to your `Downloads` folder; **Open** shows it when it is done.
+A window titled **AV Downloader** and its version opens, in your system language, with an empty list and a hint for adding links. Copy a video link, press **Ctrl+V** in the window, choose a quality and press **Download**. The file goes to your `Downloads` folder; **Open folder** shows it when it is done.
 
 ## Usage
 

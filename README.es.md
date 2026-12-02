@@ -40,12 +40,12 @@ AV Downloader es una aplicación de escritorio (PySide6) que pone [yt-dlp](https
 <table>
   <tr><th>Claro</th><th>Oscuro</th></tr>
   <tr>
-    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Claro)" src="docs/images/main-light-v3.png"></td>
-    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Oscuro)" src="docs/images/main-dark-v3.png"></td>
+    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Claro)" src="docs/images/main-light-v4.png"></td>
+    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Oscuro)" src="docs/images/main-dark-v4.png"></td>
   </tr>
   <tr>
-    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Claro)" src="docs/images/format-light-v3.png"></td>
-    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Oscuro)" src="docs/images/format-dark-v3.png"></td>
+    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Claro)" src="docs/images/format-light-v4.png"></td>
+    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Oscuro)" src="docs/images/format-dark-v4.png"></td>
   </tr>
 </table>
 
@@ -85,7 +85,7 @@ Esto crea un entorno virtual e instala en él los paquetes de la aplicación. En
 venv\Scripts\python main.py
 ```
 
-Se abre una ventana titulada **AV Downloader** con su versión, en el idioma de tu sistema, con una lista vacía y una indicación para añadir enlaces. Copia el enlace de un vídeo, pulsa **Ctrl+V** en la ventana, elige una calidad y pulsa **Descargar**. El archivo se guarda en tu carpeta `Downloads`; cuando termina, **Abrir** lo muestra.
+Se abre una ventana titulada **AV Downloader** con su versión, en el idioma de tu sistema, con una lista vacía y una indicación para añadir enlaces. Copia el enlace de un vídeo, pulsa **Ctrl+V** en la ventana, elige una calidad y pulsa **Descargar**. El archivo se guarda en tu carpeta `Downloads`; cuando termina, **Abrir carpeta** lo muestra.
 
 ## Uso
 
