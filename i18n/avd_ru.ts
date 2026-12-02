@@ -822,6 +822,10 @@
         <translation>Светлая</translation>
     </message>
     <message>
+        <source>고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요.</source>
+        <translation>Включена высокая контрастность. Измените это в параметрах системы.</translation>
+    </message>
+    <message>
         <source>일반</source>
         <translation>Общие</translation>
     </message>

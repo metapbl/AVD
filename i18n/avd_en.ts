@@ -822,6 +822,10 @@ Evening out the volume across tracks means less adjusting the volume during play
         <translation>Light</translation>
     </message>
     <message>
+        <source>고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요.</source>
+        <translation>High contrast is on. Change it in system settings.</translation>
+    </message>
+    <message>
         <source>일반</source>
         <translation>General</translation>
     </message>

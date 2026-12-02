@@ -431,16 +431,27 @@ class PreferencesDialog(QDialog):
         # ── 화면 테마 그룹 (D065) ──
         grp_theme = QGroupBox(translate("PreferencesDialog", "화면 테마"))
         grp_theme.setObjectName("settingsGroup")
-        theme_layout = QHBoxLayout(grp_theme)
+        theme_box = QVBoxLayout(grp_theme)
+        theme_layout = QHBoxLayout()
         theme_layout.setSpacing(16)
         self._theme_radios = {
             "system": QRadioButton(translate("PreferencesDialog", "Windows 설정 따르기")),
             "dark": QRadioButton(translate("PreferencesDialog", "다크")),
             "light": QRadioButton(translate("PreferencesDialog", "라이트")),
         }
+        # 고대비에서는 OS 색이 저장된 모드보다 먼저라 고를 수 없게 하고 이유를 보인다 (D094).
+        # 고대비를 켜고 끄면 테마가 알리고 이 창은 통째로 다시 그려진다(_schedule_rebuild)
+        contrast = theme.high_contrast()
         for radio in self._theme_radios.values():
+            radio.setEnabled(not contrast)
             theme_layout.addWidget(radio)
         theme_layout.addStretch()
+        theme_box.addLayout(theme_layout)
+        self.lbl_contrast_note = QLabel(translate("PreferencesDialog", "고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요."))
+        self.lbl_contrast_note.setObjectName("gainHint")
+        self.lbl_contrast_note.setWordWrap(True)
+        self.lbl_contrast_note.setVisible(contrast)
+        theme_box.addWidget(self.lbl_contrast_note)
         general.addWidget(grp_theme)
         general.addWidget(grp_update)
 

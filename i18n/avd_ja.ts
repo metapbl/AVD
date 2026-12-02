@@ -822,6 +822,10 @@
         <translation>ライト</translation>
     </message>
     <message>
+        <source>고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요.</source>
+        <translation>ハイコントラストがオンです。システム設定で変更してください。</translation>
+    </message>
+    <message>
         <source>일반</source>
         <translation>一般</translation>
     </message>

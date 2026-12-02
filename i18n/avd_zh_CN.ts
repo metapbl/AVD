@@ -822,6 +822,10 @@
         <translation>浅色</translation>
     </message>
     <message>
+        <source>고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요.</source>
+        <translation>高对比度已开启。请在系统设置中更改。</translation>
+    </message>
+    <message>
         <source>일반</source>
         <translation>常规</translation>
     </message>

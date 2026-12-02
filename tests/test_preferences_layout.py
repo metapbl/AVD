@@ -217,3 +217,36 @@ def test_rebuild_scheduled_then_window_deleted_does_nothing(app, monkeypatch):
     shiboken6.delete(dlg)
     app.processEvents()
     assert errors == []
+
+
+def test_high_contrast_disables_theme_choice(app, monkeypatch):
+    # PRD F6 — 고대비에서는 OS 색이 먼저라 테마 선택을 끄고 이유를 보인다 (D094)
+    from ui import theme
+
+    monkeypatch.setattr(theme, "high_contrast", lambda: True)
+    dlg = _shown(app)
+    assert not any(r.isEnabled() for r in dlg._theme_radios.values())
+    assert dlg.lbl_contrast_note.isVisible()
+    assert dlg.lbl_contrast_note.text() == "고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요."
+
+
+def test_theme_choice_enabled_without_high_contrast(app, monkeypatch):
+    from ui import theme
+
+    monkeypatch.setattr(theme, "high_contrast", lambda: False)
+    dlg = _shown(app)
+    assert all(r.isEnabled() for r in dlg._theme_radios.values())
+    assert dlg.lbl_contrast_note.isHidden()
+
+
+def test_high_contrast_turned_on_while_open(app, monkeypatch):
+    from ui import theme
+
+    monkeypatch.setattr(theme, "high_contrast", lambda: False)
+    dlg = _shown(app)
+    monkeypatch.setattr(theme, "high_contrast", lambda: True)
+    theme.notifier.changed.emit()  # OS 가 고대비를 켜면 테마가 다시 칠하며 알린다
+    for _ in range(3):
+        app.processEvents()
+    assert not any(r.isEnabled() for r in dlg._theme_radios.values())
+    assert dlg.lbl_contrast_note.isVisible()

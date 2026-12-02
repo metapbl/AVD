@@ -35,10 +35,11 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
   - 앱 루트에 `generate.py --theme ui/theme.py --force` (먼저 묻기). 테마 SVG 8개와 spec 의 테마 아이콘 줄 삭제, spec 에 `qsvg` 제외가 없는지 확인
   - 확인: `python -c "from ui import theme; print(sorted(theme.TOKENS))"` → `['danger', 'success', 'success2', 'warn']`, 색 검색 정규식(pyside6-theme.md 3단계)으로 남은 hex 가 '그대로 둠' 목록뿐, 콘솔에 `Could not parse stylesheet` 없음, 전체 테스트·ruff 통과 | 다크·라이트 스크린샷 확인
   - 결과: 2026-12-02 — 1.4.3 생성기로 다시 만든 것과 지금 `ui/theme.py`·SVG 8개가 같아 옮길 직접 수정 없음. 2.0.2 생성(--force, 사용자 승인), SVG 8개·spec 줄 삭제(qsvg 제외 없음). `sorted(TOKENS)` → ['danger','success','success2','warn']. 테마 테스트를 2.0 에 맞춤(`@이름` 이 모두 있음, 아이콘 실행 중 생성, 고정 모드의 밝기, 전환 알림), 자식 프로세스 테스트에도 apply_theme. 스크린샷에서 둘 발견해 고침: (1) 2.0 은 base(입력칸)·surface(창) 밝기 관계가 1.4.3 과 반대라 목록 바탕을 @surface·카드를 @base·썸네일 바탕을 @surface 로 바꿔 예전 모습 유지 (2) 화질 선택 창이 테마 변경에 다시 칠하지 않던 기존 결함 — notifier 연결, 구분선 색을 창 QSS 로. 이 기기 색 대비: 다크·라이트 모두 text·muted·accent·danger·success2·warn·ext 가 base 위 4.5:1 이상(최저 다크 accent 4.58). 색 검색 남은 값: 스크린샷 표본 썸네일 그라데이션(데이터 색)뿐. 전체 438 통과, ruff 통과
-- [ ] 5. 고대비에서 테마 선택 끄기 — `ui/preferences_dialog.py` (after: 4)
+- [x] 5. 고대비에서 테마 선택 끄기 — `ui/preferences_dialog.py` (after: 4)
   - 테스트 먼저: `theme.high_contrast()` 가 참이면 라디오 셋이 꺼지고 안내 "고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요." 가 보임, 거짓이면 라디오 켜짐·안내 숨김, `notifier.changed` 에 따라 바뀜 (PRD F6 인수 기준 1·2)
   - 번역 갱신, 새 문구 5개 언어
   - 확인: 테스트 빨강 → 초록, 전체·ruff 통과
+  - 결과: 2026-12-02 — 테스트 3개(고대비 켬·끔·연 채 켜짐) 빨강 → 초록. 창을 만들 때 `theme.high_contrast()` 로 라디오를 끄고 안내를 보이며, 고대비가 바뀌면 테마의 알림으로 창이 통째로 다시 그려져 따라간다(별도 연결 없음). 새 문구 5개 언어 번역. 안내가 보일 때 창 높이 443(ko·ru). 전체 441 통과, ruff 통과
 - [ ] 6. README macOS 문구·스크린샷 v3 — README 6개·`tools/make_screenshots.py`·`docs/images/` (after: 2, 5)
   - macOS 는 소스 실행만, 실기 미확인 (D092). 스크린샷 v3 다시 생성, 6개 링크·`tests/test_readme.py` 의 v 올림
   - 확인: `tests/test_readme.py` 통과, 그림을 열어 라이트·다크 확인
