@@ -1374,7 +1374,7 @@ class MainWindow(QMainWindow):
         """전체 앱 스타일 적용"""
         self.setStyleSheet(theme.qss("""
             QMainWindow {
-                background: @surface;
+                background: @base;
             }
             QWidget#toolbar {
                 background: @surface;
@@ -1427,11 +1427,11 @@ class MainWindow(QMainWindow):
                 font-size: 9pt;
             }
             QScrollArea#listScroll {
-                background: @surface;
+                background: @base;
                 border: none;
             }
             QScrollArea#listScroll > QWidget > QWidget {
-                background: @surface;
+                background: @base;
             }
             QLabel#emptyLabel {
                 color: @muted;

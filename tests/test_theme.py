@@ -83,7 +83,7 @@ def test_item_recolors_status_on_switch(app):
     theme.apply_theme(app, "light")
     w.refresh_theme()
     assert theme.color("success2") in w.lbl_status_mark.styleSheet()
-    assert theme.color("base") in w.styleSheet()
+    assert theme.color("surface") in w.styleSheet()
 
 
 class _Config:

@@ -44,6 +44,8 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
   - macOS 는 소스 실행만, 실기 미확인 (D092). 스크린샷 v3 다시 생성, 6개 링크·`tests/test_readme.py` 의 v 올림
   - 확인: `tests/test_readme.py` 통과, 그림을 열어 라이트·다크 확인
   - 결과: 2026-12-02 — README 6개의 요구 사항 줄 "macOS 는 소스에서 실행하면 동작" 을 "소스 실행만, macOS 앱 없음, 실제 Mac 미확인" 으로(119행 안내와 맞춤). 스크린샷 v3 — 처음 오프스크린으로 그린 다크가 밝게 나와(Arche 는 OS 색 모드를 읽음) 스크립트를 Windows 화면 플랫폼으로 바꿔 다시 그림. 다크·라이트 4장 눈 확인. `tests/test_readme.py` v3, 전체 통과
+- [x] 6-1. Arche 2.0.3·카드 색 되돌리기 — `ui/theme.py`·`ui/main_window.py`·`ui/download_item_widget.py` (after: 6) — 2026-12-02 Designarche 2.0.3 안내로 추가
+  - 결과: 2026-12-02 — 2.0.3 생성(--force, 사용자 승인, lambda→def 만 다름). 작업 4에서 바꾼 목록 바탕 @surface·카드 @base 는 기본 버튼 바탕(@surface)이 흰 카드 위에서 꺼진 회색 버튼으로 보여 테마 기본(목록 @base·카드 @surface·썸네일 @base)으로 되돌림. 스크린샷 v3 다시 생성·눈 확인. 전체 441 통과, ruff 통과
 - [ ] 7. 실기 확인 (Windows, 소스 실행) (after: 6)
   1. 다크·라이트·시스템에서 주 창·환경설정·화질 선택 창의 글자·체크·라디오가 잘 보인다 (강조색은 Windows 강조색)
   2. 설정 > 접근성 > 대비 테마를 켜고 앱을 연 채: 대비 색으로 다시 칠해지고, 환경설정의 테마 라디오가 꺼지고 안내가 보임. 대비 테마를 바꾸면 재시작 없이 다시 칠함, 끄면 저장된 모드로 돌아옴 (PRD F6 인수 기준 3)
