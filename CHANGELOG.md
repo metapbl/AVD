@@ -25,6 +25,7 @@
 
 ## 2026-12-02
 
+- **`feat(ui)`**: 화면 테마를 Arche Light/Dark 2.0.2 로 — 색을 Windows 팔레트·강조색에서 읽고 고대비를 따른다. 테마 아이콘은 실행 중 그려 `assets/icons` 의 SVG 8개와 spec 줄을 뺐다. 화질 선택 창이 열린 채 테마가 바뀌어도 다시 칠한다. **(D094)**
 - **`chore(deps)`**: SciPy 제거 — GaindB 1.5 부터 numpy 만 쓴다. requirements·NOTICE·THIRD_PARTY_LICENSES·README 6개. **(D093)**
 - **`chore(gaindb)`**: 벤더링본을 GaindB 1.6.0 으로 갱신 — 상류 그대로. AVD 가 쓰는 `apply_file_track_gain`·`analyze_file` 은 바뀌지 않음. **(D093)**
 

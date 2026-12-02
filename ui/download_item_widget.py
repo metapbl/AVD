@@ -408,7 +408,7 @@ class DownloadItemWidget(QWidget):
         super().changeEvent(event)
 
     def _apply_thumb_style(self):
-        self.lbl_thumb.setStyleSheet(theme.qss("background: @base; border-radius:4px;"))
+        self.lbl_thumb.setStyleSheet(theme.qss("background: @surface; border-radius:4px;"))
 
     def _set_status_color(self, name: str | None):
         """상태 라벨 색을 테마 색 이름으로 정한다. None 이면 기본(강조색)."""
@@ -434,7 +434,7 @@ class DownloadItemWidget(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setStyleSheet(theme.qss("""
             DownloadItemWidget {
-                background: @surface;
+                background: @base;  /* Arche: 창(surface) 위 카드는 입력칸 색 — 라이트 흰색, 다크 한 단계 밝게 */
                 border-radius: 8px;
                 border: 1px solid @line;
             }

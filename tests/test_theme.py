@@ -1,9 +1,8 @@
-# 다크·라이트 테마 — 색표, Windows 따라가기, 전환 (D059, D065).
+# 다크·라이트 테마 — OS 팔레트 색, Windows 따라가기, 전환 (D059, D065, D094).
 import re
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import Qt
 from PySide6.QtGui import QImage
 from PySide6.QtWidgets import QApplication
 
@@ -13,38 +12,37 @@ from ui.download_item_widget import DownloadItemWidget
 from ui.preferences_dialog import PreferencesDialog
 
 _REPO = Path(__file__).resolve().parent.parent
-_ICONS = [theme.icon_path(k, n) for k in ("check", "radio") for n in ("dark", "light")]
 
 
 @pytest.fixture
 def app():
     app = QApplication.instance() or QApplication([])
     yield app
-    theme.apply_theme(app, "dark")
-    app.setStyleSheet("")
+    theme.apply_theme(app, "light")  # conftest 의 시작 테마로 되돌린다
 
 
-def test_palettes_have_same_names():
-    assert theme.TOKENS["dark"].keys() == theme.TOKENS["light"].keys()
+def test_every_color_name_in_ui_exists():
+    # 창 QSS 의 @이름 이 테마에 없으면 그 창을 열 때 KeyError
+    names = set()
+    for path in (_REPO / "ui").glob("*.py"):
+        if path.name != "theme.py":
+            names |= set(re.findall(r"@([a-z_0-9]+)", path.read_text(encoding="utf-8")))
+    for name in names:
+        assert theme.color(name).startswith("#"), name
 
 
-@pytest.mark.parametrize("icon", _ICONS, ids=lambda p: p.name)
-def test_indicator_icons_load_and_are_bundled(icon):
-    assert not QImage(str(icon)).isNull()
-    spec = (_REPO / "AVD.spec").read_text(encoding="utf-8")
-    assert '("assets/icons", "assets/icons")' in spec
+@pytest.mark.parametrize("kind", ["check", "radio"])
+def test_indicator_icons_are_drawn_at_runtime(kind):
+    # 2.0 은 아이콘을 실행 중 임시 폴더에 그린다 — 저장소·spec 에 테마 아이콘이 없다
+    assert not QImage(str(theme.icon_path(kind))).isNull()
+    assert not list((_REPO / "assets" / "icons").glob("*.svg"))
 
 
-@pytest.mark.parametrize("mode, scheme, name", [
-    ("system", Qt.ColorScheme.Dark, "dark"),
-    ("system", Qt.ColorScheme.Light, "light"),
-    ("system", Qt.ColorScheme.Unknown, "dark"),
-    ("dark", Qt.ColorScheme.Light, "dark"),
-    ("light", Qt.ColorScheme.Dark, "light"),
-    ("이상한 값", Qt.ColorScheme.Light, "light"),
-])
-def test_resolve(mode, scheme, name):
-    assert theme.resolve(mode, scheme) == name
+@pytest.mark.skipif(theme.high_contrast(), reason="고대비에서는 저장된 모드보다 OS 색이 먼저")
+@pytest.mark.parametrize("mode", ["dark", "light"])
+def test_fixed_mode_paints_that_brightness(app, mode):
+    theme.apply_theme(app, mode)
+    assert theme.current() == mode
 
 
 def test_config_default_follows_windows():
@@ -71,9 +69,7 @@ def test_switch_changes_palette_and_notifies(app):
     got = []
     theme.notifier.changed.connect(lambda: got.append(True))
     theme.apply_theme(app, "light")
-    assert theme.color("accent") == theme.TOKENS["light"]["accent"]
-    assert app.palette().color(app.palette().ColorRole.Window).name() == theme.TOKENS["light"]["surface"]
-    assert "check_light.svg" in app.styleSheet()
+    assert app.palette().color(app.palette().ColorRole.Window).name() == theme.color("surface")
     assert got == [True]
     theme.apply_theme(app, "light")  # 같은 테마면 다시 칠하지 않는다
     assert got == [True]
@@ -87,7 +83,7 @@ def test_item_recolors_status_on_switch(app):
     theme.apply_theme(app, "light")
     w.refresh_theme()
     assert theme.color("success2") in w.lbl_status_mark.styleSheet()
-    assert theme.color("surface") in w.styleSheet()
+    assert theme.color("base") in w.styleSheet()
 
 
 class _Config:

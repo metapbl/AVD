@@ -57,6 +57,7 @@ class FormatSelectDialog(QDialog):
         self.setModal(True)
         self._build_ui()
         self._apply_style()
+        theme.notifier.changed.connect(self._apply_style)  # 창을 연 채 테마가 바뀌어도 다시 칠한다
 
     def _build_ui(self):
         """UI 구성"""
@@ -90,8 +91,8 @@ class FormatSelectDialog(QDialog):
 
         # 구분선
         line = QLabel()
+        line.setObjectName("separator")
         line.setFixedHeight(1)
-        line.setStyleSheet(theme.qss("background: @raised;"))
         root.addWidget(line)
 
         # ── 포맷 목록 ──
@@ -235,6 +236,7 @@ class FormatSelectDialog(QDialog):
             QDialog {
                 background: @surface;
             }
+            QLabel#separator { background: @raised; }
             QLabel#videoTitle {
                 color: @text;
                 font-size: 13px;

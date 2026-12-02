@@ -29,6 +29,8 @@ from ui.download_item_widget import DownloadItemWidget
 
 url, save = sys.argv[1:3]
 app = QApplication([])
+from ui import theme
+theme.apply_theme(app, "light")  # 적용 전에는 색이 없다 (D094)
 item = DownloadItem(url=url, title="T", format_id="best", ext="mp4")
 item.status = DownloadStatus.WAITING
 widget = DownloadItemWidget(item)

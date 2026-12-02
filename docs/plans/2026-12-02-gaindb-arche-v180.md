@@ -30,10 +30,11 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
   - 테스트 시작 때 `apply_theme` 도우미, `"#57b884"`·`TOKENS["dark"][...]` 같은 비교를 `theme.color("success2")` 등으로
   - 확인: 1.4.3 테마 그대로 전체 테스트 통과, `tests/` 에 테마 색 hex 없음(표본 썸네일 등 데이터 색은 그대로 두고 목록에 적음)
   - 결과: 2026-12-02 — `tests/conftest.py` 에 세션 시작 때 `apply_theme(app, "light")` 고정 장치, 상태 색 비교(`test_user_feedback.py` 5곳·`test_theme.py` 3곳)를 `theme.color(이름)` 으로. 1.4.3 그대로 전체 444 통과. 남은 hex: `test_theme.py` 의 동시 다운로드 위험 구간 색 허용 목록(`#c9a227`·`#b03030`·`#e6b800`, 테마와 무관한 앱 데이터 색 — 그대로 둠). `TOKENS` 키·`resolve`·`icon_path` 를 보는 테마 자체 테스트는 1.4.3 전용이라 작업 4에서 바꿈
-- [ ] 4. Arche 2.0.2 적용 — `ui/theme.py`·`AVD.spec`·`assets/icons/` (after: 3)
+- [x] 4. Arche 2.0.2 적용 — `ui/theme.py`·`AVD.spec`·`assets/icons/` (after: 3)
   - 빈 임시 폴더에 1.4.3 을 생성해 지금 `ui/theme.py` 와 비교 → AVD 에서 직접 고친 곳이 있으면 창 QSS 로 옮김
   - 앱 루트에 `generate.py --theme ui/theme.py --force` (먼저 묻기). 테마 SVG 8개와 spec 의 테마 아이콘 줄 삭제, spec 에 `qsvg` 제외가 없는지 확인
   - 확인: `python -c "from ui import theme; print(sorted(theme.TOKENS))"` → `['danger', 'success', 'success2', 'warn']`, 색 검색 정규식(pyside6-theme.md 3단계)으로 남은 hex 가 '그대로 둠' 목록뿐, 콘솔에 `Could not parse stylesheet` 없음, 전체 테스트·ruff 통과 | 다크·라이트 스크린샷 확인
+  - 결과: 2026-12-02 — 1.4.3 생성기로 다시 만든 것과 지금 `ui/theme.py`·SVG 8개가 같아 옮길 직접 수정 없음. 2.0.2 생성(--force, 사용자 승인), SVG 8개·spec 줄 삭제(qsvg 제외 없음). `sorted(TOKENS)` → ['danger','success','success2','warn']. 테마 테스트를 2.0 에 맞춤(`@이름` 이 모두 있음, 아이콘 실행 중 생성, 고정 모드의 밝기, 전환 알림), 자식 프로세스 테스트에도 apply_theme. 스크린샷에서 둘 발견해 고침: (1) 2.0 은 base(입력칸)·surface(창) 밝기 관계가 1.4.3 과 반대라 목록 바탕을 @surface·카드를 @base·썸네일 바탕을 @surface 로 바꿔 예전 모습 유지 (2) 화질 선택 창이 테마 변경에 다시 칠하지 않던 기존 결함 — notifier 연결, 구분선 색을 창 QSS 로. 이 기기 색 대비: 다크·라이트 모두 text·muted·accent·danger·success2·warn·ext 가 base 위 4.5:1 이상(최저 다크 accent 4.58). 색 검색 남은 값: 스크린샷 표본 썸네일 그라데이션(데이터 색)뿐. 전체 438 통과, ruff 통과
 - [ ] 5. 고대비에서 테마 선택 끄기 — `ui/preferences_dialog.py` (after: 4)
   - 테스트 먼저: `theme.high_contrast()` 가 참이면 라디오 셋이 꺼지고 안내 "고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요." 가 보임, 거짓이면 라디오 켜짐·안내 숨김, `notifier.changed` 에 따라 바뀜 (PRD F6 인수 기준 1·2)
   - 번역 갱신, 새 문구 5개 언어
