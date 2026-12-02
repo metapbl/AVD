@@ -40,12 +40,12 @@ AV Downloader es una aplicación de escritorio (PySide6) que pone [yt-dlp](https
 <table>
   <tr><th>Claro</th><th>Oscuro</th></tr>
   <tr>
-    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Claro)" src="docs/images/main-light-v2.png"></td>
-    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Oscuro)" src="docs/images/main-dark-v2.png"></td>
+    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Claro)" src="docs/images/main-light-v3.png"></td>
+    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Oscuro)" src="docs/images/main-dark-v3.png"></td>
   </tr>
   <tr>
-    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Claro)" src="docs/images/format-light-v2.png"></td>
-    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Oscuro)" src="docs/images/format-dark-v2.png"></td>
+    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Claro)" src="docs/images/format-light-v3.png"></td>
+    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Oscuro)" src="docs/images/format-dark-v3.png"></td>
   </tr>
 </table>
 
@@ -53,7 +53,7 @@ Generadas con datos de ejemplo por `tools/make_screenshots.py`; las pantallas mu
 
 ## Requisitos
 
-- **Windows 11** (la versión publicada es para Windows x64). **macOS** funciona ejecutándolo desde el código fuente. Linux no es compatible: allí no funciona abrir la carpeta de descargas.
+- **Windows 11** (la versión publicada es para Windows x64). **macOS**: solo ejecutándolo desde el código fuente; no hay app para macOS y no se ha comprobado en un Mac real. Linux no es compatible: allí no funciona abrir la carpeta de descargas.
 - **ffmpeg / ffprobe** en el PATH — para combinar, convertir a MP3/M4A e incrustar etiquetas. Windows: `winget install Gyan.FFmpeg` o las [compilaciones de Gyan](https://www.gyan.dev/ffmpeg/builds/).
 - **Node.js** en el PATH — opcional en general, pero necesario para YouTube, que obliga a yt-dlp a resolver un desafío de JavaScript ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno o Bun también sirven. Windows: `winget install OpenJS.NodeJS`.
 - **Python 3.12 o posterior** — solo para ejecutar desde el código fuente.

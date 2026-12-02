@@ -38,12 +38,12 @@ AV Downloader is a desktop app (PySide6) that puts [yt-dlp](https://github.com/y
 <table>
   <tr><th>Light</th><th>Dark</th></tr>
   <tr>
-    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Light)" src="docs/images/main-light-v2.png"></td>
-    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Dark)" src="docs/images/main-dark-v2.png"></td>
+    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Light)" src="docs/images/main-light-v3.png"></td>
+    <td><img alt="Main window: four downloads — downloading at 42%, done with Open and Play buttons, an error with Retry and Details, and one waiting in the queue (Dark)" src="docs/images/main-dark-v3.png"></td>
   </tr>
   <tr>
-    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Light)" src="docs/images/format-light-v2.png"></td>
-    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Dark)" src="docs/images/format-dark-v2.png"></td>
+    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Light)" src="docs/images/format-light-v3.png"></td>
+    <td><img alt="Quality dialog: best quality, most compatible, each resolution, MP3 and M4A rows with resolution, codec and size (Dark)" src="docs/images/format-dark-v3.png"></td>
   </tr>
 </table>
 
@@ -51,7 +51,7 @@ Rendered from sample data by `tools/make_screenshots.py`; the screens show the E
 
 ## Requirements
 
-- **Windows 11** (the release build is Windows x64). **macOS** works when run from source. Linux is not supported: opening the download folder does not work there.
+- **Windows 11** (the release build is Windows x64). **macOS**: run from source only — there is no macOS app, and it has not been checked on a real Mac. Linux is not supported: opening the download folder does not work there.
 - **ffmpeg / ffprobe** on your PATH — for merging, MP3/M4A conversion and embedding tags. Windows: `winget install Gyan.FFmpeg` or the [builds by Gyan](https://www.gyan.dev/ffmpeg/builds/).
 - **Node.js** on your PATH — optional in general but needed for YouTube, which makes yt-dlp solve a JavaScript challenge ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno or Bun also work. Windows: `winget install OpenJS.NodeJS`.
 - **Python 3.12 or later** — only when running from source.

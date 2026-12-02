@@ -2,17 +2,13 @@
 # README 스크린샷을 표본 데이터로 그려 docs/images/ 에 쓴다 (D089, metarche readme.md §7).
 # 실제 경로·이름·계정이 화면에 나오지 않도록 손 캡처 대신 이 스크립트를 쓴다.
 # 실행: venv\Scripts\python tools/make_screenshots.py   (화면이 바뀌면 다시 돌리고 파일 이름의 v 를 올린다)
+# Windows 화면 플랫폼에서 돈다(창이 잠깐 뜬다). Arche 테마는 OS 의 다크·라이트 팔레트를 읽는데
+# 오프스크린 플랫폼에는 색 모드가 없어 "다크" 도 밝게 그려진다 (D094). 강조색은 이 PC 의 Windows 강조색
 
-import os
 import sys
 import tempfile
 from pathlib import Path
 
-os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-# 오프스크린 플랫폼은 시스템 글꼴을 스스로 찾지 못해 글자가 네모가 된다 — 글꼴 폴더를 알려 준다
-_FONT_DIRS = {"win32": Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts", "darwin": Path("/System/Library/Fonts")}
-if sys.platform in _FONT_DIRS:
-    os.environ.setdefault("QT_QPA_FONTDIR", str(_FONT_DIRS[sys.platform]))
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -21,7 +17,7 @@ from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication
 
 OUT = ROOT / "docs" / "images"
-VERSION = "v2"
+VERSION = "v3"
 
 
 def _thumbnail(top: str, bottom: str) -> bytes:

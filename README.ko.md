@@ -40,12 +40,12 @@ AV Downloader 는 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 를 창 하나로 �
 <table>
   <tr><th>라이트</th><th>다크</th></tr>
   <tr>
-    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (라이트)" src="docs/images/main-light-v2.png"></td>
-    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (다크)" src="docs/images/main-dark-v2.png"></td>
+    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (라이트)" src="docs/images/main-light-v3.png"></td>
+    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (다크)" src="docs/images/main-dark-v3.png"></td>
   </tr>
   <tr>
-    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (라이트)" src="docs/images/format-light-v2.png"></td>
-    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (다크)" src="docs/images/format-dark-v2.png"></td>
+    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (라이트)" src="docs/images/format-light-v3.png"></td>
+    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (다크)" src="docs/images/format-dark-v3.png"></td>
   </tr>
 </table>
 
@@ -53,7 +53,7 @@ AV Downloader 는 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 를 창 하나로 �
 
 ## 요구 사항
 
-- **Windows 11** (배포본은 Windows x64). **macOS** 는 소스에서 실행하면 동작합니다. Linux 는 지원하지 않습니다: 다운로드 폴더 열기가 동작하지 않습니다.
+- **Windows 11** (배포본은 Windows x64). **macOS** 는 소스 실행만 안내합니다 — macOS 앱은 없고, 실제 Mac 에서 확인하지 않았습니다. Linux 는 지원하지 않습니다: 다운로드 폴더 열기가 동작하지 않습니다.
 - PATH 에 있는 **ffmpeg / ffprobe** — 병합, MP3/M4A 변환, 태그 넣기에 씁니다. Windows: `winget install Gyan.FFmpeg` 또는 [Gyan 빌드](https://www.gyan.dev/ffmpeg/builds/).
 - PATH 에 있는 **Node.js** — 일반적으로는 선택이지만 YouTube 에는 필요합니다. YouTube 가 yt-dlp 에 자바스크립트 챌린지를 풀게 하기 때문입니다 ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno 나 Bun 도 됩니다. Windows: `winget install OpenJS.NodeJS`.
 - **Python 3.12 이상** — 소스에서 실행할 때만.

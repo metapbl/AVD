@@ -40,12 +40,12 @@ AV Downloader は [yt-dlp](https://github.com/yt-dlp/yt-dlp) をウィンドウ�
 <table>
   <tr><th>ライト</th><th>ダーク</th></tr>
   <tr>
-    <td><img alt="メインウィンドウ：4 件のダウンロード — 42% ダウンロード中、「開く」「再生」ボタンのある完了、「再試行」「詳細」のあるエラー、キューで待機中の項目 (ライト)" src="docs/images/main-light-v2.png"></td>
-    <td><img alt="メインウィンドウ：4 件のダウンロード — 42% ダウンロード中、「開く」「再生」ボタンのある完了、「再試行」「詳細」のあるエラー、キューで待機中の項目 (ダーク)" src="docs/images/main-dark-v2.png"></td>
+    <td><img alt="メインウィンドウ：4 件のダウンロード — 42% ダウンロード中、「開く」「再生」ボタンのある完了、「再試行」「詳細」のあるエラー、キューで待機中の項目 (ライト)" src="docs/images/main-light-v3.png"></td>
+    <td><img alt="メインウィンドウ：4 件のダウンロード — 42% ダウンロード中、「開く」「再生」ボタンのある完了、「再試行」「詳細」のあるエラー、キューで待機中の項目 (ダーク)" src="docs/images/main-dark-v3.png"></td>
   </tr>
   <tr>
-    <td><img alt="画質選択ウィンドウ：最高画質、最高互換、解像度ごと、MP3・M4A の行と解像度・コーデック・サイズ (ライト)" src="docs/images/format-light-v2.png"></td>
-    <td><img alt="画質選択ウィンドウ：最高画質、最高互換、解像度ごと、MP3・M4A の行と解像度・コーデック・サイズ (ダーク)" src="docs/images/format-dark-v2.png"></td>
+    <td><img alt="画質選択ウィンドウ：最高画質、最高互換、解像度ごと、MP3・M4A の行と解像度・コーデック・サイズ (ライト)" src="docs/images/format-light-v3.png"></td>
+    <td><img alt="画質選択ウィンドウ：最高画質、最高互換、解像度ごと、MP3・M4A の行と解像度・コーデック・サイズ (ダーク)" src="docs/images/format-dark-v3.png"></td>
   </tr>
 </table>
 
@@ -53,7 +53,7 @@ AV Downloader は [yt-dlp](https://github.com/yt-dlp/yt-dlp) をウィンドウ�
 
 ## 必要環境
 
-- **Windows 11**（リリース版は Windows x64）。**macOS** はソースから実行すれば動作します。Linux はサポートしていません：ダウンロードフォルダーを開く機能が動作しません。
+- **Windows 11**（リリース版は Windows x64）。**macOS** はソースからの実行のみです。macOS 用アプリはなく、実際の Mac では確認していません。Linux はサポートしていません：ダウンロードフォルダーを開く機能が動作しません。
 - PATH 上の **ffmpeg / ffprobe** — 結合、MP3/M4A 変換、タグの埋め込みに使います。Windows：`winget install Gyan.FFmpeg` または [Gyan のビルド](https://www.gyan.dev/ffmpeg/builds/)。
 - PATH 上の **Node.js** — 通常は任意ですが YouTube には必要です。YouTube が yt-dlp に JavaScript チャレンジを解かせるためです（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno や Bun でも動作します。Windows：`winget install OpenJS.NodeJS`。
 - **Python 3.12 以降** — ソースから実行する場合のみ。

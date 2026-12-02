@@ -40,9 +40,10 @@ Test seam: `PreferencesDialog`(고대비일 때 라디오·안내), `DownloadIte
   - 번역 갱신, 새 문구 5개 언어
   - 확인: 테스트 빨강 → 초록, 전체·ruff 통과
   - 결과: 2026-12-02 — 테스트 3개(고대비 켬·끔·연 채 켜짐) 빨강 → 초록. 창을 만들 때 `theme.high_contrast()` 로 라디오를 끄고 안내를 보이며, 고대비가 바뀌면 테마의 알림으로 창이 통째로 다시 그려져 따라간다(별도 연결 없음). 새 문구 5개 언어 번역. 안내가 보일 때 창 높이 443(ko·ru). 전체 441 통과, ruff 통과
-- [ ] 6. README macOS 문구·스크린샷 v3 — README 6개·`tools/make_screenshots.py`·`docs/images/` (after: 2, 5)
+- [x] 6. README macOS 문구·스크린샷 v3 — README 6개·`tools/make_screenshots.py`·`docs/images/` (after: 2, 5)
   - macOS 는 소스 실행만, 실기 미확인 (D092). 스크린샷 v3 다시 생성, 6개 링크·`tests/test_readme.py` 의 v 올림
   - 확인: `tests/test_readme.py` 통과, 그림을 열어 라이트·다크 확인
+  - 결과: 2026-12-02 — README 6개의 요구 사항 줄 "macOS 는 소스에서 실행하면 동작" 을 "소스 실행만, macOS 앱 없음, 실제 Mac 미확인" 으로(119행 안내와 맞춤). 스크린샷 v3 — 처음 오프스크린으로 그린 다크가 밝게 나와(Arche 는 OS 색 모드를 읽음) 스크립트를 Windows 화면 플랫폼으로 바꿔 다시 그림. 다크·라이트 4장 눈 확인. `tests/test_readme.py` v3, 전체 통과
 - [ ] 7. 실기 확인 (Windows, 소스 실행) (after: 6)
   1. 다크·라이트·시스템에서 주 창·환경설정·화질 선택 창의 글자·체크·라디오가 잘 보인다 (강조색은 Windows 강조색)
   2. 설정 > 접근성 > 대비 테마를 켜고 앱을 연 채: 대비 색으로 다시 칠해지고, 환경설정의 테마 라디오가 꺼지고 안내가 보임. 대비 테마를 바꾸면 재시작 없이 다시 칠함, 끄면 저장된 모드로 돌아옴 (PRD F6 인수 기준 3)

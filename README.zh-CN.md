@@ -40,12 +40,12 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 <table>
   <tr><th>浅色</th><th>深色</th></tr>
   <tr>
-    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (浅色)" src="docs/images/main-light-v2.png"></td>
-    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (深色)" src="docs/images/main-dark-v2.png"></td>
+    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (浅色)" src="docs/images/main-light-v3.png"></td>
+    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (深色)" src="docs/images/main-dark-v3.png"></td>
   </tr>
   <tr>
-    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (浅色)" src="docs/images/format-light-v2.png"></td>
-    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (深色)" src="docs/images/format-dark-v2.png"></td>
+    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (浅色)" src="docs/images/format-light-v3.png"></td>
+    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (深色)" src="docs/images/format-dark-v3.png"></td>
   </tr>
 </table>
 
@@ -53,7 +53,7 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 
 ## 系统要求
 
-- **Windows 11**（发布版为 Windows x64）。**macOS** 从源码运行即可使用。不支持 Linux：在 Linux 上无法打开下载文件夹。
+- **Windows 11**（发布版为 Windows x64）。**macOS** 仅支持从源码运行——没有 macOS 应用，也未在真实 Mac 上验证。不支持 Linux：在 Linux 上无法打开下载文件夹。
 - PATH 中的 **ffmpeg / ffprobe**——用于合并、MP3/M4A 转换和嵌入标签。Windows：`winget install Gyan.FFmpeg` 或 [Gyan 的构建](https://www.gyan.dev/ffmpeg/builds/)。
 - PATH 中的 **Node.js**——一般情况下可选，但下载 YouTube 需要，因为 YouTube 要求 yt-dlp 解决一个 JavaScript 挑战（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno 或 Bun 也可以。Windows：`winget install OpenJS.NodeJS`。
 - **Python 3.12 或更高版本**——仅在从源码运行时需要。
