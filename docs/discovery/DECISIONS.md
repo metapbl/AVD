@@ -100,6 +100,7 @@
 | D092 | 2026-12-02 | 8 PRD 변경 | macOS .app 빌드·배포는 하지 않는다(로드맵에서도 뺀다). Mac 사용자는 소스 실행(`python main.py`, F16)으로 쓰며, README 에 macOS 는 실기 미확인이라고 적는다. 이유: 실기기가 없어 확인 불가, 서명·공증 비용, 미서명 앱의 Gatekeeper 경고, 소스 실행이 직접 빌드보다 단계가 적다 | [U] .app 없음, [AI] 빌드 대신 소스 실행 안내(승인) | Q103 | .app 배포, 사용자 직접 PyInstaller 빌드 안내 | 확정 |
 | D093 | 2026-12-02 | 8 PRD 변경 | 벤더링 `gaindb/` 를 GaindB 1.6.0 으로 갱신(상류 무수정, D015). 1.5 에서 SciPy 가 numpy 로 대체돼 AVD 의존에서 SciPy 를 뺀다(requirements·NOTICE·THIRD_PARTY_LICENSES·README). AVD 가 쓰는 `apply_file_track_gain`·`analyze_file` 은 바뀌지 않았다 | [U] 갱신, [AI] SciPy 제거(승인) | Q104 | 1.2.0 유지 | 확정 |
 | D094 | 2026-12-02 | 8 PRD 변경 | 화면 테마를 Arche Light/Dark 2.0.2(Designarche)로 옮긴다(2026-12-02 같은 날 2.0.3 으로 갱신 — 화면 변화 없는 수정판). 색은 OS 팔레트에서 읽고 Windows 고대비를 따른다. 고대비가 켜지면 OS 색이 저장된 모드보다 우선하고, 끄면 저장된 모드로 돌아온다. 고대비일 때는 환경설정의 테마 선택(시스템·다크·라이트)을 끄고 "고대비가 켜져 있습니다. 시스템 설정에서 바꾸세요." 를 보인다. 상태는 색만이 아니라 기호(✓⚠)와 글자로(2026-11-24 감사 그대로). `theme_mode` 설정과 기본값 `system` 은 그대로. 테스트는 hex 대신 `theme.color(이름)` 으로 비교하고, 창을 만들기 전에 apply_theme 한다 (Designarche 회신 2026-12-02) | [U] 옮기기, [AI] 고대비 때 선택 끄기(GaindB D124 와 같게) | Q105 | Graphite/Paper 1.4.3 유지 | 확정 |
+| D095 | 2026-12-07 | 구현 | Windows '텍스트 크기'(TextScaleFactor)는 따르지 않고 한계로 둔다. 디스플레이 배율은 Qt 가 따른다. CastPlayer·GaindB 와 같고 Designarche D058(디스플레이 배율을 따르면 should-fix, 툴킷이 못 따르면 한계로 보고)에 맞다. 이유: 글자만 키우면 고정 높이 약 40곳에서 잘리고, `QT_SCALE_FACTOR` 로 화면 전체를 키우면 200% 이상에서 고정 크기 창(화질 선택 600×520, 환경설정)이 화면보다 커진다 | [U] 한계로 두기 | - | QT_SCALE_FACTOR 로 전체 확대(+화면에 맞게 상한), 글자만 확대 | 확정 |
 
 ## 재논의 금지 규칙
 상태가 '확정'이고 버린 안이 적힌 결정은, 새로운 사실이 없으면 다시 제안하지 않는다.

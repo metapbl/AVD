@@ -2,21 +2,21 @@
 
 ## 상태
 - 단계: 7 계획 대기 · 서른세 번째 계획 `docs/plans/2026-12-02-gaindb-arche-v180.md` done
-- 갱신: 2026-12-02 · v1.8.0 게시(태그 `5131c3e`, Latest): Arche Light/Dark 2.0.3·고대비(D094), GaindB 1.6.0·SciPy 제거로 zip 108→74MB(D093), README macOS 소스 실행만(D092), 주 화면 감사 7건·"폴더 열기"·버튼 폭 정렬·음량 설명 글 9pt·환경설정 입력값 유지·화질 선택 창 테마 따름. 미릴리스 변경 없음. OPEN 미결 0
+- 갱신: 2026-12-07 · 미릴리스: 환경설정 "적용" 이 범위 밖 옛 값으로 켜지던 것 수정, 쓰지 않는 설정 키 3개 삭제. Windows 텍스트 크기는 한계로 둠(D095). 이전: v1.8.0 게시(태그 `5131c3e`, Latest): Arche Light/Dark 2.0.3·고대비(D094), GaindB 1.6.0·SciPy 제거로 zip 108→74MB(D093), README macOS 소스 실행만(D092), 주 화면 감사 7건·"폴더 열기"·버튼 폭 정렬·음량 설명 글 9pt·환경설정 입력값 유지·화질 선택 창 테마 따름. OPEN 미결 0
 
 ## 다음 할 일
-1. (없음) 정해진 다음 작업 없음. 열린 문제: 글자 크기가 Windows 텍스트 크기 설정을 따르지 않음(앱 글꼴 10pt·QSS pt 고정, Designarche 기준 should-fix)
+1. (없음) 정해진 다음 작업 없음
 
 ## 미해결
-- (정보) 환경설정: 옛 설정 파일에 범위 밖 값이 있으면 열자마자 "적용" 이 켜짐(누르면 고친 값 저장, 해 없음) — 단서: `ui/preferences_dialog.py > _update_apply`
+- (한계) 글자 크기가 Windows '텍스트 크기' 설정을 따르지 않음 — 디스플레이 배율만 따름. CastPlayer·GaindB 와 같음 (D095)
+- (테스트) 전체 테스트에서 테마 전환 테스트 4개(`test_theme.py` 2·`test_preferences_layout.py` 2)가 간헐적으로 실패, 따로 돌리면 통과. 2026-12-07 Windows 다크 모드에서 세 번 중 두 번, 변경 전 코드에서도 같음 — 원인 미조사
 - (실기 미확인) D041 "끝나지 않은 항목이 있으면 재시작 대신 안내" 분기 — `ui/main_window.py > _restart_after_update`
 - (기록) Qt/PySide6 LGPL 소스는 공식 서버 링크로 제공 (D064) — 법률 검토는 받지 않음. v1.1.0 노트에 소스 위치 추가 완료
 - (기록) Vimeo: F12 로 공개·비DRM 영상 지원. 영상마다 DRM 형식만 주기도 함(76979871) — 받지 않음 (T30)
 - (기록, AVD 밖) Naver TV: 후보 5개 모두 yt-dlp 2026.10.26 추출기 `KeyError('result')` — 상류 수정 대기
 - (정보) mp3 에 yt-dlp 가 UTF-8 ID3v1 을 붙인다(`FFmpegMetadataPP`·`EmbedThumbnail` 의 `-write_id3v1 1`). 탐색기는 ID3v2 를 읽어 한글 정상 (2026-10-28 눈 확인) — 구형 플레이어에서만 문제 가능
 - (정보) 화질 선택 창의 해상도 행은 같은 높이의 형식 중 목록에서 먼저 나온 것의 코덱을 적는다 — "최고 화질" 행(yt-dlp 선택기로 계산, D076)과 같은 높이인데 코덱이 다르게 보일 수 있다. 단서: `core/info_fetcher.py > _parse_formats`
-- (정보) `default_format` 설정 키도 기본값만 있고 쓰이지 않음 (2026-11-11 확인)
-- (정보) `language` 설정 키는 쓰지 않는다 — 화면 언어는 `ui_language`(D084). 예전 설정 파일의 `theme` 키는 무시된다 (D065) — 단서: `utils/config_manager.py > DEFAULT_CONFIG`
+- (정보) 예전 설정 파일의 `language`·`theme` 키는 무시된다 — 화면 언어는 `ui_language`(D084), 테마는 `theme_mode`(D065) — 단서: `utils/config_manager.py > DEFAULT_CONFIG`
 
 ## 확인 대기 (사람만 확인 가능)
 - macOS 소스 실행 (F16) — `docs/plans/2026-11-18-macos-source-run.md` 작업 4 (2026-11-18 실기기 없어 보류). 기대 결과: "폴더 열기" → Finder 에서 파일 선택된 채 열림, 한글 UI 가 Apple SD Gothic Neo
