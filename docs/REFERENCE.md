@@ -116,6 +116,7 @@
 | T38 | 전체 테스트가 중간(예: 환경설정 언어 테스트)에서 끝나지 않고 멈춤. 따로 돌리면 통과 | 테스트가 만든 주 창이 실제 네트워크로 yt-dlp 새 버전을 확인하고, 결과가 오면 모달 "업데이트할까요?" 창을 띄워 기다린다. 핀이 일부러 낮아(D002) 늘 새 버전이 있고, 응답 시간에 따라 어느 테스트에서 걸릴지 달라진다 | `tests/conftest.py` 가 모든 테스트에서 `MainWindow._check_ytdlp_update` 를 막는다. 멈추면 `-o faulthandler_timeout=60` 으로 스택을 본다 | 0b23dac |
 | T39 | 창을 만드는 테스트·스크립트가 `KeyError: 'base'` (자식 프로세스로 도는 테스트 포함) | Arche 테마(2.0~)는 `apply_theme` 전에는 색이 없다(1.4.3 은 다크 기본값이 있었음) | 창을 만들기 전에 `apply_theme` — 테스트는 `tests/conftest.py` 의 세션 장치, 자식 프로세스·도구 스크립트는 직접 부른다 | cc6b7c4, D094 |
 | T40 | README 스크린샷의 "다크" 그림이 밝게 나옴 | 오프스크린 플랫폼에는 색 모드가 없어 Arche 가 OS 팔레트를 다크로 바꾸지 못한다 | `tools/make_screenshots.py` 는 Windows 화면 플랫폼에서 돈다(창이 잠깐 뜸, 강조색은 그 PC 의 것). 그림을 열어 다크인지 본다 | 8c249cb, D094 |
+| T41 | 화질 선택 창의 해상도 행이 "최고 화질" 행과 같은 높이인데 코덱이 다름, AAC 로 적었는데 Opus 를 받음 | yt-dlp `formats` 는 나쁜 것→좋은 것 순이라 같은 높이 중 첫 항목은 가장 나쁜 것이다. `bestaudio` 는 비트레이트보다 코덱(Opus)을 먼저 본다 | 형식을 직접 골라 적지 말고 받을 때와 같은 포맷 문자열을 `InfoFetcher._predict`(yt-dlp 선택기)에 넣어 계산한다. 같은 높이는 목록 뒤의 것을 쓴다 | 68a8827, e0fe7e6, D096 |
 
 ## R§5 환경·도구
 - Windows 11, PowerShell 7 (`pwsh`), VS Code (Ruff 저장 시 fixAll, `.vscode/settings.json`)
