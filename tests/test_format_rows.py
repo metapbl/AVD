@@ -92,6 +92,14 @@ def test_same_height_row_uses_ytdlp_best_like_top_row():
     assert rows[4].vcodec == rows[0].vcodec == "av01.0.12M.08"
 
 
+def test_resolution_row_shows_audio_and_size_ytdlp_will_merge():
+    # yt-dlp bestaudio 는 비트레이트가 낮아도 Opus 를 고른다 — 행도 그 오디오·합친 크기를 적는다 (실기)
+    sized = [{**AAC, "filesize": 10}, {**OPUS, "abr": 111.0, "tbr": 111.0, "filesize": 20},
+             {**H264, "filesize": 100}, {**AV1_4K, "filesize": 1000}]
+    auto, row = _rows(sized)[0], _rows(sized)[4]
+    assert (row.acodec, row.abr, row.filesize) == (auto.acodec, auto.abr, 1020) == ("opus", 111.0, 1020)
+
+
 def test_8k_row_label():
     eight_k = {**AV1_4K, "format_id": "702", "height": 4320, "width": 7680}
     assert _rows([eight_k])[4].label == "8K 4320p MP4"

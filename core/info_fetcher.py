@@ -292,21 +292,24 @@ class InfoFetcher:
 
             width   = f.get("width", 0)
             size    = f.get("filesize") or f.get("filesize_approx") or 0
+            format_id = f"{f['format_id']}+bestaudio/best"
+            # 합칠 오디오·합친 크기는 받을 때와 같은 선택기로 (D076). 못 구하면 어림값
+            merged = self._predict(format_id, formats)
 
             # 라벨의 ext 표기는 항상 "MP4" — 실제 머지 결과와 일치.
             # yt-dlp 의 raw ext (webm 등) 는 사용자에게 노출하지 않는다.
             # vcodec 은 그대로 raw 문자열로 보관 (표시 단계에서 정규화).
             # acodec/abr 은 _pick_best_audio 결과를 모든 비디오 행에 동일하게.
             video_rows.append(FormatInfo(
-                format_id   = f"{f['format_id']}+bestaudio/best",
+                format_id   = format_id,
                 label       = f"{_K_NAMES.get(height, '')}{height}p MP4",
                 ext         = "mp4",
                 resolution  = f"{width}x{height}",
-                filesize    = size,
+                filesize    = merged.get("filesize", size),
                 is_audio    = False,
                 vcodec      = f.get("vcodec", "") or "",
-                acodec      = best_acodec,
-                abr         = best_abr,
+                acodec      = merged.get("acodec", best_acodec),
+                abr         = merged.get("abr", best_abr),
                 tbr         = f.get("tbr") or 0.0,
             ))
 
