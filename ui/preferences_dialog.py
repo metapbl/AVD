@@ -124,6 +124,9 @@ class PreferencesDialog(QDialog):
         for child in self.findChildren(QWidget, options=Qt.FindChildOption.FindDirectChildrenOnly):
             child.show()
         self._load_values(values)
+        if values is None:
+            # 범위 밖 옛 값은 화면이 고쳐 보여준다 — 그 화면 값을 "저장된 값" 으로 본다
+            self._saved = self._collect()
         self._apply_style()
         # 창 크기는 가장 긴 페이지(접히는 칸까지 펼친 상태)에 맞춰 고정한다 — 페이지를 바꾸거나
         # 칸을 접고 펴도 창이 흔들리지 않게 (D090)
@@ -177,7 +180,7 @@ class PreferencesDialog(QDialog):
         self._update_apply()
 
     def _update_apply(self):
-        self.btn_apply.setEnabled(any(self.config.get(k) != v for k, v in self._collect().items()))
+        self.btn_apply.setEnabled(self._collect() != self._saved)
 
     def _build_ui(self):
         """UI 구성"""
@@ -670,6 +673,7 @@ class PreferencesDialog(QDialog):
         new_settings = self._collect()
         for key, value in new_settings.items():
             self.config.set(key, value)
+        self._saved = new_settings
         self.btn_apply.setEnabled(False)
         self.settings_saved.emit(new_settings)
 

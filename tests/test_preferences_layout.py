@@ -101,6 +101,12 @@ def test_apply_is_enabled_only_while_something_changed(app):
     assert not dlg.btn_apply.isEnabled()
 
 
+def test_out_of_range_saved_value_does_not_enable_apply(app):
+    # 옛 설정 파일의 범위 밖 값은 화면이 고쳐 보여줄 뿐 사용자가 바꾼 것이 아니다
+    dlg = _shown(app, max_concurrent=99, mp3_gain_db=200.0, ui_language="xx")
+    assert not dlg.btn_apply.isEnabled()
+
+
 def test_apply_saves_and_keeps_the_window_open(app):
     config = _Config(DEFAULT_CONFIG)
     dlg = PreferencesDialog(config)
