@@ -18,13 +18,10 @@ DEFAULT_CONFIG = {
     # 기본 저장 경로: Windows 가 정한 다운로드 폴더 (사용자가 옮겼으면 옮긴 위치)
     "save_path"         : str(Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DownloadLocation))),
     "max_concurrent"    : 2,       # 동시 다운로드 최대 개수
-    "default_format"    : "bestvideo+bestaudio/best",  # 기본 화질
-    "default_ext"       : "mp4",   # 기본 확장자 (UI 노출 안 함, 잔존 키)
     "last_chosen_ext"   : "",      # FormatSelectDialog 가 기억하는 직전 선택 확장자
     "last_chosen_format_id": "",   # 직전에 고른 고정 행(최고 화질·최고 호환·MP3·M4A), 아니면 ""
     "auto_update_ytdlp" : True,    # yt-dlp 자동 업데이트 여부
     "theme_mode"        : "system",  # 화면 테마 (system=Windows 따라가기 / dark / light)
-    "language"          : "ko",    # 쓰지 않음 — 예전 파일에 "ko" 로 저장돼 있다 (D084)
     "ui_language"       : "system",  # 화면 언어 (system=OS 따라가기 / en / ko / zh_CN / ja / es / ru, F17)
     "mp3_gain_enabled"  : False,   # MP3 다운로드 시 음량 정규화 여부
     "mp3_gain_db"       : 89.0,    # 목표 음량 (dB). 75.0~105.0 범위, 기본 89.0
