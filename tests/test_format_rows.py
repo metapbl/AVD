@@ -84,6 +84,14 @@ def test_top_rows_stay_blank_when_nothing_to_predict():
     assert _rows([OPUS])[0].acodec == "opus"
 
 
+def test_same_height_row_uses_ytdlp_best_like_top_row():
+    # yt-dlp 목록은 나쁜 것→좋은 것 순. 같은 높이면 뒤의 것을 행으로 — "최고 화질" 행과 코덱이 같다
+    vp9_4k = {**AV1_4K, "format_id": "313", "vcodec": "vp9", "ext": "webm"}
+    rows = _rows([AAC, OPUS, H264, vp9_4k, AV1_4K])
+    assert rows[4].format_id == "401+bestaudio/best"
+    assert rows[4].vcodec == rows[0].vcodec == "av01.0.12M.08"
+
+
 def test_8k_row_label():
     eight_k = {**AV1_4K, "format_id": "702", "height": 4320, "width": 7680}
     assert _rows([eight_k])[4].label == "8K 4320p MP4"

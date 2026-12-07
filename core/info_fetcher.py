@@ -279,9 +279,10 @@ class InfoFetcher:
                 continue
             video_formats.append(f)
 
-        # 높은 해상도 순 정렬 후 중복 해상도 제거
+        # 높은 해상도 순 정렬 후 중복 해상도 제거. yt-dlp 목록은 나쁜 것→좋은 것 순이라
+        # 뒤집어 두면 같은 높이에서 yt-dlp 가 가장 좋다고 본 형식이 남는다 (안정 정렬)
         seen_heights = set()
-        for f in sorted(video_formats,
+        for f in sorted(reversed(video_formats),
                         key=lambda x: x.get("height", 0),
                         reverse=True):
             height = f.get("height", 0)
