@@ -124,6 +124,7 @@
 - `.gitignore` 는 이미 추적 중인 파일에 무효 → `git rm --cached <path>`
 - `git diff` 가 `:` 에서 멈추면 페이저 — `git --no-pager diff`
 - 동시 다운로드는 단일 프로세스 yt-dlp 특성상 1~3개가 안정 (기본 2)
+- 영구 오류 시험용 YouTube 주소 (VERIFY 2-D): 없는 영상 `zzzzzzzzzzz`, 비공개 `yZIXLfi8CZQ`, 멤버십 전용 `BeuiNvD3mzg`, 업로더 삭제 `SCDYe0WwHJU` (`watch?v=` 뒤에 붙인다)
 
 ## R§6 UI·작업 원칙 (D019)
 - 같은 낱말이 두 대상을 가리키면 대상부터 확정한다 ("썸네일" — D004)
