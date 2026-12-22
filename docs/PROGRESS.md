@@ -1,11 +1,11 @@
 # PROGRESS — AV_Downloader (AVD)
 
 ## 상태
-- 단계: 7 계획 대기 · 서른네 번째 계획 `docs/plans/2026-12-07-release-1.8.1.md` done
+- 단계: 8 구현 · 서른다섯 번째 계획 `docs/plans/2026-12-22-help-window.md` active (작업 1)
 - 갱신: 2026-12-22 · 벤더링 gaindb 1.6.1(D097, GainDB 세션 요청): APE 머리만 남은 MP3 에 게인을 쓰면 끝 오디오를 덮던 것 수정. README 6개·NOTICE·REFERENCE 의 번들 버전 표기 1.2.0→1.6.1. PRD §4 표는 아직 1.6.0 (승인본이라 discover 필요). 이전: 2026-12-09 · VERIFY 2-D 업로더 삭제 영상(`SCDYe0WwHJU`)도 재시도 없이 ERROR·라벨 "영상을 찾을 수 없습니다"(함수 확인), 영구 오류 시험용 주소 4개를 REFERENCE R§5 에 모음. 이전: 2026-12-07 사람 확인 항목 대리 판정(D036): D041 재시작 분기, VERIFY 2-C 재시도 버튼, 2-D 비공개·멤버십 전용 영상 — 모두 통과. 테마 테스트 간헐 실패는 10회 더 재현 안 됨. 이전: v1.8.1 게시(태그 `d405e10`, Latest): 화질 선택 창 해상도 행이 같은 높이의 가장 좋은 형식을 받고 실제로 합칠 오디오·크기를 적음, 환경설정 "적용" 이 범위 밖 옛 값으로 켜지던 것 수정, 쓰지 않는 설정 키 3개 삭제. Windows 텍스트 크기는 한계로 둠(D095). 이전: v1.8.0 게시(태그 `5131c3e`, Latest): Arche Light/Dark 2.0.3·고대비(D094), GaindB 1.6.0·SciPy 제거로 zip 108→74MB(D093), README macOS 소스 실행만(D092), 주 화면 감사 7건·"폴더 열기"·버튼 폭 정렬·음량 설명 글 9pt·환경설정 입력값 유지·화질 선택 창 테마 따름. OPEN 미결 0
 
 ## 다음 할 일
-1. (없음) 정해진 다음 작업 없음
+1. 작업 1 도움말 창·F1 — `ui/help_dialog.py > HelpDialog`, `ui/main_window.py > _on_help` (테스트 먼저, 번역 같은 커밋)
 
 ## 미해결
 - (한계) 글자 크기가 Windows '텍스트 크기' 설정을 따르지 않음 — 디스플레이 배율만 따름. CastPlayer·GaindB 와 같음 (D095)
