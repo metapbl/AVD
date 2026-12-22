@@ -282,11 +282,11 @@ Work folder: {1}</translation>
         <translation>Quick start</translation>
     </message>
     <message>
-        <source>영상 링크를 복사해 창에서 Ctrl+V 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
-화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2}·{3} 으로 파일을 엽니다.
+        <source>영상 링크를 복사해 창에서 {paste} 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
+화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2} 로 저장 폴더를, {3} 으로 파일을 엽니다.
 같은 이름의 파일은 덮어쓰지 않고 &apos;제목 (1).mp4&apos; 처럼 따로 저장합니다. 항목 오른쪽의 ✕ 표시와 {4} 는 목록에서만 지웁니다. 확인 창에서 파일 삭제 칸을 체크했을 때만 파일도 지우며, 지운 파일은 되돌릴 수 없습니다.</source>
-        <translation>Copy a video link and press Ctrl+V in the window. You can also click the {0} button or drag the link onto the window. Pasting several lines at once adds one item per link.
-Choose a quality and click {1}; the list shows progress, speed and time left. When it finishes, open the file with {2} or {3}.
+        <translation>Copy a video link and press {paste} in the window. You can also click the {0} button or drag the link onto the window. Pasting several lines at once adds one item per link.
+Choose a quality and click {1}; the list shows progress, speed and time left. When it finishes, {2} opens the save folder and {3} opens the file.
 A file with the same name is never overwritten; the new one is saved as &apos;Title (1).mp4&apos;. The ✕ mark on the right of an item and {4} only clear the list. Files are deleted only when you tick the file deletion box in the confirmation window, and deleted files cannot be restored.</translation>
     </message>
     <message>

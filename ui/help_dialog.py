@@ -26,10 +26,10 @@ TOPICS = {
     "quick": (
         QT_TRANSLATE_NOOP("HelpDialog", "빠른 시작"),
         QT_TRANSLATE_NOOP("HelpDialog",
-            "영상 링크를 복사해 창에서 Ctrl+V 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 "
+            "영상 링크를 복사해 창에서 {paste} 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 "
             "끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.\n"
             "화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. "
-            "끝나면 {2}·{3} 으로 파일을 엽니다.\n"
+            "끝나면 {2} 로 저장 폴더를, {3} 으로 파일을 엽니다.\n"
             "같은 이름의 파일은 덮어쓰지 않고 '제목 (1).mp4' 처럼 따로 저장합니다. 항목 오른쪽의 ✕ 표시와 "
             "{4} 는 목록에서만 지웁니다. 확인 창에서 파일 삭제 칸을 체크했을 때만 파일도 지우며, "
             "지운 파일은 되돌릴 수 없습니다."),
@@ -181,9 +181,10 @@ class HelpDialog(QDialog):
         if key == "keys":
             html += _keys_html()
         else:
+            paste = QKeySequence(QKeySequence.StandardKey.Paste).toString(QKeySequence.SequenceFormat.NativeText)
             shown = [f"<b>{escape(translate(ctx, src))}</b>" for ctx, src in names]
             for para in translate("HelpDialog", body).split("\n"):
-                html += f"<p>{escape(para).format(*shown)}</p>"
+                html += f"<p>{escape(para).format(*shown, paste=paste)}</p>"
         if key == "cookies":
             html += f'<p><a href="{escape(cookie_help_url())}">{escape(translate("HelpDialog", QT_TRANSLATE_NOOP("HelpDialog", "README 의 로그인 쿠키 안내 열기")))}</a></p>'
         self.browser.setHtml(html)

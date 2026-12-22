@@ -137,9 +137,16 @@ def _ts_sources(context):
 
 def test_screen_names_in_help_are_real_screen_texts():
     # 도움말은 화면 이름을 직접 쓰지 않고 화면의 번역 문구를 그대로 끼워 넣는다 (help.md §2)
+    # .ts 에는 도움말 자신의 QT_TRANSLATE_NOOP 도 들어가므로, 도움말 밖 화면 코드에 같은 문구가 있는지도 본다
+    root = I18N.parent
+    screen_code = "".join(
+        p.read_text(encoding="utf-8") for d in ("ui", "core") for p in (root / d).glob("*.py")
+        if p.name != "help_dialog.py"
+    )
     for _title, _body, names in TOPICS.values():
         for context, source in names:
             assert source in _ts_sources(context), (context, source)
+            assert f'"{source}"' in screen_code, (context, source)
 
 
 @pytest.mark.parametrize("lang", LANGS)

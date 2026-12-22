@@ -282,11 +282,11 @@ Carpeta de trabajo: {1}</translation>
         <translation>Inicio rápido</translation>
     </message>
     <message>
-        <source>영상 링크를 복사해 창에서 Ctrl+V 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
-화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2}·{3} 으로 파일을 엽니다.
+        <source>영상 링크를 복사해 창에서 {paste} 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
+화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2} 로 저장 폴더를, {3} 으로 파일을 엽니다.
 같은 이름의 파일은 덮어쓰지 않고 &apos;제목 (1).mp4&apos; 처럼 따로 저장합니다. 항목 오른쪽의 ✕ 표시와 {4} 는 목록에서만 지웁니다. 확인 창에서 파일 삭제 칸을 체크했을 때만 파일도 지우며, 지운 파일은 되돌릴 수 없습니다.</source>
-        <translation>Copia el enlace de un vídeo y pulsa Ctrl+V en la ventana. También puedes pulsar el botón {0} o arrastrar el enlace a la ventana. Si pegas varias líneas a la vez, se crea un elemento por enlace.
-Elige la calidad y pulsa {1}; la lista muestra el progreso, la velocidad y el tiempo restante. Al terminar, abre el archivo con {2} o {3}.
+        <translation>Copia el enlace de un vídeo y pulsa {paste} en la ventana. También puedes pulsar el botón {0} o arrastrar el enlace a la ventana. Si pegas varias líneas a la vez, se crea un elemento por enlace.
+Elige la calidad y pulsa {1}; la lista muestra el progreso, la velocidad y el tiempo restante. Al terminar, {2} abre la carpeta de destino y {3} abre el archivo.
 Un archivo con el mismo nombre nunca se sobrescribe: el nuevo se guarda como «Título (1).mp4». La marca ✕ a la derecha de un elemento y {4} solo quitan elementos de la lista. Los archivos solo se borran si marcas la casilla de borrar archivos en la ventana de confirmación, y los archivos borrados no se pueden recuperar.</translation>
     </message>
     <message>
