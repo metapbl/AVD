@@ -14,7 +14,7 @@ Global constraints:
 Test seam: `MainWindow`(F1 키·`btn_help` 클릭 → `HelpDialog`), `HelpDialog`(목차 앵커, Esc, `LanguageChange`)
 
 ## Tasks
-- [ ] 1. 도움말 창과 F1 — `ui/help_dialog.py > HelpDialog`, `ui/main_window.py > _build_toolbar·_on_help`, `i18n/*`
+- [ ] 1. (일시중지 2026-12-22 — 도움말 스킬 개정 뒤 그 스킬로 적용, 창 모양 미결) 도움말 창과 F1 — `ui/help_dialog.py > HelpDialog`, `ui/main_window.py > _build_toolbar·_on_help`, `i18n/*`
   - 먼저 실패하는 테스트 `tests/test_help_dialog.py`: F1 키(`QTest.keyClick`)와 버튼 클릭이 창을 띄우고 주 창이 모달로 막히지 않음 / 두 번 열어도 `HelpDialog` 하나 / 모달 창(`.open()`)이 떠 있으면 F1 로 안 열림 / 목차 링크 9개(빠른 시작·화질 선택 창·플레이리스트·대기열·재시도와 오류·음량 정규화·로그인 쿠키·자동 업데이트·단축키)가 본문 앵커로 이어짐 / Esc 로 닫힘 / English 로 바꾸면 열린 창 제목·본문이 영어
   - 구현 뒤 `tools/update_translations.py` → 5개 언어 `.ts` 를 채우고 `.qm` 생성. CHANGELOG 항목
   - 확인: `venv\Scripts\python -m pytest tests/test_help_dialog.py tests/test_translations.py -q` 통과, 전체 테스트 통과, ruff 에 새 오류 없음(기존 `core/info_fetcher.py` C414 하나는 별건)
