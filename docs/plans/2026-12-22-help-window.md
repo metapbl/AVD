@@ -15,11 +15,12 @@ Global constraints:
 Test seam: `MainWindow`(도움말 단축키·`btn_help` 클릭 → `HelpDialog`), `HelpDialog`(주제 목록·Esc·`LanguageChange`·테마 변경)
 
 ## Tasks
-- [ ] 1. 도움말 창과 단축키 — `ui/help_dialog.py > HelpDialog`, `ui/main_window.py > _build_toolbar·_on_help`, `i18n/*`
+- [x] 1. 도움말 창과 단축키 — `ui/help_dialog.py > HelpDialog`, `ui/main_window.py > _build_toolbar·_on_help`, `i18n/*`
   - 2026-12-22 한 페이지 판·버튼·F1 을 만들어 작업 트리에 둠(커밋 안 함) → 스킬 개정 뒤 왼쪽 목록으로 다시 만든다
   - 먼저 실패하는 테스트 `tests/test_help_dialog.py`: 단축키(`QKeySequence.StandardKey.HelpContents`)와 버튼이 창을 띄우고 주 창이 막히지 않음 / 다시 열어도 하나 / 모달 창이 떠 있으면 안 열림 / 열면 첫 주제 선택, 화살표로 9주제 모두 이동, Esc 로 닫힘 / 창 높이 ≤ 화면의 쓸 수 있는 높이(6개 언어) / 언어·테마를 바꾸면 고른 주제 유지·글이 그 언어 / 6개 언어에서 도움말이 가리키는 화면 이름이 실제 화면 문구와 같음
   - 한국어 문구를 help.md §2 로 보강하고 실제 창 캡처로 사용자 승인 → 5개 언어 `.ts`·`.qm`. CHANGELOG 항목
   - 확인: `venv\Scripts\python -m pytest tests/test_help_dialog.py tests/test_translations.py -q` 통과, 전체 테스트 통과, ruff 에 새 오류 없음(기존 `core/info_fetcher.py` C414 는 별건) | 실기: 사용자 문구 승인
+  - 결과: 2026-12-22 `feat(ui)` 4b7e748 — 사용자가 실제 창 캡처로 한국어 문구 승인("승인, 번역"). 5개 언어 번역(unfinished 0). 640x440 에서 6개 언어 모두 스크롤 없음(러시아어 400 에선 38px 넘쳐 440 으로). 전체 463 통과, ruff 는 기존 C414 하나뿐. 테스트 고침: 기존 closeEvent 가짜 창에 `_help`, `test_playlist_enter_adds_and_keeps_unchecked_rows` 가 남기던 모달 창 닫기
 - [ ] 2. README·스크린샷 — README 6개, `tools/make_screenshots.py` (after: 1)
   - 사용법에 "도움말 — 도움말 버튼이나 F1(macOS Cmd+?)" 한 줄(6개 언어). 스크린샷 생성기를 v5 로 올려 다시 돌리고 README 6개 링크를 v5 로
   - 확인: `venv\Scripts\python -m pytest tests/test_readme.py -q` 통과, 새 `main-*-v5.png` 에 도움말 버튼이 보임(눈으로 그림 확인)
