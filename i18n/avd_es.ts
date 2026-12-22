@@ -276,6 +276,115 @@ Carpeta de trabajo: {1}</translation>
     </message>
 </context>
 <context>
+    <name>HelpDialog</name>
+    <message>
+        <source>빠른 시작</source>
+        <translation>Inicio rápido</translation>
+    </message>
+    <message>
+        <source>영상 링크를 복사해 창에서 Ctrl+V 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
+화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2}·{3} 으로 파일을 엽니다.
+같은 이름의 파일은 덮어쓰지 않고 &apos;제목 (1).mp4&apos; 처럼 따로 저장합니다. 항목 오른쪽의 ✕ 표시와 {4} 는 목록에서만 지웁니다. 확인 창에서 파일 삭제 칸을 체크했을 때만 파일도 지우며, 지운 파일은 되돌릴 수 없습니다.</source>
+        <translation>Copia el enlace de un vídeo y pulsa Ctrl+V en la ventana. También puedes pulsar el botón {0} o arrastrar el enlace a la ventana. Si pegas varias líneas a la vez, se crea un elemento por enlace.
+Elige la calidad y pulsa {1}; la lista muestra el progreso, la velocidad y el tiempo restante. Al terminar, abre el archivo con {2} o {3}.
+Un archivo con el mismo nombre nunca se sobrescribe: el nuevo se guarda como «Título (1).mp4». La marca ✕ a la derecha de un elemento y {4} solo quitan elementos de la lista. Los archivos solo se borran si marcas la casilla de borrar archivos en la ventana de confirmación, y los archivos borrados no se pueden recuperar.</translation>
+    </message>
+    <message>
+        <source>화질 선택 창</source>
+        <translation>Ventana de calidad</translation>
+    </message>
+    <message>
+        <source>{0} 은 yt-dlp 가 가장 좋은 영상과 오디오를 골라 합칩니다. {1} 은 거의 어디서나 재생되는 MP4 입니다. 해상도별 행은 그 높이에서 가장 좋은 형식과 예상 크기를 보여 줍니다.
+{2} 와 {3} 은 소리만 저장합니다. 고른 형식은 다음에도 기억합니다.</source>
+        <translation>{0} deja que yt-dlp elija y combine el mejor vídeo y audio. {1} es un MP4 que se reproduce casi en cualquier lugar. Cada fila de resolución muestra el mejor formato a esa altura y su tamaño estimado.
+{2} y {3} guardan solo el sonido. Tu elección se recuerda para la próxima vez.</translation>
+    </message>
+    <message>
+        <source>플레이리스트</source>
+        <translation>Listas de reproducción</translation>
+    </message>
+    <message>
+        <source>플레이리스트 링크를 넣으면 항목 목록이 뜹니다(500개까지). 받을 항목만 체크하고 창 아래에서 영상이나 MP3·M4A 를 고른 뒤 {0} 를 누르세요. 화질 선택 창은 뜨지 않고, 고른 형태가 모든 항목에 쓰입니다.</source>
+        <translation>Al añadir el enlace de una lista de reproducción se abre la lista de sus elementos (hasta 500). Marca solo los que quieras, elige vídeo, MP3 o M4A en la parte inferior de la ventana y pulsa {0}. No se abre la ventana de calidad: el tipo elegido se usa para todos los elementos.</translation>
+    </message>
+    <message>
+        <source>대기열과 동시 다운로드</source>
+        <translation>Cola y descargas simultáneas</translation>
+    </message>
+    <message>
+        <source>동시에 받는 수는 {0} 의 {1} 에서 {2} 로 정합니다(기본 2). 나머지는 대기 중으로 기다렸다가 차례로 시작합니다.
+병합·변환 단계에 들어간 항목은 자리를 비워 주어 다음 항목이 먼저 시작합니다.</source>
+        <translation>Cuántas descargas se hacen a la vez se ajusta con {2} en {0} &gt; {1} (por defecto, 2). El resto espera en la cola y empieza por turno.
+Un elemento que llega a la fase de combinar o convertir libera su puesto para que el siguiente empiece antes.</translation>
+    </message>
+    <message>
+        <source>재시도와 오류</source>
+        <translation>Reintentos y errores</translation>
+    </message>
+    <message>
+        <source>네트워크 끊김 같은 일시적인 오류는 2초·5초·10초 뒤 세 번까지 자동으로 다시 시도합니다. 비공개·삭제된 영상처럼 다시 해도 안 되는 오류는 곧바로 오류로 남습니다.
+오류 항목의 {0} 로 원문을 보고 {1} 로 다시 받습니다. 받는 중에 창을 닫으면 확인한 뒤 진행 중인 다운로드를 취소하고 닫습니다.</source>
+        <translation>Los errores temporales, como un corte de conexión, se reintentan automáticamente hasta tres veces, tras 2, 5 y 10 segundos. Los errores que no se resuelven al reintentar, como un vídeo privado o borrado, quedan como error de inmediato.
+Con {0} en un elemento con error ves el mensaje original, y con {1} lo vuelves a descargar. Si cierras la ventana durante una descarga, primero se pide confirmación y luego se cancelan las descargas en curso y se cierra.</translation>
+    </message>
+    <message>
+        <source>MP3 음량 정규화</source>
+        <translation>Normalización del volumen MP3</translation>
+    </message>
+    <message>
+        <source>{0} 의 {1} 에서 {2} 를 켜면 MP3 를 받은 뒤 음량을 {3} 에 맞춥니다. 받은 MP3 파일을 고치지만 소리를 다시 인코딩하지 않는 무손실 방식(ReplayGain)입니다. AVD 에는 되돌리는 기능이 없습니다.
+값이 높을수록 커지지만 클리핑(왜곡) 위험이 있습니다. 정규화가 실패해도 받은 파일은 남습니다.</source>
+        <translation>Activa {2} en {0} &gt; {1} para ajustar cada MP3 a {3} después de descargarlo. Esto modifica el archivo MP3 descargado, pero sin pérdida (ReplayGain), sin volver a codificar el sonido. AVD no tiene forma de deshacerlo.
+Los valores más altos suenan más fuerte, pero con riesgo de saturación (distorsión). Si la normalización falla, el archivo descargado se conserva.</translation>
+    </message>
+    <message>
+        <source>로그인 쿠키</source>
+        <translation>Cookies de inicio de sesión</translation>
+    </message>
+    <message>
+        <source>연령 제한처럼 로그인해야 볼 수 있는 영상은 {0} 의 {1} 에서 {2} 나 {3} 을 고릅니다. 기본은 꺼져 있습니다.
+AVD 는 쿠키를 복사·저장하지 않고 cookies.txt 를 고치지 않습니다. cookies.txt 만드는 법은 아래 링크의 README 안내를 보세요(인터넷 필요).</source>
+        <translation>Para vídeos que requieren iniciar sesión, como los que tienen restricción de edad, elige {2} o {3} en {0} &gt; {1}. Está desactivado por defecto.
+AVD no copia ni guarda las cookies y no modifica cookies.txt. Para crear un archivo cookies.txt, consulta la guía del README en el enlace de abajo (requiere internet).</translation>
+    </message>
+    <message>
+        <source>yt-dlp 자동 업데이트</source>
+        <translation>Actualización automática de yt-dlp</translation>
+    </message>
+    <message>
+        <source>앱을 시작할 때 yt-dlp 새 버전이 있으면 업데이트할지 묻습니다. 사이트가 바뀌어 받기가 실패하면 대부분 업데이트로 해결됩니다. {0} 을 끄면 묻지 않습니다.</source>
+        <translation>Al iniciar la app, si hay una versión nueva de yt-dlp, pregunta si quieres actualizar. Cuando las descargas fallan porque un sitio cambió, actualizar suele solucionarlo. Desactiva {0} para que no vuelva a preguntar.</translation>
+    </message>
+    <message>
+        <source>단축키</source>
+        <translation>Atajos de teclado</translation>
+    </message>
+    <message>
+        <source>클립보드의 링크 추가</source>
+        <translation>Añadir los enlaces del portapapeles</translation>
+    </message>
+    <message>
+        <source>이 도움말</source>
+        <translation>Esta ayuda</translation>
+    </message>
+    <message>
+        <source>열린 창의 기본 버튼</source>
+        <translation>Botón predeterminado de la ventana abierta</translation>
+    </message>
+    <message>
+        <source>열린 창 닫기</source>
+        <translation>Cerrar la ventana abierta</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>Ayuda</translation>
+    </message>
+    <message>
+        <source>닫기</source>
+        <translation>Cerrar</translation>
+    </message>
+</context>
+<context>
     <name>InfoFetcher</name>
     <message>
         <source>제목 없음</source>
@@ -586,6 +695,10 @@ Reiníciala cuando terminen para usar la nueva versión.</translation>
     <message>
         <source>설정</source>
         <translation>Ajustes</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>Ayuda</translation>
     </message>
     <message>
         <source>정보</source>

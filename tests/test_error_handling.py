@@ -127,7 +127,7 @@ def test_close_waits_for_update_check():
     fake = SimpleNamespace(
         download_manager=SimpleNamespace(unfinished_count=lambda: 0, shutdown=lambda: None),
         _update_check_worker=SimpleNamespace(wait=lambda ms: waited.append(ms)),
-        hide=lambda: None,
+        hide=lambda: None, _help=None,
         config=SimpleNamespace(set=lambda k, v: None),
         saveGeometry=QByteArray,
     )

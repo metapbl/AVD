@@ -276,6 +276,115 @@
     </message>
 </context>
 <context>
+    <name>HelpDialog</name>
+    <message>
+        <source>빠른 시작</source>
+        <translation>クイックスタート</translation>
+    </message>
+    <message>
+        <source>영상 링크를 복사해 창에서 Ctrl+V 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
+화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2}·{3} 으로 파일을 엽니다.
+같은 이름의 파일은 덮어쓰지 않고 &apos;제목 (1).mp4&apos; 처럼 따로 저장합니다. 항목 오른쪽의 ✕ 표시와 {4} 는 목록에서만 지웁니다. 확인 창에서 파일 삭제 칸을 체크했을 때만 파일도 지우며, 지운 파일은 되돌릴 수 없습니다.</source>
+        <translation>動画のリンクをコピーして、ウィンドウで Ctrl+V を押します。{0} ボタンを押すか、リンクをウィンドウにドラッグしてもかまいません。複数行をまとめて貼り付けると、リンクごとに項目ができます。
+画質を選んで {1} を押すと、リストに進行状況・速度・残り時間が表示されます。終わったら {2}・{3} でファイルを開きます。
+同じ名前のファイルは上書きせず、「タイトル (1).mp4」のように別に保存します。項目右側の ✕ 印と {4} はリストから消すだけです。確認ウィンドウでファイル削除のチェックを入れたときだけファイルも削除し、削除したファイルは元に戻せません。</translation>
+    </message>
+    <message>
+        <source>화질 선택 창</source>
+        <translation>画質選択ウィンドウ</translation>
+    </message>
+    <message>
+        <source>{0} 은 yt-dlp 가 가장 좋은 영상과 오디오를 골라 합칩니다. {1} 은 거의 어디서나 재생되는 MP4 입니다. 해상도별 행은 그 높이에서 가장 좋은 형식과 예상 크기를 보여 줍니다.
+{2} 와 {3} 은 소리만 저장합니다. 고른 형식은 다음에도 기억합니다.</source>
+        <translation>{0} は yt-dlp が最適な映像と音声を選んで結合します。{1} はほぼどこでも再生できる MP4 です。解像度ごとの行は、その高さで最適な形式と予想サイズを表示します。
+{2} と {3} は音声だけを保存します。選んだ形式は次回も記憶されます。</translation>
+    </message>
+    <message>
+        <source>플레이리스트</source>
+        <translation>プレイリスト</translation>
+    </message>
+    <message>
+        <source>플레이리스트 링크를 넣으면 항목 목록이 뜹니다(500개까지). 받을 항목만 체크하고 창 아래에서 영상이나 MP3·M4A 를 고른 뒤 {0} 를 누르세요. 화질 선택 창은 뜨지 않고, 고른 형태가 모든 항목에 쓰입니다.</source>
+        <translation>プレイリストのリンクを追加すると、項目の一覧が表示されます（500 件まで）。ダウンロードする項目だけにチェックを入れ、ウィンドウ下部で動画・MP3・M4A を選んでから {0} を押します。画質選択ウィンドウは開かず、選んだ形式がすべての項目に使われます。</translation>
+    </message>
+    <message>
+        <source>대기열과 동시 다운로드</source>
+        <translation>キューと同時ダウンロード</translation>
+    </message>
+    <message>
+        <source>동시에 받는 수는 {0} 의 {1} 에서 {2} 로 정합니다(기본 2). 나머지는 대기 중으로 기다렸다가 차례로 시작합니다.
+병합·변환 단계에 들어간 항목은 자리를 비워 주어 다음 항목이 먼저 시작합니다.</source>
+        <translation>同時にダウンロードする数は {0} &gt; {1} の {2} で設定します（既定は 2）。残りは待機中としてキューで待ち、順番に始まります。
+結合・変換の段階に入った項目は枠を空けるので、次の項目が先に始まります。</translation>
+    </message>
+    <message>
+        <source>재시도와 오류</source>
+        <translation>再試行とエラー</translation>
+    </message>
+    <message>
+        <source>네트워크 끊김 같은 일시적인 오류는 2초·5초·10초 뒤 세 번까지 자동으로 다시 시도합니다. 비공개·삭제된 영상처럼 다시 해도 안 되는 오류는 곧바로 오류로 남습니다.
+오류 항목의 {0} 로 원문을 보고 {1} 로 다시 받습니다. 받는 중에 창을 닫으면 확인한 뒤 진행 중인 다운로드를 취소하고 닫습니다.</source>
+        <translation>接続の切断などの一時的なエラーは、2 秒・5 秒・10 秒後に最大 3 回まで自動で再試行します。非公開・削除済みの動画のように再試行しても成功しないエラーは、すぐにエラーになります。
+エラーの項目の {0} で元のメッセージを確認し、{1} で再びダウンロードします。ダウンロード中にウィンドウを閉じると、確認したうえで進行中のダウンロードを取り消して閉じます。</translation>
+    </message>
+    <message>
+        <source>MP3 음량 정규화</source>
+        <translation>MP3 音量の正規化</translation>
+    </message>
+    <message>
+        <source>{0} 의 {1} 에서 {2} 를 켜면 MP3 를 받은 뒤 음량을 {3} 에 맞춥니다. 받은 MP3 파일을 고치지만 소리를 다시 인코딩하지 않는 무손실 방식(ReplayGain)입니다. AVD 에는 되돌리는 기능이 없습니다.
+값이 높을수록 커지지만 클리핑(왜곡) 위험이 있습니다. 정규화가 실패해도 받은 파일은 남습니다.</source>
+        <translation>{0} &gt; {1} で {2} をオンにすると、MP3 のダウンロード後に音量を {3} に合わせます。ダウンロードした MP3 ファイルを変更しますが、音声を再エンコードしないロスレス方式（ReplayGain）です。AVD には元に戻す機能はありません。
+値が高いほど音量は大きくなりますが、クリッピング（歪み）の危険があります。正規化に失敗しても、ダウンロードしたファイルは残ります。</translation>
+    </message>
+    <message>
+        <source>로그인 쿠키</source>
+        <translation>ログイン Cookie</translation>
+    </message>
+    <message>
+        <source>연령 제한처럼 로그인해야 볼 수 있는 영상은 {0} 의 {1} 에서 {2} 나 {3} 을 고릅니다. 기본은 꺼져 있습니다.
+AVD 는 쿠키를 복사·저장하지 않고 cookies.txt 를 고치지 않습니다. cookies.txt 만드는 법은 아래 링크의 README 안내를 보세요(인터넷 필요).</source>
+        <translation>年齢制限のようにログインが必要な動画は、{0} &gt; {1} で {2} か {3} を選びます。既定ではオフです。
+AVD は Cookie をコピー・保存せず、cookies.txt を変更しません。cookies.txt の作り方は、下のリンクの README の説明をご覧ください（インターネットが必要）。</translation>
+    </message>
+    <message>
+        <source>yt-dlp 자동 업데이트</source>
+        <translation>yt-dlp の自動更新</translation>
+    </message>
+    <message>
+        <source>앱을 시작할 때 yt-dlp 새 버전이 있으면 업데이트할지 묻습니다. 사이트가 바뀌어 받기가 실패하면 대부분 업데이트로 해결됩니다. {0} 을 끄면 묻지 않습니다.</source>
+        <translation>アプリの起動時に yt-dlp の新しいバージョンがあれば、更新するかどうかを確認します。サイトの変更でダウンロードに失敗する場合、たいていは更新で解決します。{0} をオフにすると確認しなくなります。</translation>
+    </message>
+    <message>
+        <source>단축키</source>
+        <translation>ショートカット</translation>
+    </message>
+    <message>
+        <source>클립보드의 링크 추가</source>
+        <translation>クリップボードのリンクを追加</translation>
+    </message>
+    <message>
+        <source>이 도움말</source>
+        <translation>このヘルプ</translation>
+    </message>
+    <message>
+        <source>열린 창의 기본 버튼</source>
+        <translation>開いているウィンドウの既定のボタン</translation>
+    </message>
+    <message>
+        <source>열린 창 닫기</source>
+        <translation>開いているウィンドウを閉じる</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>ヘルプ</translation>
+    </message>
+    <message>
+        <source>닫기</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
     <name>InfoFetcher</name>
     <message>
         <source>제목 없음</source>
@@ -586,6 +695,10 @@
     <message>
         <source>설정</source>
         <translation>設定</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>ヘルプ</translation>
     </message>
     <message>
         <source>정보</source>

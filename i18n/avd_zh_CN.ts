@@ -276,6 +276,115 @@
     </message>
 </context>
 <context>
+    <name>HelpDialog</name>
+    <message>
+        <source>빠른 시작</source>
+        <translation>快速入门</translation>
+    </message>
+    <message>
+        <source>영상 링크를 복사해 창에서 Ctrl+V 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
+화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2}·{3} 으로 파일을 엽니다.
+같은 이름의 파일은 덮어쓰지 않고 &apos;제목 (1).mp4&apos; 처럼 따로 저장합니다. 항목 오른쪽의 ✕ 표시와 {4} 는 목록에서만 지웁니다. 확인 창에서 파일 삭제 칸을 체크했을 때만 파일도 지우며, 지운 파일은 되돌릴 수 없습니다.</source>
+        <translation>复制视频链接，在窗口中按 Ctrl+V。也可以点击 {0} 按钮，或把链接拖到窗口上。一次粘贴多行时，每个链接各添加一项。
+选择画质后点击 {1}，列表中会显示进度、速度和剩余时间。完成后用 {2} 或 {3} 打开文件。
+同名文件不会被覆盖，新文件另存为“标题 (1).mp4”。条目右侧的 ✕ 标记和 {4} 只从列表中移除。只有在确认窗口中勾选删除文件时才会删除文件，删除的文件无法恢复。</translation>
+    </message>
+    <message>
+        <source>화질 선택 창</source>
+        <translation>画质选择窗口</translation>
+    </message>
+    <message>
+        <source>{0} 은 yt-dlp 가 가장 좋은 영상과 오디오를 골라 합칩니다. {1} 은 거의 어디서나 재생되는 MP4 입니다. 해상도별 행은 그 높이에서 가장 좋은 형식과 예상 크기를 보여 줍니다.
+{2} 와 {3} 은 소리만 저장합니다. 고른 형식은 다음에도 기억합니다.</source>
+        <translation>{0} 由 yt-dlp 挑选最佳视频和音频并合并。{1} 是几乎在任何地方都能播放的 MP4。各分辨率行显示该高度下的最佳格式和预计大小。
+{2} 和 {3} 只保存声音。所选格式下次会被记住。</translation>
+    </message>
+    <message>
+        <source>플레이리스트</source>
+        <translation>播放列表</translation>
+    </message>
+    <message>
+        <source>플레이리스트 링크를 넣으면 항목 목록이 뜹니다(500개까지). 받을 항목만 체크하고 창 아래에서 영상이나 MP3·M4A 를 고른 뒤 {0} 를 누르세요. 화질 선택 창은 뜨지 않고, 고른 형태가 모든 항목에 쓰입니다.</source>
+        <translation>添加播放列表链接后会显示其中的条目（最多 500 个）。只勾选要下载的条目，在窗口下方选择视频、MP3 或 M4A，然后点击 {0}。不会打开画质选择窗口，所选类型用于所有条目。</translation>
+    </message>
+    <message>
+        <source>대기열과 동시 다운로드</source>
+        <translation>队列与同时下载</translation>
+    </message>
+    <message>
+        <source>동시에 받는 수는 {0} 의 {1} 에서 {2} 로 정합니다(기본 2). 나머지는 대기 중으로 기다렸다가 차례로 시작합니다.
+병합·변환 단계에 들어간 항목은 자리를 비워 주어 다음 항목이 먼저 시작합니다.</source>
+        <translation>同时下载的数量在 {0} &gt; {1} 的 {2} 中设置（默认 2）。其余条目在队列中等待，依次开始。
+进入合并或转换阶段的条目会让出位置，下一个条目可以先开始。</translation>
+    </message>
+    <message>
+        <source>재시도와 오류</source>
+        <translation>重试与错误</translation>
+    </message>
+    <message>
+        <source>네트워크 끊김 같은 일시적인 오류는 2초·5초·10초 뒤 세 번까지 자동으로 다시 시도합니다. 비공개·삭제된 영상처럼 다시 해도 안 되는 오류는 곧바로 오류로 남습니다.
+오류 항목의 {0} 로 원문을 보고 {1} 로 다시 받습니다. 받는 중에 창을 닫으면 확인한 뒤 진행 중인 다운로드를 취소하고 닫습니다.</source>
+        <translation>网络中断等临时错误会在 2 秒、5 秒、10 秒后自动重试，最多三次。私密或已删除的视频等重试也无法成功的错误会直接显示为错误。
+在出错的条目上用 {0} 查看原始信息，用 {1} 重新下载。下载过程中关闭窗口时，会先确认，然后取消正在进行的下载并关闭。</translation>
+    </message>
+    <message>
+        <source>MP3 음량 정규화</source>
+        <translation>MP3 音量标准化</translation>
+    </message>
+    <message>
+        <source>{0} 의 {1} 에서 {2} 를 켜면 MP3 를 받은 뒤 음량을 {3} 에 맞춥니다. 받은 MP3 파일을 고치지만 소리를 다시 인코딩하지 않는 무손실 방식(ReplayGain)입니다. AVD 에는 되돌리는 기능이 없습니다.
+값이 높을수록 커지지만 클리핑(왜곡) 위험이 있습니다. 정규화가 실패해도 받은 파일은 남습니다.</source>
+        <translation>在 {0} &gt; {1} 中打开 {2} 后，每个 MP3 下载完成后会把音量调整到 {3}。这会修改下载的 MP3 文件，但采用不重新编码声音的无损方式（ReplayGain）。AVD 没有撤销功能。
+数值越高声音越大，但有削波（失真）的风险。标准化失败时，下载的文件仍会保留。</translation>
+    </message>
+    <message>
+        <source>로그인 쿠키</source>
+        <translation>登录 Cookie</translation>
+    </message>
+    <message>
+        <source>연령 제한처럼 로그인해야 볼 수 있는 영상은 {0} 의 {1} 에서 {2} 나 {3} 을 고릅니다. 기본은 꺼져 있습니다.
+AVD 는 쿠키를 복사·저장하지 않고 cookies.txt 를 고치지 않습니다. cookies.txt 만드는 법은 아래 링크의 README 안내를 보세요(인터넷 필요).</source>
+        <translation>年龄限制等需要登录才能观看的视频，请在 {0} &gt; {1} 中选择 {2} 或 {3}。默认关闭。
+AVD 不会复制或保存 Cookie，也不会修改 cookies.txt。cookies.txt 的制作方法请看下方链接中的 README 说明（需要联网）。</translation>
+    </message>
+    <message>
+        <source>yt-dlp 자동 업데이트</source>
+        <translation>yt-dlp 自动更新</translation>
+    </message>
+    <message>
+        <source>앱을 시작할 때 yt-dlp 새 버전이 있으면 업데이트할지 묻습니다. 사이트가 바뀌어 받기가 실패하면 대부분 업데이트로 해결됩니다. {0} 을 끄면 묻지 않습니다.</source>
+        <translation>启动应用时，如果有新版 yt-dlp，会询问是否更新。网站变化导致下载失败时，大多可以通过更新解决。关闭 {0} 后就不再询问。</translation>
+    </message>
+    <message>
+        <source>단축키</source>
+        <translation>快捷键</translation>
+    </message>
+    <message>
+        <source>클립보드의 링크 추가</source>
+        <translation>从剪贴板添加链接</translation>
+    </message>
+    <message>
+        <source>이 도움말</source>
+        <translation>本帮助</translation>
+    </message>
+    <message>
+        <source>열린 창의 기본 버튼</source>
+        <translation>打开的窗口的默认按钮</translation>
+    </message>
+    <message>
+        <source>열린 창 닫기</source>
+        <translation>关闭打开的窗口</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>닫기</source>
+        <translation>关闭</translation>
+    </message>
+</context>
+<context>
     <name>InfoFetcher</name>
     <message>
         <source>제목 없음</source>
@@ -586,6 +695,10 @@
     <message>
         <source>설정</source>
         <translation>设置</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>帮助</translation>
     </message>
     <message>
         <source>정보</source>

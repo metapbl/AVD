@@ -39,6 +39,7 @@ from ui.confirm_remove_dialog import ConfirmRemoveDialog
 from ui.download_item_widget import DownloadItemWidget
 from ui.error_detail_dialog import ErrorDetailDialog
 from ui.format_select_dialog import FormatSelectDialog
+from ui.help_dialog import HelpDialog
 from ui.preferences_dialog import PreferencesDialog
 from ui.update_progress_dialog import UpdateProgressDialog
 from utils.config_manager import ConfigManager
@@ -266,6 +267,8 @@ class MainWindow(QMainWindow):
             self.restoreGeometry(QByteArray.fromBase64(geometry.encode("ascii")))
         self.setAcceptDrops(True)
         QShortcut(QKeySequence(QKeySequence.StandardKey.Paste), self, self._on_paste_links)
+        QShortcut(QKeySequence(QKeySequence.StandardKey.HelpContents), self, self._on_help)  # F1, macOS Cmd+?
+        self._help: HelpDialog | None = None
         self._build_ui()
         self._retranslate()
         self._apply_style()
@@ -367,6 +370,12 @@ class MainWindow(QMainWindow):
         self.btn_prefs.setFixedHeight(36)
         self.btn_prefs.clicked.connect(self._on_preferences)
         layout.addWidget(self.btn_prefs)
+
+        self.btn_help = QPushButton()
+        self.btn_help.setObjectName("btnHelp")
+        self.btn_help.setFixedHeight(36)
+        self.btn_help.clicked.connect(self._on_help)
+        layout.addWidget(self.btn_help)
 
         self.btn_about = QPushButton()
         self.btn_about.setObjectName("btnAbout")
@@ -1228,6 +1237,16 @@ class MainWindow(QMainWindow):
         apply_language(QApplication.instance(),
                        resolve_language(self.config.get("ui_language", "system"), QLocale.system().uiLanguages()[0]))
 
+    def _on_help(self):
+        """도움말 버튼·도움말 단축키 — 비모달 창 하나. 다른 창이 떠 있으면 열지 않는다 (D098)"""
+        if QApplication.activeModalWidget() is not None:
+            return
+        if self._help is None:
+            self._help = HelpDialog(self)
+        self._help.show()
+        self._help.raise_()
+        self._help.activateWindow()
+
     def _on_about(self):
         """정보 버튼 클릭 (D077)"""
         about_dialog.AboutDialog(self).exec()
@@ -1334,6 +1353,8 @@ class MainWindow(QMainWindow):
                 event.ignore()
                 return
 
+        if self._help is not None:
+            self._help.close()  # 도움말 창은 주 창과 함께 닫힌다 (D101)
         self.config.set("window_geometry", self.saveGeometry().toBase64().data().decode("ascii"))
         if count:
             self.hide()
@@ -1353,6 +1374,7 @@ class MainWindow(QMainWindow):
         self.btn_clear_done.setToolTip(translate("MainWindow", "완료된 항목을 목록에서 지웁니다. 파일은 지우지 않습니다."))
         self.btn_clear_list.setText(translate("MainWindow", "목록 비우기"))
         self.btn_prefs.setText(translate("MainWindow", "설정"))
+        self.btn_help.setText(translate("MainWindow", "도움말"))
         self.btn_about.setText(translate("MainWindow", "정보"))
         self.lbl_banner.setText(translate("MainWindow", "플레이리스트 정보를 가져오는 중입니다..."))
         self.btn_banner_cancel.setText(translate("MainWindow", "취소"))
@@ -1420,7 +1442,7 @@ class MainWindow(QMainWindow):
                 padding: 0 12px;
                 font-size: 9pt;
             }
-            QPushButton#btnPrefs, QPushButton#btnAbout {
+            QPushButton#btnPrefs, QPushButton#btnHelp, QPushButton#btnAbout {
                 color: @text2;
                 border-radius: 6px;
                 padding: 0 12px;

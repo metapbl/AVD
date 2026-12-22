@@ -276,6 +276,115 @@ Work folder: {1}</translation>
     </message>
 </context>
 <context>
+    <name>HelpDialog</name>
+    <message>
+        <source>빠른 시작</source>
+        <translation>Quick start</translation>
+    </message>
+    <message>
+        <source>영상 링크를 복사해 창에서 Ctrl+V 를 누르세요. {0} 버튼을 누르거나 링크를 창으로 끌어다 놓아도 됩니다. 여러 줄을 한 번에 붙여넣으면 링크마다 항목이 생깁니다.
+화질을 고르고 {1} 를 누르면 목록에 진행률·속도·남은 시간이 보입니다. 끝나면 {2}·{3} 으로 파일을 엽니다.
+같은 이름의 파일은 덮어쓰지 않고 &apos;제목 (1).mp4&apos; 처럼 따로 저장합니다. 항목 오른쪽의 ✕ 표시와 {4} 는 목록에서만 지웁니다. 확인 창에서 파일 삭제 칸을 체크했을 때만 파일도 지우며, 지운 파일은 되돌릴 수 없습니다.</source>
+        <translation>Copy a video link and press Ctrl+V in the window. You can also click the {0} button or drag the link onto the window. Pasting several lines at once adds one item per link.
+Choose a quality and click {1}; the list shows progress, speed and time left. When it finishes, open the file with {2} or {3}.
+A file with the same name is never overwritten; the new one is saved as &apos;Title (1).mp4&apos;. The ✕ mark on the right of an item and {4} only clear the list. Files are deleted only when you tick the file deletion box in the confirmation window, and deleted files cannot be restored.</translation>
+    </message>
+    <message>
+        <source>화질 선택 창</source>
+        <translation>Quality window</translation>
+    </message>
+    <message>
+        <source>{0} 은 yt-dlp 가 가장 좋은 영상과 오디오를 골라 합칩니다. {1} 은 거의 어디서나 재생되는 MP4 입니다. 해상도별 행은 그 높이에서 가장 좋은 형식과 예상 크기를 보여 줍니다.
+{2} 와 {3} 은 소리만 저장합니다. 고른 형식은 다음에도 기억합니다.</source>
+        <translation>{0} lets yt-dlp pick and merge the best video and audio. {1} is an MP4 that plays almost anywhere. Each resolution row shows the best format at that height and its estimated size.
+{2} and {3} save only the sound. Your choice is remembered for next time.</translation>
+    </message>
+    <message>
+        <source>플레이리스트</source>
+        <translation>Playlists</translation>
+    </message>
+    <message>
+        <source>플레이리스트 링크를 넣으면 항목 목록이 뜹니다(500개까지). 받을 항목만 체크하고 창 아래에서 영상이나 MP3·M4A 를 고른 뒤 {0} 를 누르세요. 화질 선택 창은 뜨지 않고, 고른 형태가 모든 항목에 쓰입니다.</source>
+        <translation>Adding a playlist link opens a list of its items (up to 500). Tick only the items you want, choose video, MP3 or M4A at the bottom of the window, then click {0}. No quality window opens; the chosen type is used for every item.</translation>
+    </message>
+    <message>
+        <source>대기열과 동시 다운로드</source>
+        <translation>Queue and simultaneous downloads</translation>
+    </message>
+    <message>
+        <source>동시에 받는 수는 {0} 의 {1} 에서 {2} 로 정합니다(기본 2). 나머지는 대기 중으로 기다렸다가 차례로 시작합니다.
+병합·변환 단계에 들어간 항목은 자리를 비워 주어 다음 항목이 먼저 시작합니다.</source>
+        <translation>Set how many downloads run at once with {2} in {0} &gt; {1} (default 2). The rest wait in the queue and start in turn.
+An item that reaches the merging or converting stage frees its slot so the next item can start.</translation>
+    </message>
+    <message>
+        <source>재시도와 오류</source>
+        <translation>Retries and errors</translation>
+    </message>
+    <message>
+        <source>네트워크 끊김 같은 일시적인 오류는 2초·5초·10초 뒤 세 번까지 자동으로 다시 시도합니다. 비공개·삭제된 영상처럼 다시 해도 안 되는 오류는 곧바로 오류로 남습니다.
+오류 항목의 {0} 로 원문을 보고 {1} 로 다시 받습니다. 받는 중에 창을 닫으면 확인한 뒤 진행 중인 다운로드를 취소하고 닫습니다.</source>
+        <translation>Temporary errors such as a dropped connection are retried automatically up to three times, after 2, 5 and 10 seconds. Errors that cannot succeed on retry, such as a private or deleted video, become errors right away.
+Use {0} on an error item to see the original message, and {1} to download it again. If you close the window while downloading, it asks first, then cancels the running downloads and closes.</translation>
+    </message>
+    <message>
+        <source>MP3 음량 정규화</source>
+        <translation>MP3 volume normalization</translation>
+    </message>
+    <message>
+        <source>{0} 의 {1} 에서 {2} 를 켜면 MP3 를 받은 뒤 음량을 {3} 에 맞춥니다. 받은 MP3 파일을 고치지만 소리를 다시 인코딩하지 않는 무손실 방식(ReplayGain)입니다. AVD 에는 되돌리는 기능이 없습니다.
+값이 높을수록 커지지만 클리핑(왜곡) 위험이 있습니다. 정규화가 실패해도 받은 파일은 남습니다.</source>
+        <translation>Turn on {2} in {0} &gt; {1} to adjust each MP3 to {3} after it downloads. This changes the downloaded MP3 file, but losslessly (ReplayGain), without re-encoding the sound. AVD has no way to undo it.
+Higher values are louder but risk clipping (distortion). If normalization fails, the downloaded file is kept.</translation>
+    </message>
+    <message>
+        <source>로그인 쿠키</source>
+        <translation>Login cookies</translation>
+    </message>
+    <message>
+        <source>연령 제한처럼 로그인해야 볼 수 있는 영상은 {0} 의 {1} 에서 {2} 나 {3} 을 고릅니다. 기본은 꺼져 있습니다.
+AVD 는 쿠키를 복사·저장하지 않고 cookies.txt 를 고치지 않습니다. cookies.txt 만드는 법은 아래 링크의 README 안내를 보세요(인터넷 필요).</source>
+        <translation>For videos that need a login, such as age-restricted ones, choose {2} or {3} in {0} &gt; {1}. It is off by default.
+AVD does not copy or store cookies and does not change cookies.txt. To make a cookies.txt file, see the README guide at the link below (needs internet).</translation>
+    </message>
+    <message>
+        <source>yt-dlp 자동 업데이트</source>
+        <translation>yt-dlp automatic update</translation>
+    </message>
+    <message>
+        <source>앱을 시작할 때 yt-dlp 새 버전이 있으면 업데이트할지 묻습니다. 사이트가 바뀌어 받기가 실패하면 대부분 업데이트로 해결됩니다. {0} 을 끄면 묻지 않습니다.</source>
+        <translation>When the app starts, it asks whether to update if a new yt-dlp version is available. When downloads fail because a site changed, an update usually fixes it. Turn off {0} to stop being asked.</translation>
+    </message>
+    <message>
+        <source>단축키</source>
+        <translation>Shortcuts</translation>
+    </message>
+    <message>
+        <source>클립보드의 링크 추가</source>
+        <translation>Add links from the clipboard</translation>
+    </message>
+    <message>
+        <source>이 도움말</source>
+        <translation>This help</translation>
+    </message>
+    <message>
+        <source>열린 창의 기본 버튼</source>
+        <translation>Default button of the open window</translation>
+    </message>
+    <message>
+        <source>열린 창 닫기</source>
+        <translation>Close the open window</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>Help</translation>
+    </message>
+    <message>
+        <source>닫기</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
     <name>InfoFetcher</name>
     <message>
         <source>제목 없음</source>
@@ -586,6 +695,10 @@ Restart the app after they finish to use the new version.</translation>
     <message>
         <source>설정</source>
         <translation>Settings</translation>
+    </message>
+    <message>
+        <source>도움말</source>
+        <translation>Help</translation>
     </message>
     <message>
         <source>정보</source>

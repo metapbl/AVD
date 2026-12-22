@@ -80,7 +80,7 @@ def _close(monkeypatch, count, reply=None):
     monkeypatch.setattr(QMessageBox, "question", question)
     hidden = []
     window = SimpleNamespace(
-        download_manager=_Manager(count), hide=lambda: hidden.append(True), _update_check_worker=None,
+        download_manager=_Manager(count), hide=lambda: hidden.append(True), _update_check_worker=None, _help=None,
         config=SimpleNamespace(set=lambda k, v: None), saveGeometry=QByteArray,
     )
     event = _Event()

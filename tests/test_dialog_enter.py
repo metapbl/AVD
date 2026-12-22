@@ -62,6 +62,7 @@ def test_playlist_enter_adds_and_keeps_unchecked_rows(monkeypatch):
     dlg.table.item(1, 0).setCheckState(Qt.CheckState.Checked)
     _press_enter(dlg, dlg.table)
     assert added == [[1]]
+    dlg.close()  # _on_confirm 을 바꿔 창이 스스로 닫히지 않는다 — 남으면 뒤 테스트에 모달 창이 떠 있다
 
 
 def test_remove_dialog_enter_stays_safe():
