@@ -21,9 +21,10 @@ Test seam: `MainWindow`(도움말 단축키·`btn_help` 클릭 → `HelpDialog`)
   - 한국어 문구를 help.md §2 로 보강하고 실제 창 캡처로 사용자 승인 → 5개 언어 `.ts`·`.qm`. CHANGELOG 항목
   - 확인: `venv\Scripts\python -m pytest tests/test_help_dialog.py tests/test_translations.py -q` 통과, 전체 테스트 통과, ruff 에 새 오류 없음(기존 `core/info_fetcher.py` C414 는 별건) | 실기: 사용자 문구 승인
   - 결과: 2026-12-22 `feat(ui)` 4b7e748 — 사용자가 실제 창 캡처로 한국어 문구 승인("승인, 번역"). 5개 언어 번역(unfinished 0). 640x440 에서 6개 언어 모두 스크롤 없음(러시아어 400 에선 38px 넘쳐 440 으로). 전체 463 통과, ruff 는 기존 C414 하나뿐. 테스트 고침: 기존 closeEvent 가짜 창에 `_help`, `test_playlist_enter_adds_and_keeps_unchecked_rows` 가 남기던 모달 창 닫기
-- [ ] 2. README·스크린샷 — README 6개, `tools/make_screenshots.py` (after: 1)
+- [x] 2. README·스크린샷 — README 6개, `tools/make_screenshots.py` (after: 1)
   - 사용법에 "도움말 — 도움말 버튼이나 F1(macOS Cmd+?)" 한 줄(6개 언어). 스크린샷 생성기를 v5 로 올려 다시 돌리고 README 6개 링크를 v5 로
   - 확인: `venv\Scripts\python -m pytest tests/test_readme.py -q` 통과, 새 `main-*-v5.png` 에 도움말 버튼이 보임(눈으로 그림 확인)
+  - 결과: 2026-12-22 `docs` 0a9e2be — README 6개 사용법에 도움말 한 줄, 스크린샷 v5(main 은 도움말 버튼이 보임, format 은 그림 변화 없음), v4 지움. test_readme 34·전체 463 통과
 - [ ] 3. 인수 — F18 인수 기준 전체 (after: 2)
   - 확인: 전체 테스트 `venv\Scripts\python -m pytest -q` 통과 | 실기: `venv\Scripts\python main.py` 에서 F1 → 도움말 창, 라이트·다크·고대비에서 글자가 읽힘, 6개 언어로 바꿔 훑어보기·러시아어에서 도구 모음 버튼과 주제 목록이 잘리지 않음. macOS Cmd+? 는 Mac 실기 때(F16 대기와 함께)
   - 스펙 리뷰: 대화 맥락 없는 서브에이전트에 이 계획, PRD F18, `git diff {계획 시작 커밋}..` 를 주고 빠진 것·요청 없이 더한 것·잘못 구현한 것을 받는다
