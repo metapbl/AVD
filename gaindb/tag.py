@@ -53,6 +53,8 @@ APE_FOOTER_SIZE = 32
 # APE Flags bit31: 이 태그에 헤더가 존재함(footer 의 bit31) 또는
 # "이것이 헤더다"(header 의 bit31).
 APE_FLAG_HAS_HEADER = 1 << 31
+# APE Flags bit29: "이것이 헤더다". 푸터에는 꺼져 있다.
+APE_FLAG_IS_HEADER = 1 << 29
 
 
 def _read_le32(b: bytes, off: int = 0) -> int:
@@ -236,6 +238,11 @@ def _read_ape_tag(
 
     orig_tag_count = _read_le32(footer, 16)  # TagCount: offset 16
     footer_flags = _read_le32(footer, 20)    # Flags:    offset 20
+
+    # 꼬리 없이 머리만 남은 경우(AIMP가 꼬리 Length만큼만 지움): 그 32바이트만
+    # 태그로 보고 깎는다. mp3gain은 이를 꼬리로 읽어 앞 오디오를 덮는다 (D127).
+    if footer_flags & APE_FLAG_IS_HEADER:
+        return tag_offset - APE_FOOTER_SIZE
 
     # 필드 데이터(푸터 직전 tag_len - 32 바이트) 읽기.
     body_len = tag_len - APE_FOOTER_SIZE
@@ -498,7 +505,7 @@ def _make_ape_footer(
     # Flags: 항상 "태그에 헤더 있음"(bit31). 헤더면 "이것이 헤더"(bit29) 추가.
     flags = APE_FLAG_HAS_HEADER
     if is_header:
-        flags |= (1 << 29)
+        flags |= APE_FLAG_IS_HEADER
     buf[20:24] = _write_le32(flags)
 
     return bytes(buf)
@@ -589,7 +596,12 @@ def write_mp3gain_ape_tag(
             f.truncate(file_tags.tag_offset)
 
     base_footer = ape.footer if ape is not None else None
-    base_header = ape.header if (ape is not None and ape.have_header) else None
+    # ID가 깨진 머리는 바탕으로 쓰지 않고 새로 만든다(mp3gain은 그대로 복사, D127).
+    base_header = (
+        ape.header
+        if ape is not None and ape.have_header and (ape.header or b"")[0:8] == b"APETAGEX"
+        else None
+    )
 
     new_header = _make_ape_footer(True, new_tag_length, new_tag_count, base_header)
     new_footer = _make_ape_footer(False, new_tag_length, new_tag_count, base_footer)
