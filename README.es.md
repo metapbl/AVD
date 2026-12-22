@@ -40,12 +40,12 @@ AV Downloader es una aplicación de escritorio (PySide6) que pone [yt-dlp](https
 <table>
   <tr><th>Claro</th><th>Oscuro</th></tr>
   <tr>
-    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Claro)" src="docs/images/main-light-v4.png"></td>
-    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Oscuro)" src="docs/images/main-dark-v4.png"></td>
+    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Claro)" src="docs/images/main-light-v5.png"></td>
+    <td><img alt="Ventana principal: cuatro descargas — una al 42 %, una completada con los botones Abrir y Reproducir, un error con Reintentar y Detalles, y una en espera en la cola (Oscuro)" src="docs/images/main-dark-v5.png"></td>
   </tr>
   <tr>
-    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Claro)" src="docs/images/format-light-v4.png"></td>
-    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Oscuro)" src="docs/images/format-dark-v4.png"></td>
+    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Claro)" src="docs/images/format-light-v5.png"></td>
+    <td><img alt="Ventana de calidad: filas de mejor calidad, máxima compatibilidad, cada resolución, MP3 y M4A con resolución, códec y tamaño (Oscuro)" src="docs/images/format-dark-v5.png"></td>
   </tr>
 </table>
 
@@ -93,6 +93,7 @@ Se abre una ventana titulada **AV Downloader** con su versión, en el idioma de 
 - **Calidad** — *Mejor calidad (automática)* deja elegir a yt-dlp; *Máxima compatibilidad* elige un MP4 H.264 + AAC que se reproduce casi en cualquier sitio; MP3 y M4A guardan solo el audio.
 - **Ajustes** — carpeta de destino, número de descargas simultáneas (se recomienda 1–3), cookies de inicio de sesión, normalización del volumen MP3, comprobación automática de actualizaciones de yt-dlp, idioma y tema. Los cambios se aplican al pulsar **Guardar**, sin reiniciar.
 - **Archivos** — nunca se sobrescribe un archivo con el mismo nombre; el nuevo se guarda como `Title (1).mp4`. Durante la descarga aparece una carpeta de trabajo `.avd_*` en la carpeta de destino, que desaparece cuando termina el elemento. Las carpetas de trabajo que quedan tras un cierre inesperado se eliminan un día después, al iniciar la aplicación.
+- **Ayuda** — el botón **Ayuda** o F1 (Cmd+? en macOS) abre una breve guía de cada función dentro de la app. Puede quedarse abierta mientras usas la ventana principal.
 
 ## Cookies de inicio de sesión
 

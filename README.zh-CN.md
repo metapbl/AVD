@@ -40,12 +40,12 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 <table>
   <tr><th>浅色</th><th>深色</th></tr>
   <tr>
-    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (浅色)" src="docs/images/main-light-v4.png"></td>
-    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (深色)" src="docs/images/main-dark-v4.png"></td>
+    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (浅色)" src="docs/images/main-light-v5.png"></td>
+    <td><img alt="主窗口：四个下载——正在下载 42%、带“打开”和“播放”按钮的已完成项、带“重试”和“详情”的错误项，以及一个排队等待的项目 (深色)" src="docs/images/main-dark-v5.png"></td>
   </tr>
   <tr>
-    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (浅色)" src="docs/images/format-light-v4.png"></td>
-    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (深色)" src="docs/images/format-dark-v4.png"></td>
+    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (浅色)" src="docs/images/format-light-v5.png"></td>
+    <td><img alt="画质选择窗口：最佳画质、最佳兼容、各分辨率、MP3 和 M4A 行，以及分辨率、编码和大小 (深色)" src="docs/images/format-dark-v5.png"></td>
   </tr>
 </table>
 
@@ -93,6 +93,7 @@ venv\Scripts\python main.py
 - **画质**——*最佳画质（自动选择）* 由 yt-dlp 决定；*最佳兼容* 选择几乎在任何地方都能播放的 H.264 + AAC MP4；MP3 和 M4A 只保存音频。
 - **设置**——保存文件夹、同时下载数（推荐 1–3）、登录 Cookie、MP3 音量标准化、自动检查 yt-dlp 更新、语言和主题。按 **保存** 后立即生效，无需重启。
 - **文件**——不会覆盖同名文件，新文件保存为 `Title (1).mp4` 这样的名字。下载期间，保存文件夹中会出现 `.avd_*` 工作文件夹，项目完成后消失。因崩溃残留的工作文件夹会在一天后应用启动时删除。
+- **帮助**——点击 **帮助** 按钮或按 F1（macOS 为 Cmd+?）打开各功能的简短说明窗口。它可以一直开着，同时使用主窗口。
 
 ## 登录 Cookie
 

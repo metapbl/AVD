@@ -40,12 +40,12 @@ AV Downloader 는 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 를 창 하나로 �
 <table>
   <tr><th>라이트</th><th>다크</th></tr>
   <tr>
-    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (라이트)" src="docs/images/main-light-v4.png"></td>
-    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (다크)" src="docs/images/main-dark-v4.png"></td>
+    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (라이트)" src="docs/images/main-light-v5.png"></td>
+    <td><img alt="메인 창: 다운로드 네 개 — 42% 받는 중, 열기·재생 버튼이 있는 완료, 재시도·자세히가 있는 오류, 대기열에서 기다리는 항목 (다크)" src="docs/images/main-dark-v5.png"></td>
   </tr>
   <tr>
-    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (라이트)" src="docs/images/format-light-v4.png"></td>
-    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (다크)" src="docs/images/format-dark-v4.png"></td>
+    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (라이트)" src="docs/images/format-light-v5.png"></td>
+    <td><img alt="화질 선택 창: 최고 화질, 최고 호환, 해상도별, MP3·M4A 행과 해상도·코덱·크기 (다크)" src="docs/images/format-dark-v5.png"></td>
   </tr>
 </table>
 
@@ -93,6 +93,7 @@ venv\Scripts\python main.py
 - **화질** — *최고 화질 (자동 선택)* 은 yt-dlp 가 고릅니다. *최고 호환* 은 거의 어디서나 재생되는 H.264 + AAC MP4 를 고릅니다. MP3 와 M4A 는 오디오만 저장합니다.
 - **설정** — 저장 폴더, 동시 다운로드 수(1–3 권장), 로그인 쿠키, MP3 음량 정규화, yt-dlp 자동 업데이트 확인, 언어, 테마. **저장** 을 누르면 재시작 없이 적용됩니다.
 - **파일** — 같은 이름의 파일은 덮어쓰지 않고 새 파일을 `제목 (1).mp4` 처럼 저장합니다. 다운로드 중에는 저장 폴더에 `.avd_*` 작업 폴더가 보이고, 항목이 끝나면 사라집니다. 앱이 강제 종료되어 남은 작업 폴더는 하루 뒤 앱을 시작할 때 지워집니다.
+- **도움말** — **도움말** 버튼이나 F1(macOS 는 Cmd+?)로 기능별 짧은 안내 창을 엽니다. 띄워 둔 채 주 창을 쓸 수 있습니다.
 
 ## 로그인 쿠키
 
