@@ -20,8 +20,8 @@ install_pkg() {
     local url=$1 signer=$2 pkg
     pkg="$work/$(basename "$url")"
     curl -fL -o "$pkg" "$url"
-    pkgutil --check-signature "$pkg" | grep -q "Developer ID Installer: $signer" \
-        || die "$(basename "$url") is not signed by $signer."
+    sig=$(pkgutil --check-signature "$pkg" || true)   # grep -q on a pipe can trip pipefail
+    grep -q "Developer ID Installer: $signer" <<<"$sig" || die "$(basename "$url") is not signed by $signer."
     sudo installer -pkg "$pkg" -target /
 }
 
@@ -39,7 +39,9 @@ main() {
         until xcode-select -p >/dev/null 2>&1; do sleep 10; done
     fi
 
-    export PATH="$PATH:$DATA/bin:/opt/homebrew/bin:/usr/local/bin"
+    # Look only where the app looks (main.py > add_macos_tool_dirs): a node or ffmpeg found
+    # elsewhere (nvm, MacPorts, conda) would be skipped here but missing in the app.
+    export PATH="$DATA/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
     python=$(command -v python3.13 || true)
     if [ -z "$python" ]; then

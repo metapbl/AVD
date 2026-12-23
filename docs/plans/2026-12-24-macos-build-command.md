@@ -58,6 +58,14 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
     - Finder 에서 연 앱으로 YouTube 영상 MP4 받기 → 병합까지 끝남
   - 코드로만 확인하고 그렇게 기록: macOS 13 거부(13 VM 이 있으면 실기), 서명·SHA-256 불일치 시 멈춤
   - 스펙 리뷰: 대화 맥락 없는 서브에이전트에 이 파일·PRD F19·`git diff 2da2be8..` 를 주고 빠진 것·요청 없이 더한 것·잘못 구현한 것을 받는다
+  - 스펙 리뷰 결과 (2026-12-24, 처리):
+    - 고침: 스크립트가 셸 PATH 전체에서 node·ffmpeg 를 찾아, nvm·MacPorts·conda 에 있으면 설치를 건너뛰지만 Finder 에서 연 앱은 못 찾음 → 스크립트도 앱과 같은 폴더(AVD bin·`/opt/homebrew/bin`·`/usr/local/bin`·시스템)만 본다
+    - 고침: `pipefail` 아래 `pkgutil | grep -q` 가 SIGPIPE 로 서명이 맞아도 멈출 수 있음 → 결과를 변수에 담아 확인
+    - 그대로: README 의 'Intel macOS 26 VM 확인' 은 실기 전 — push 는 실기 통과·v1.10.0 게시 뒤라 실기 결과로 맞춘다(실패하면 고침)
+    - 그대로: 최신 릴리스 태그 경로는 v1.10.0 전에는 옛 AVD.spec 이라 실패 — 계획 전역 제약에 적은 대로, 게시 뒤 README 명령으로 한 번 더 확인
+    - 그대로(요청 없이 더함, 해롭지 않음): CI 의 화면 캡처·`codesign --verify`, `CFBundleDisplayName`
+    - 그대로(경미): Rosetta 터미널에서는 Apple Silicon 도 Intel 경로(evermeet.cx)로 가지만 동작한다
+    - 미해결로: 빌드 앱 안에서 yt-dlp 자동 업데이트(F7)가 번들 안 파일을 바꿀 때의 동작은 시험 안 됨 — 새 yt-dlp 가 나와야 시험할 수 있다
 
 CHANGELOG 항목은 작업마다 커밋할 때 함께 넣는다 (D020).
 

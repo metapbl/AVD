@@ -25,6 +25,7 @@
 
 ## 2026-12-24
 
+- **`fix(macos)`**: 빌드 스크립트가 앱과 같은 폴더에서만 도구를 찾는다 — nvm·MacPorts 등의 node·ffmpeg 를 '있음'으로 보고 건너뛰면 Finder 에서 연 앱이 못 찾았다. 서명 확인을 파이프 대신 변수로 (F19 스펙 리뷰).
 - **`docs(readme)`**: macOS 앱을 내 Mac 에서 빌드하는 명령 하나(`tools/build_macos.sh`)를 안내 — 명령 앞에 macOS 14 이상·암호·Command Line Tools·Apple Silicon 은 Homebrew, 뒤에 설치 내용·업데이트·서명 안 됨. Intel Mac 은 Homebrew 대신 evermeet.cx·nodejs.org, 확인 환경(VM·GitHub Actions 러너) 표기 (6개 언어, F19).
 - **`ci(macos)`**: GitHub Actions macOS 15 러너(Apple Silicon·Intel)에서 미리 깔린 도구를 숨기고 `tools/build_macos.sh` 를 두 번 돌려 앱 실행·설정 유지를 확인한다 (손으로 시작, F19).
 - **`feat(macos)`**: `tools/build_macos.sh` — 붙여넣기 한 번으로 없는 도구(Python·Node.js 는 공식 설치 파일 서명 확인, ffmpeg 는 Apple Silicon Homebrew·Intel evermeet.cx SHA-256)를 설치하고 최신 릴리스를 빌드해 `/Applications/AVD.app` 을 연다. 소스 폴더에서는 그 소스를 빌드 (F19).
