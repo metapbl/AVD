@@ -2,6 +2,7 @@
 # 메인 윈도우 - 앱의 핵심 화면
 
 import subprocess
+import sys
 from itertools import pairwise
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from PySide6.QtCore import (
     Qt,
     QTimer,
 )
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtGui import QAction, QKeySequence, QShortcut
 from PySide6.QtWidgets import (
     QApplication,
     QHBoxLayout,
@@ -187,6 +188,36 @@ def _warn_if_missing(parent, path: str) -> bool:
     return True
 
 
+def register_macos_help_menu(title: str) -> bool:
+    """메뉴 막대에서 title 메뉴를 찾아 macOS 에 도움말 메뉴로 알린다 (D103). 찾으면 True.
+
+    알리지 않으면 시스템 단축키 ⇧⌘/ (도움말 메뉴 보기)가 이 메뉴를 펼치지 못한다.
+    Qt 에는 이 기능이 없어 Objective-C 런타임을 직접 부른다 (GainDB ce2fd5d 와 같은 방법). macOS 전용.
+    """
+    import ctypes
+    from ctypes import c_char_p, c_long, c_void_p
+
+    objc = ctypes.CDLL("/usr/lib/libobjc.dylib")
+    objc.objc_getClass.restype = c_void_p
+    objc.objc_getClass.argtypes = [c_char_p]
+    objc.sel_registerName.restype = c_void_p
+    objc.sel_registerName.argtypes = [c_char_p]
+
+    def send(obj, selector, *args, restype=c_void_p, argtypes=()):
+        call = ctypes.CFUNCTYPE(restype, c_void_p, c_void_p, *argtypes)(("objc_msgSend", objc))
+        return call(obj, objc.sel_registerName(selector), *args)
+
+    app = send(objc.objc_getClass(b"NSApplication"), b"sharedApplication")
+    bar = send(app, b"mainMenu")
+    for i in range(send(bar, b"numberOfItems", restype=c_long)):
+        menu = send(send(bar, b"itemAtIndex:", i, argtypes=(c_long,)), b"submenu")
+        name = send(send(menu, b"title"), b"UTF8String", restype=c_char_p)
+        if name is not None and name.decode("utf-8") == title:
+            send(app, b"setHelpMenu:", menu, restype=None, argtypes=(c_void_p,))
+            return True
+    return False
+
+
 class MainWindow(QMainWindow):
     """AV Downloader 메인 윈도우"""
 
@@ -267,8 +298,14 @@ class MainWindow(QMainWindow):
             self.restoreGeometry(QByteArray.fromBase64(geometry.encode("ascii")))
         self.setAcceptDrops(True)
         QShortcut(QKeySequence(QKeySequence.StandardKey.Paste), self, self._on_paste_links)
-        QShortcut(QKeySequence(QKeySequence.StandardKey.HelpContents), self, self._on_help)  # F1, macOS Cmd+?
+        QShortcut(QKeySequence(Qt.Key.Key_F1), self, self._on_help)  # 모든 OS (D103)
         self._help: HelpDialog | None = None
+        # macOS 만 메뉴 막대에 도움말 메뉴 — 시스템 ⇧⌘/ 가 이 메뉴를 연다 (D103). Windows 는 메뉴 막대 없음
+        self.menu_help = None
+        if sys.platform == "darwin":
+            self.menu_help = self.menuBar().addMenu("")
+            self.act_help = self.menu_help.addAction("", self._on_help)
+            self.act_help.setMenuRole(QAction.MenuRole.NoRole)  # 이름에 따라 앱 메뉴로 옮겨지지 않게
         self._build_ui()
         self._retranslate()
         self._apply_style()
@@ -1375,6 +1412,9 @@ class MainWindow(QMainWindow):
         self.btn_clear_list.setText(translate("MainWindow", "목록 비우기"))
         self.btn_prefs.setText(translate("MainWindow", "설정"))
         self.btn_help.setText(translate("MainWindow", "도움말"))
+        if self.menu_help is not None:
+            self.menu_help.setTitle(translate("MainWindow", "도움말"))
+            self.act_help.setText(translate("MainWindow", "AV Downloader 도움말"))
         self.btn_about.setText(translate("MainWindow", "정보"))
         self.lbl_banner.setText(translate("MainWindow", "플레이리스트 정보를 가져오는 중입니다..."))
         self.btn_banner_cancel.setText(translate("MainWindow", "취소"))
@@ -1390,6 +1430,10 @@ class MainWindow(QMainWindow):
     def changeEvent(self, event):
         if event.type() == QEvent.Type.LanguageChange:
             self._retranslate()
+        elif (event.type() == QEvent.Type.ActivationChange and self.menu_help is not None
+              and self.isActiveWindow()):
+            # 메뉴 막대는 창이 활성화될 때 채워진다 — 다음 이벤트 루프에서 찾는다 (D103)
+            QTimer.singleShot(0, lambda: register_macos_help_menu(self.menu_help.title()))
         super().changeEvent(event)
 
     def _apply_style(self):

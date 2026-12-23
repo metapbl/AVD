@@ -1,10 +1,11 @@
 # ui/help_dialog.py
-# 도구 모음 "도움말" 버튼과 도움말 단축키(F1, macOS Cmd+?)가 여는 도움말 창 (F18, D098·D100~D102)
+# 도구 모음 "도움말" 버튼, F1, macOS 도움말 메뉴(⇧⌘/)가 여는 도움말 창 (F18, D098·D100~D103)
 # 모양·동작은 Designarche "Help window", 내용은 Metarche help.md 를 따른다.
 
+import sys
 from html import escape
 
-from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication, QEvent
+from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication, QEvent, Qt
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import (
     QDialog,
@@ -112,11 +113,15 @@ def _keys_html() -> str:
     rows = [
         (QKeySequence(QKeySequence.StandardKey.Paste).toString(native),
          translate("HelpDialog", QT_TRANSLATE_NOOP("HelpDialog", "클립보드의 링크 추가"))),
-        (QKeySequence(QKeySequence.StandardKey.HelpContents).toString(native),
+        (QKeySequence(Qt.Key.Key_F1).toString(native),
          translate("HelpDialog", QT_TRANSLATE_NOOP("HelpDialog", "이 도움말"))),
         ("Enter", translate("HelpDialog", QT_TRANSLATE_NOOP("HelpDialog", "열린 창의 기본 버튼"))),
         ("Esc", translate("HelpDialog", QT_TRANSLATE_NOOP("HelpDialog", "열린 창 닫기"))),
     ]
+    if sys.platform == "darwin":
+        # ⇧⌘/ 는 앱이 아니라 시스템이 받아 메뉴 막대의 도움말 메뉴를 연다 (D103)
+        rows.insert(2, (QKeySequence("Shift+Ctrl+/").toString(native),
+                        translate("HelpDialog", QT_TRANSLATE_NOOP("HelpDialog", "도움말 메뉴"))))
     return "<ul>" + "".join(f"<li><b>{escape(k)}</b> — {escape(t)}</li>" for k, t in rows) + "</ul>"
 
 

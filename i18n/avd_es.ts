@@ -376,6 +376,10 @@ AVD no copia ni guarda las cookies y no modifica cookies.txt. Para crear un arch
         <translation>Cerrar la ventana abierta</translation>
     </message>
     <message>
+        <source>도움말 메뉴</source>
+        <translation>Menú Ayuda</translation>
+    </message>
+    <message>
         <source>도움말</source>
         <translation>Ayuda</translation>
     </message>
@@ -699,6 +703,10 @@ Reiníciala cuando terminen para usar la nueva versión.</translation>
     <message>
         <source>도움말</source>
         <translation>Ayuda</translation>
+    </message>
+    <message>
+        <source>AV Downloader 도움말</source>
+        <translation>Ayuda de AV Downloader</translation>
     </message>
     <message>
         <source>정보</source>

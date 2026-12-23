@@ -376,6 +376,10 @@ AVD does not copy or store cookies and does not change cookies.txt. To make a co
         <translation>Close the open window</translation>
     </message>
     <message>
+        <source>도움말 메뉴</source>
+        <translation>Help menu</translation>
+    </message>
+    <message>
         <source>도움말</source>
         <translation>Help</translation>
     </message>
@@ -699,6 +703,10 @@ Restart the app after they finish to use the new version.</translation>
     <message>
         <source>도움말</source>
         <translation>Help</translation>
+    </message>
+    <message>
+        <source>AV Downloader 도움말</source>
+        <translation>AV Downloader Help</translation>
     </message>
     <message>
         <source>정보</source>

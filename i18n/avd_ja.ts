@@ -376,6 +376,10 @@ AVD は Cookie をコピー・保存せず、cookies.txt を変更しません�
         <translation>開いているウィンドウを閉じる</translation>
     </message>
     <message>
+        <source>도움말 메뉴</source>
+        <translation>ヘルプメニュー</translation>
+    </message>
+    <message>
         <source>도움말</source>
         <translation>ヘルプ</translation>
     </message>
@@ -699,6 +703,10 @@ AVD は Cookie をコピー・保存せず、cookies.txt を変更しません�
     <message>
         <source>도움말</source>
         <translation>ヘルプ</translation>
+    </message>
+    <message>
+        <source>AV Downloader 도움말</source>
+        <translation>AV Downloader ヘルプ</translation>
     </message>
     <message>
         <source>정보</source>

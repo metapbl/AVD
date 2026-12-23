@@ -1,9 +1,9 @@
-# 도움말 창 (F18, D098·D100~D102) — 단축키·버튼으로 여는 비모달 창 하나, 왼쪽 주제 목록.
+# 도움말 창 (F18, D098·D100~D103) — 단축키·버튼으로 여는 비모달 창 하나, 왼쪽 주제 목록.
 import re
 from pathlib import Path
 
 import pytest
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 from PySide6.QtGui import QKeySequence, QShortcut
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QDialog
@@ -27,7 +27,7 @@ def _helps(window):
 
 def _press_help_key(window):
     # 키 이벤트는 창이 활성일 때만 닿아 전체 실행에서 흔들린다 — 등록된 단축키를 직접 누른다
-    key = QKeySequence(QKeySequence.StandardKey.HelpContents)  # Windows F1, macOS Cmd+?
+    key = QKeySequence(Qt.Key.Key_F1)  # 모든 OS (D103)
     (shortcut,) = [s for s in window.findChildren(QShortcut) if s.key() == key]
     shortcut.activated.emit()
 
@@ -163,3 +163,87 @@ def test_help_shows_screen_names_as_translated_on_screen(lang):
                 assert QCoreApplication.translate(context, source) in text, (lang, source)
     finally:
         apply_language(app, "ko")
+
+
+@pytest.fixture
+def mac(monkeypatch):
+    # macOS 흉내: 메뉴 막대를 만들고, 시스템 도움말 메뉴 등록은 호출만 기록한다
+    from ui import main_window as mw
+
+    calls = []
+    monkeypatch.setattr(mw.sys, "platform", "darwin")
+    monkeypatch.setattr(mw, "register_macos_help_menu", lambda title: calls.append(title) or True)
+    return calls
+
+
+def _menu_help(window):
+    (menu,) = [a.menu() for a in window.menuBar().actions() if a.menu()]
+    return menu
+
+
+def test_macos_help_menu_opens_help(mac):
+    _app()
+    window = MainWindow()
+    window.show()
+    menu = _menu_help(window)
+    (action,) = menu.actions()
+    assert (menu.title(), action.text()) == ("도움말", "AV Downloader 도움말")
+    action.trigger()
+    (dlg,) = _helps(window)
+    assert dlg.isVisible()
+    window.close()
+
+
+def test_macos_help_menu_does_nothing_while_modal_dialog_is_open(mac):
+    app = _app()
+    window = MainWindow()
+    window.show()
+    modal = QDialog(window)
+    modal.setModal(True)
+    modal.open()
+    app.processEvents()
+    try:
+        _menu_help(window).actions()[0].trigger()
+        assert _helps(window) == []
+    finally:
+        modal.close()
+        window.close()
+
+
+def test_macos_help_menu_is_registered_when_window_activates(mac):
+    # ⇧⌘/ 는 시스템이 먼저 받는다 — 시스템 도움말 메뉴로 알려야 이 메뉴가 열린다 (D103)
+    app = _app()
+    window = MainWindow()
+    window.isActiveWindow = lambda: True
+    try:
+        app.sendEvent(window, QEvent(QEvent.Type.ActivationChange))
+        app.processEvents()
+        assert mac[-1:] == ["도움말"]
+        apply_language(app, "en")  # 언어를 바꾸면 환경설정 창을 닫으며 주 창이 다시 활성화된다
+        app.sendEvent(window, QEvent(QEvent.Type.ActivationChange))
+        app.processEvents()
+        assert mac[-1] == "Help"
+        assert _menu_help(window).actions()[0].text() == "AV Downloader Help"
+    finally:
+        apply_language(app, "ko")
+        window.close()
+
+
+def test_no_menu_bar_on_windows(monkeypatch):
+    from ui import main_window as mw
+
+    monkeypatch.setattr(mw.sys, "platform", "win32")
+    _app()
+    window = MainWindow()
+    assert window.menuBar().actions() == []
+    window.close()
+
+
+def test_keys_topic_lists_f1_and_macos_help_menu(monkeypatch):
+    from ui import help_dialog as hd
+
+    _app()
+    monkeypatch.setattr(hd.sys, "platform", "win32")
+    assert "<b>F1</b>" in hd._keys_html() and "도움말 메뉴" not in hd._keys_html()
+    monkeypatch.setattr(hd.sys, "platform", "darwin")
+    assert "<b>F1</b>" in hd._keys_html() and "도움말 메뉴" in hd._keys_html()

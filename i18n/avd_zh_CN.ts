@@ -376,6 +376,10 @@ AVD 不会复制或保存 Cookie，也不会修改 cookies.txt。cookies.txt 的
         <translation>关闭打开的窗口</translation>
     </message>
     <message>
+        <source>도움말 메뉴</source>
+        <translation>帮助菜单</translation>
+    </message>
+    <message>
         <source>도움말</source>
         <translation>帮助</translation>
     </message>
@@ -699,6 +703,10 @@ AVD 不会复制或保存 Cookie，也不会修改 cookies.txt。cookies.txt 的
     <message>
         <source>도움말</source>
         <translation>帮助</translation>
+    </message>
+    <message>
+        <source>AV Downloader 도움말</source>
+        <translation>AV Downloader 帮助</translation>
     </message>
     <message>
         <source>정보</source>

@@ -376,6 +376,10 @@ AVD не копирует и не хранит cookie и не изменяет c
         <translation>Закрыть открытое окно</translation>
     </message>
     <message>
+        <source>도움말 메뉴</source>
+        <translation>Меню «Справка»</translation>
+    </message>
+    <message>
         <source>도움말</source>
         <translation>Справка</translation>
     </message>
@@ -699,6 +703,10 @@ AVD не копирует и не хранит cookie и не изменяет c
     <message>
         <source>도움말</source>
         <translation>Справка</translation>
+    </message>
+    <message>
+        <source>AV Downloader 도움말</source>
+        <translation>Справка AV Downloader</translation>
     </message>
     <message>
         <source>정보</source>
