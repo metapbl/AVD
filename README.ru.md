@@ -53,7 +53,7 @@ AV Downloader — настольное приложение (PySide6), кото�
 
 ## Требования
 
-- **Windows 11** (сборка для релиза — Windows x64). **macOS**: только запуск из исходного кода — нужна macOS 14 или новее (PySide6 6.12), приложения для macOS нет. На macOS 13 работа проверена с PySide6 6.11.3. Linux не поддерживается: там не работает открытие папки загрузок.
+- **Windows 11** (сборка для релиза — Windows x64). **macOS 14 или новее**: соберите приложение на своём Mac одной командой или запускайте из исходного кода (PySide6 6.12 требует macOS 14). Готовое приложение для macOS не распространяется. Запуск из исходного кода проверен и на macOS 13 с PySide6 6.11.3. Linux не поддерживается: там не работает открытие папки загрузок.
 - **ffmpeg / ffprobe** в PATH — для объединения, преобразования в MP3/M4A и записи тегов.
 - **Node.js** в PATH — в целом не обязателен, но нужен для YouTube, который заставляет yt-dlp решать JavaScript-задачу ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Подойдут и Deno или Bun.
 - **Python 3.12 или новее** — только для запуска из исходного кода.
@@ -67,13 +67,13 @@ winget install OpenJS.NodeJS
 
 Команды устанавливают обе программы и добавляют их в PATH; после этого откройте новый терминал. ffmpeg можно также взять из [сборок Gyan](https://www.gyan.dev/ffmpeg/builds/).
 
-В macOS — через [Homebrew](https://brew.sh). На Mac с Intel Homebrew может собирать ffmpeg из исходного кода, и это бывает долго; [статические сборки Martin Riedl](https://ffmpeg.martin-riedl.de/) — более быстрый способ получить ffmpeg.
+В macOS команда сборки ниже установит их сама. Для запуска из исходного кода на Mac с Apple Silicon установите их через [Homebrew](https://brew.sh):
 
 ```bash
 brew install ffmpeg node
 ```
 
-Команда устанавливает ffmpeg, ffprobe и Node.js и добавляет их в PATH.
+Команда устанавливает ffmpeg, ffprobe и Node.js и добавляет их в PATH. На Mac с Intel у Homebrew нет готовых сборок, и компиляция занимает часы; возьмите ffmpeg и ffprobe с [evermeet.cx](https://evermeet.cx/ffmpeg/), а Node.js — с [nodejs.org](https://nodejs.org/).
 
 ## Установка
 
@@ -84,6 +84,21 @@ brew install ffmpeg node
 3. Запустите `AVD\AVD.exe`. Python не нужен.
 
 Настройки хранятся в `config.json` рядом с `AVD.exe`, поэтому при переносе папки настройки переносятся вместе с ней.
+
+### Приложение для macOS (сборка на вашем Mac)
+
+Готового приложения для macOS нет. Эта команда собирает его на вашем Mac из последнего релиза:
+
+- Нужна macOS 14 или новее.
+- Может запросить пароль Mac (для установки Python и Node.js) и открыть окно установки Apple Command Line Tools — нажмите **Установить**.
+- На Mac с Apple Silicon без ffmpeg сначала установите [Homebrew](https://brew.sh).
+- Первый запуск занимает несколько минут.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/metapbl/AVD/main/tools/build_macos.sh | bash
+```
+
+Устанавливается только недостающее — Python 3.13 с python.org и Node.js с nodejs.org после проверки подписи, ffmpeg (на Apple Silicon через Homebrew; на Intel — файлы с evermeet.cx, сверенные с фиксированным SHA-256, в `~/Library/Application Support/AVD/bin`), — затем собирается последний релиз и открывается `AVD.app` из `/Applications` (или `~/Applications`). Настройки хранятся в `~/Library/Application Support/AVD`. Чтобы обновить, запустите команду снова; настройки сохранятся. Приложение не подписано и предназначено для Mac, на котором собрано. Скрипт можно прочитать заранее: [tools/build_macos.sh](tools/build_macos.sh)
 
 ### Из исходного кода
 
@@ -155,7 +170,7 @@ venv/bin/python main.py
 ## Состояние проекта
 
 - Разрабатывается и проверяется в **Windows 11** — как из исходного кода, так и в релизной сборке. Каждое изменение прогоняет набор автоматических тестов (pytest).
-- Запуск из исходного кода на **macOS** поддерживается и проверен в виртуальной машине (macOS 13, Intel, VMware). Пакета приложения для macOS нет.
+- **macOS**: команда сборки проверена в виртуальной машине (Intel macOS 26, VMware) и на раннерах GitHub Actions (macOS 15, Apple Silicon и Intel), запуск из исходного кода — в виртуальной машине (Intel macOS 13, VMware). macOS 14 не проверялась. Готового приложения для macOS нет.
 - Корейский интерфейс — оригинал. Английский переведён ИИ и проверен разработчиком; 简体中文, 日本語, Español и Русский переведены ИИ. Исправления приветствуются (см. ниже).
 - Разрабатывается одним человеком вместе с ИИ-помощниками. Возможности ещё меняются от релиза к релизу; см. [CHANGELOG.md](CHANGELOG.md).
 

@@ -53,7 +53,7 @@ AV Downloader は [yt-dlp](https://github.com/yt-dlp/yt-dlp) をウィンドウ�
 
 ## 必要環境
 
-- **Windows 11**（リリース版は Windows x64）。**macOS** はソースからの実行のみです。macOS 14 以降が必要で（PySide6 6.12）、macOS 用アプリはありません。macOS 13 では PySide6 6.11.3 で動作を確認しました。Linux はサポートしていません：ダウンロードフォルダーを開く機能が動作しません。
+- **Windows 11**（リリース版は Windows x64）。**macOS 14 以降**：コマンド 1 つで自分の Mac でアプリをビルドするか、ソースから実行します（PySide6 6.12 は macOS 14 が必要）。完成した macOS アプリは配布していません。ソースからの実行は macOS 13 でも PySide6 6.11.3 で確認しました。Linux はサポートしていません：ダウンロードフォルダーを開く機能が動作しません。
 - PATH 上の **ffmpeg / ffprobe** — 結合、MP3/M4A 変換、タグの埋め込みに使います。
 - PATH 上の **Node.js** — 通常は任意ですが YouTube には必要です。YouTube が yt-dlp に JavaScript チャレンジを解かせるためです（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno や Bun でも動作します。
 - **Python 3.12 以降** — ソースから実行する場合のみ。
@@ -67,13 +67,13 @@ winget install OpenJS.NodeJS
 
 両方をインストールして PATH に追加します。インストール後は新しいターミナルを開いてください。ffmpeg は [Gyan のビルド](https://www.gyan.dev/ffmpeg/builds/) からも入手できます。
 
-macOS では [Homebrew](https://brew.sh) でインストールします。Intel Mac では Homebrew が ffmpeg をソースからビルドすることがあり、時間がかかります。その場合は [Martin Riedl の静的ビルド](https://ffmpeg.martin-riedl.de/) のほうが早く ffmpeg を入手できます。
+macOS では、下のビルドコマンドが両方をインストールします。Apple Silicon Mac でソースから実行する場合は [Homebrew](https://brew.sh) でインストールします：
 
 ```bash
 brew install ffmpeg node
 ```
 
-ffmpeg・ffprobe・Node.js をインストールして PATH に追加します。
+ffmpeg・ffprobe・Node.js をインストールして PATH に追加します。Intel Mac では Homebrew に完成済みのビルドがなく何時間もコンパイルするため、ffmpeg・ffprobe は [evermeet.cx](https://evermeet.cx/ffmpeg/)、Node.js は [nodejs.org](https://nodejs.org/) から入手してください。
 
 ## インストール
 
@@ -84,6 +84,21 @@ ffmpeg・ffprobe・Node.js をインストールして PATH に追加します�
 3. `AVD\AVD.exe` を実行します。Python は不要です。
 
 設定は `AVD.exe` の隣の `config.json` に保存されるので、フォルダーごと移動すると設定も一緒に移ります。
+
+### macOS アプリ（自分の Mac でビルド）
+
+完成した macOS アプリはありません。このコマンドが最新リリースから自分の Mac でアプリをビルドします：
+
+- macOS 14 以降が必要です。
+- Python と Node.js のインストール時に Mac のパスワードを聞かれ、Apple Command Line Tools のインストール画面が開くことがあります。開いたら **インストール** を押してください。
+- ffmpeg のない Apple Silicon Mac では、先に [Homebrew](https://brew.sh) をインストールしてください。
+- 初回は数分かかります。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/metapbl/AVD/main/tools/build_macos.sh | bash
+```
+
+足りないものだけをインストールします — Python 3.13 は python.org、Node.js は nodejs.org から署名を確認したうえでインストールし、ffmpeg は Apple Silicon では Homebrew、Intel では固定の SHA-256 と照合した evermeet.cx のファイルを `~/Library/Application Support/AVD/bin` に置きます。そのあと最新リリースをビルドし、`/Applications`（または `~/Applications`）の `AVD.app` を開きます。設定は `~/Library/Application Support/AVD` に保存されます。更新はコマンドをもう一度貼り付けるだけで、設定はそのまま残ります。アプリは署名されておらず、ビルドした Mac で使うためのものです。スクリプトは実行前に読めます：[tools/build_macos.sh](tools/build_macos.sh)
 
 ### ソースから
 
@@ -155,7 +170,7 @@ cookies.txt の作り方（Chrome、Edge）：
 ## プロジェクトの状況
 
 - **Windows 11** で、ソースからの実行とリリース版の両方で開発・テストしています。変更のたびに自動テスト（pytest）を実行します。
-- **macOS** でのソース実行をサポートしており、仮想マシン（macOS 13、Intel、VMware）で確認しました。macOS のアプリバンドルはありません。
+- **macOS**：ビルドコマンドは仮想マシン（Intel macOS 26、VMware）と GitHub Actions ランナー（macOS 15、Apple Silicon と Intel）で、ソースからの実行は仮想マシン（Intel macOS 13、VMware）で確認しました。macOS 14 は試していません。完成した macOS アプリはありません。
 - 韓国語の画面が原文です。英語は AI 翻訳を開発者が確認したもので、简体中文・日本語・Español・Русский は AI 翻訳です。修正を歓迎します（下記参照）。
 - 開発者 1 人が AI アシスタントと共に開発しています。リリースごとに機能が変わることがあります。[CHANGELOG.md](CHANGELOG.md) を参照してください。
 

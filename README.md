@@ -51,7 +51,7 @@ Rendered from sample data by `tools/make_screenshots.py`; the screens show the E
 
 ## Requirements
 
-- **Windows 11** (the release build is Windows x64). **macOS**: run from source only — it needs macOS 14 or later (PySide6 6.12), and there is no macOS app. On macOS 13 it was checked working with PySide6 6.11.3. Linux is not supported: opening the download folder does not work there.
+- **Windows 11** (the release build is Windows x64). **macOS 14 or later**: build the app on your Mac with one command, or run from source (PySide6 6.12 needs macOS 14). There is no ready-made macOS app. Running from source was also checked on macOS 13 with PySide6 6.11.3. Linux is not supported: opening the download folder does not work there.
 - **ffmpeg / ffprobe** on your PATH — for merging, MP3/M4A conversion and embedding tags.
 - **Node.js** on your PATH — optional in general but needed for YouTube, which makes yt-dlp solve a JavaScript challenge ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno or Bun also work.
 - **Python 3.12 or later** — only when running from source.
@@ -65,13 +65,13 @@ winget install OpenJS.NodeJS
 
 This installs both and adds them to your PATH; open a new terminal afterwards. The [builds by Gyan](https://www.gyan.dev/ffmpeg/builds/) are another way to get ffmpeg.
 
-On macOS, with [Homebrew](https://brew.sh). On an Intel Mac, Homebrew may build ffmpeg from source, which can take a long time; the [static builds by Martin Riedl](https://ffmpeg.martin-riedl.de/) are a quicker way to get ffmpeg there.
+On macOS, the build command below installs them for you. To run from source on an Apple Silicon Mac, install them with [Homebrew](https://brew.sh):
 
 ```bash
 brew install ffmpeg node
 ```
 
-This installs ffmpeg, ffprobe and Node.js and puts them on your PATH.
+This installs ffmpeg, ffprobe and Node.js and puts them on your PATH. On an Intel Mac, Homebrew has no ready-made builds and compiles them for hours; get ffmpeg and ffprobe from [evermeet.cx](https://evermeet.cx/ffmpeg/) and Node.js from [nodejs.org](https://nodejs.org/) instead.
 
 ## Install
 
@@ -82,6 +82,21 @@ This installs ffmpeg, ffprobe and Node.js and puts them on your PATH.
 3. Run `AVD\AVD.exe`. Python is not needed.
 
 Settings are kept in `config.json` next to `AVD.exe`, so moving the folder moves your settings too.
+
+### macOS app (build on your Mac)
+
+There is no ready-made macOS app. This command builds one on your Mac from the latest release:
+
+- macOS 14 or later.
+- It may ask for your Mac password (to install Python and Node.js) and open a window to install Apple's Command Line Tools; click **Install**.
+- On an Apple Silicon Mac without ffmpeg, install [Homebrew](https://brew.sh) first.
+- The first run takes several minutes.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/metapbl/AVD/main/tools/build_macos.sh | bash
+```
+
+It installs only what is missing — Python 3.13 from python.org and Node.js from nodejs.org after checking their signatures, and ffmpeg (Homebrew on Apple Silicon; on Intel, evermeet.cx builds checked against a fixed SHA-256, kept in `~/Library/Application Support/AVD/bin`) — then builds the latest release and opens `AVD.app` from `/Applications` (or `~/Applications`). Settings are kept in `~/Library/Application Support/AVD`. To update, run the command again; your settings stay. The app is not signed and is meant for the Mac that built it. You can read the script first: [tools/build_macos.sh](tools/build_macos.sh)
 
 ### From source
 
@@ -153,7 +168,7 @@ Good to know:
 ## Project status
 
 - Developed and tested on **Windows 11**, both from source and as the release build. Every change runs an automated test suite (pytest).
-- **macOS** from source is supported and has been checked in a virtual machine (macOS 13, Intel, VMware). There is no macOS app bundle.
+- **macOS**: the build command was checked in a virtual machine (Intel macOS 26, VMware) and on GitHub Actions runners (macOS 15, Apple Silicon and Intel); running from source was checked in a virtual machine (Intel macOS 13, VMware). macOS 14 has not been tried. There is no ready-made macOS app.
 - The Korean interface is the original. English is an AI translation reviewed by the developer; 简体中文, 日本語, Español and Русский are AI translations. Corrections are welcome (see below).
 - One developer, working with AI assistants. Features still change between releases; see [CHANGELOG.md](CHANGELOG.md).
 

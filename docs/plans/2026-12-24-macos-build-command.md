@@ -46,8 +46,9 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
   - push 해야 돌아가므로 이 작업의 push 는 그때 따로 묻는다
   - 확인: GitHub Actions 두 러너 모두 통과 (실행 링크를 결과에 적음)
   - 결과: 2026-12-24 통과 — https://github.com/metapbl/AVD/actions/runs/51391124532 . macos-15-intel: Python·Node.js `.pkg` 서명 확인·설치('Node.js Foundation' 맞음), evermeet.cx ffmpeg, 빌드·실행·종료, 설정 파일 앱 밖, codesign 검증, 두 번째 실행은 설치 건너뜀·설정 유지(약 10분). macos-15(Apple Silicon): 첫 시도는 GitHub arm64 러너 부족으로 시작 못 하고 취소 → 실패한 작업만 다시 실행해 같은 단계 모두 통과(ffmpeg 는 brew)
-- [ ] 6. README 6개 — §8 순서: 명령 앞(macOS 14 이상, 비밀번호·Command Line Tools 창, Apple Silicon 은 ffmpeg 가 없으면 Homebrew 먼저), 명령 블록, 명령 뒤(무엇을 어디에 설치, 업데이트는 다시 붙여넣기, 서명 안 됨·빌드한 컴퓨터용), 그 아래 소스 실행. Intel ffmpeg 링크 martin-riedl → evermeet.cx (D113). Project status 에 Intel macOS 26 VM·CI macOS 15 두 CPU 를 그렇게 밝혀 적고 macOS 14 는 시험 안 함 (after: 5)
+- [x] 6. README 6개 — §8 순서: 명령 앞(macOS 14 이상, 비밀번호·Command Line Tools 창, Apple Silicon 은 ffmpeg 가 없으면 Homebrew 먼저), 명령 블록, 명령 뒤(무엇을 어디에 설치, 업데이트는 다시 붙여넣기, 서명 안 됨·빌드한 컴퓨터용), 그 아래 소스 실행. Intel ffmpeg 링크 martin-riedl → evermeet.cx (D113). Project status 에 Intel macOS 26 VM·CI macOS 15 두 CPU 를 그렇게 밝혀 적고 macOS 14 는 시험 안 함 (after: 5)
   - 확인: Metarche readme.md §6 검사 — 문장 속 명령 0건, `##` 개수 같음, 상대 링크 존재, 시험한 OS·CPU 만 적힘
+  - 결과: 2026-12-24 통과 — 6개 파일 문장 속 명령 0건(`curl -fsSL` 포함), `##` 14·`###` 3·코드 블록 경계 22줄로 같음, 상대 링크 모두 있음(`tools/build_macos.sh` 포함), martin-riedl 0건. Project status 의 'Intel macOS 26 VM 에서 빌드 명령 확인' 은 작업 7 실기 통과가 전제 — 실패하면 고친다. push 는 v1.10.0 게시와 함께
 - [ ] 7. 인수 — F19 인수 기준 전부 (after: 1~6)
   - 확인: 전체 pytest 통과 / `venv\Scripts\ruff.exe check .` 통과 / 작업 5 CI 두 러너 통과
   - 실기 (깨끗한 Intel macOS 26 VM, 도구 없음, 이 계획의 브랜치를 받은 폴더에서 스크립트 실행):

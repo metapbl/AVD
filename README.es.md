@@ -53,7 +53,7 @@ Generadas con datos de ejemplo por `tools/make_screenshots.py`; las pantallas mu
 
 ## Requisitos
 
-- **Windows 11** (la versión publicada es para Windows x64). **macOS**: solo ejecutándolo desde el código fuente; necesita macOS 14 o posterior (PySide6 6.12) y no hay app para macOS. En macOS 13 se comprobó que funciona con PySide6 6.11.3. Linux no es compatible: allí no funciona abrir la carpeta de descargas.
+- **Windows 11** (la versión publicada es para Windows x64). **macOS 14 o posterior**: compila la app en tu Mac con un solo comando o ejecútala desde el código fuente (PySide6 6.12 necesita macOS 14). No se distribuye una app de macOS ya hecha. La ejecución desde el código fuente también se comprobó en macOS 13 con PySide6 6.11.3. Linux no es compatible: allí no funciona abrir la carpeta de descargas.
 - **ffmpeg / ffprobe** en el PATH — para combinar, convertir a MP3/M4A e incrustar etiquetas.
 - **Node.js** en el PATH — opcional en general, pero necesario para YouTube, que obliga a yt-dlp a resolver un desafío de JavaScript ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno o Bun también sirven.
 - **Python 3.12 o posterior** — solo para ejecutar desde el código fuente.
@@ -67,13 +67,13 @@ winget install OpenJS.NodeJS
 
 Esto instala ambos y los añade al PATH; abre una terminal nueva después. Las [compilaciones de Gyan](https://www.gyan.dev/ffmpeg/builds/) son otra forma de obtener ffmpeg.
 
-En macOS, con [Homebrew](https://brew.sh). En un Mac con Intel, Homebrew puede compilar ffmpeg desde el código fuente, lo que puede tardar mucho; las [compilaciones estáticas de Martin Riedl](https://ffmpeg.martin-riedl.de/) son una forma más rápida de obtener ffmpeg allí.
+En macOS, el comando de compilación de más abajo los instala por ti. Para ejecutar desde el código fuente en un Mac con Apple Silicon, instálalos con [Homebrew](https://brew.sh):
 
 ```bash
 brew install ffmpeg node
 ```
 
-Esto instala ffmpeg, ffprobe y Node.js y los pone en el PATH.
+Esto instala ffmpeg, ffprobe y Node.js y los pone en el PATH. En un Mac con Intel, Homebrew no tiene compilaciones listas y tarda horas en compilarlas; descarga ffmpeg y ffprobe de [evermeet.cx](https://evermeet.cx/ffmpeg/) y Node.js de [nodejs.org](https://nodejs.org/).
 
 ## Instalación
 
@@ -84,6 +84,21 @@ Esto instala ffmpeg, ffprobe y Node.js y los pone en el PATH.
 3. Ejecuta `AVD\AVD.exe`. No hace falta Python.
 
 Los ajustes se guardan en `config.json` junto a `AVD.exe`, así que si mueves la carpeta, los ajustes se mueven con ella.
+
+### App para macOS (compilada en tu Mac)
+
+No hay una app de macOS ya hecha. Este comando la compila en tu Mac a partir de la última versión publicada:
+
+- Necesita macOS 14 o posterior.
+- Puede pedir la contraseña del Mac (para instalar Python y Node.js) y abrir una ventana para instalar las Command Line Tools de Apple; pulsa **Instalar**.
+- En un Mac con Apple Silicon sin ffmpeg, instala primero [Homebrew](https://brew.sh).
+- La primera vez tarda varios minutos.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/metapbl/AVD/main/tools/build_macos.sh | bash
+```
+
+Instala solo lo que falta — Python 3.13 de python.org y Node.js de nodejs.org tras comprobar sus firmas, y ffmpeg (Homebrew en Apple Silicon; en Intel, archivos de evermeet.cx comprobados con un SHA-256 fijo, guardados en `~/Library/Application Support/AVD/bin`) —, compila la última versión publicada y abre `AVD.app` desde `/Applications` (o `~/Applications`). La configuración se guarda en `~/Library/Application Support/AVD`. Para actualizar, vuelve a ejecutar el comando; la configuración se conserva. La app no está firmada y es para el Mac que la compiló. Puedes leer el script antes: [tools/build_macos.sh](tools/build_macos.sh)
 
 ### Desde el código fuente
 
@@ -155,7 +170,7 @@ Conviene saber:
 ## Estado del proyecto
 
 - Desarrollado y probado en **Windows 11**, tanto desde el código fuente como con la versión publicada. Cada cambio ejecuta una batería de pruebas automáticas (pytest).
-- **macOS** desde el código fuente es compatible y se ha comprobado en una máquina virtual (macOS 13, Intel, VMware). No hay paquete de aplicación para macOS.
+- **macOS**: el comando de compilación se comprobó en una máquina virtual (Intel macOS 26, VMware) y en runners de GitHub Actions (macOS 15, Apple Silicon e Intel); la ejecución desde el código fuente, en una máquina virtual (Intel macOS 13, VMware). macOS 14 no se ha probado. No hay una app de macOS ya hecha.
 - La interfaz en coreano es la original. El inglés es una traducción con IA revisada por el desarrollador; 简体中文, 日本語, Español y Русский son traducciones automáticas con IA. Las correcciones son bienvenidas (ver abajo).
 - Lo desarrolla una sola persona con asistentes de IA. Las funciones aún cambian entre versiones; consulta [CHANGELOG.md](CHANGELOG.md).
 

@@ -53,7 +53,7 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 
 ## 系统要求
 
-- **Windows 11**（发布版为 Windows x64）。**macOS** 仅支持从源码运行——需要 macOS 14 或更高版本（PySide6 6.12），没有 macOS 应用。在 macOS 13 上已用 PySide6 6.11.3 验证可运行。不支持 Linux：在 Linux 上无法打开下载文件夹。
+- **Windows 11**（发布版为 Windows x64）。**macOS 14 或更高版本**：用一条命令在自己的 Mac 上构建应用，或从源码运行（PySide6 6.12 需要 macOS 14）。不提供现成的 macOS 应用。从源码运行在 macOS 13 上也已用 PySide6 6.11.3 验证。不支持 Linux：在 Linux 上无法打开下载文件夹。
 - PATH 中的 **ffmpeg / ffprobe**——用于合并、MP3/M4A 转换和嵌入标签。
 - PATH 中的 **Node.js**——一般情况下可选，但下载 YouTube 需要，因为 YouTube 要求 yt-dlp 解决一个 JavaScript 挑战（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno 或 Bun 也可以。
 - **Python 3.12 或更高版本**——仅在从源码运行时需要。
@@ -67,13 +67,13 @@ winget install OpenJS.NodeJS
 
 这会安装两者并把它们加入 PATH；安装后请打开新的终端。也可以用 [Gyan 的构建](https://www.gyan.dev/ffmpeg/builds/) 获取 ffmpeg。
 
-在 macOS 上用 [Homebrew](https://brew.sh) 安装。在 Intel Mac 上，Homebrew 可能会从源码编译 ffmpeg，耗时较长；这时用 [Martin Riedl 的静态构建](https://ffmpeg.martin-riedl.de/) 获取 ffmpeg 更快。
+在 macOS 上，下方的构建命令会替你安装两者。要在 Apple Silicon Mac 上从源码运行，请用 [Homebrew](https://brew.sh) 安装：
 
 ```bash
 brew install ffmpeg node
 ```
 
-这会安装 ffmpeg、ffprobe 和 Node.js 并把它们加入 PATH。
+这会安装 ffmpeg、ffprobe 和 Node.js 并把它们加入 PATH。Intel Mac 上 Homebrew 没有现成的构建，会编译好几个小时，因此请从 [evermeet.cx](https://evermeet.cx/ffmpeg/) 获取 ffmpeg 和 ffprobe，从 [nodejs.org](https://nodejs.org/) 获取 Node.js。
 
 ## 安装
 
@@ -84,6 +84,21 @@ brew install ffmpeg node
 3. 运行 `AVD\AVD.exe`。不需要 Python。
 
 设置保存在 `AVD.exe` 旁边的 `config.json` 中，因此移动文件夹时设置也会一起移动。
+
+### macOS 应用（在你的 Mac 上构建）
+
+没有现成的 macOS 应用。这条命令会用最新发布版在你的 Mac 上构建应用：
+
+- 需要 macOS 14 或更高版本。
+- 安装 Python 和 Node.js 时可能会要求输入 Mac 密码，并可能弹出安装 Apple Command Line Tools 的窗口；请点 **安装**。
+- 没有 ffmpeg 的 Apple Silicon Mac 请先安装 [Homebrew](https://brew.sh)。
+- 第一次运行需要几分钟。
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/metapbl/AVD/main/tools/build_macos.sh | bash
+```
+
+它只安装缺少的部分——Python 3.13 来自 python.org、Node.js 来自 nodejs.org，均先验证签名；ffmpeg 在 Apple Silicon 上用 Homebrew，在 Intel 上使用与固定 SHA-256 核对过的 evermeet.cx 文件，放在 `~/Library/Application Support/AVD/bin`。然后构建最新发布版，并打开 `/Applications`（或 `~/Applications`）中的 `AVD.app`。设置保存在 `~/Library/Application Support/AVD`。要更新，再运行一次命令即可，设置会保留。该应用未签名，只供构建它的那台 Mac 使用。运行前可以先阅读脚本：[tools/build_macos.sh](tools/build_macos.sh)
 
 ### 从源码
 
@@ -155,7 +170,7 @@ venv/bin/python main.py
 ## 项目状态
 
 - 在 **Windows 11** 上开发和测试，包括从源码运行和发布版。每次修改都会运行自动化测试（pytest）。
-- 支持在 **macOS** 上从源码运行，并已在虚拟机（macOS 13，Intel，VMware）上验证。没有 macOS 应用包。
+- **macOS**：构建命令已在虚拟机（Intel macOS 26，VMware）和 GitHub Actions 运行器（macOS 15，Apple Silicon 和 Intel）上验证；从源码运行已在虚拟机（Intel macOS 13，VMware）上验证。未测试 macOS 14。没有现成的 macOS 应用。
 - 韩语界面为原文。英语由 AI 翻译并经开发者审阅；简体中文、日本語、Español 和 Русский 为 AI 翻译。欢迎指正（见下文）。
 - 由一名开发者与 AI 助手共同开发。功能在各版本之间仍可能变化；请参阅 [CHANGELOG.md](CHANGELOG.md)。
 
