@@ -35,12 +35,13 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
   - Windows 결과는 같아야 한다: `venv\Scripts\pyinstaller AVD.spec --noconfirm` 뒤 `dist\AVD\AVD.exe` 가 뜨고 `_internal\` 파일 목록이 이전 빌드와 같음
   - 실기·CI 는 작업 4·5 에서 함께
   - 결과: 2026-12-24 Windows 통과 — 임시 폴더 빌드의 파일 목록이 v1.9.1 `dist\AVD` 와 같음(차이 4개 LICENSE·NOTICE·README·THIRD_PARTY_LICENSES 는 `build.ps1` 이 빌드 뒤 복사), 새 AVD.exe 10초 실행 유지. macOS 아이콘은 Pillow 가 없어 `assets/icons/avd.icns`(avd.png 512 를 ic09 하나로) 를 넣음. `AVD.app` 은 작업 5·7 에서 확인
-- [ ] 4. `tools/build_macos.sh` — Metarche readme.md §8 의 스크립트 규칙, D111 (after: 1, 2, 3)
+- [x] 4. `tools/build_macos.sh` — Metarche readme.md §8 의 스크립트 규칙, D111 (after: 1, 2, 3)
   - 함수로 감싸 마지막 줄에서 호출(`main </dev/null`). macOS 14 미만 → 안내 뒤 멈춤, AVD 실행 중 → 끄라고 안내 뒤 멈춤
   - Command Line Tools 없으면 설치 창 띄우고 기다림
   - 없는 것만 설치: Python 3.13(python.org `.pkg`, 서명 확인), Node.js LTS(nodejs.org `.pkg`, 서명 확인), ffmpeg·ffprobe(Apple Silicon `brew install ffmpeg` — brew 없으면 안내 뒤 멈춤 / Intel evermeet.cx zip, 고정 SHA-256 → `~/Library/Application Support/AVD/bin`)
   - 소스 폴더면 그 소스, 아니면 GitHub API 로 최신 릴리스 태그 tar.gz. venv 를 만들고 `requirements.txt` + `requirements-dev.txt` 의 PyInstaller 핀으로 빌드, `/Applications`(못 쓰면 `~/Applications`)의 `AVD.app` 을 바꾸고 연다
   - 확인: `bash -n tools/build_macos.sh` 통과 | 실기·CI 는 작업 5·7
+  - 결과: 2026-12-24 `bash -n` 통과. shellcheck 는 이 PC 에 없어 안 돌림. 고정 값: Python 3.13.17·ffmpeg 9.1 SHA-256 은 CastPlayer 가 확인한 값, Node.js 26.15.1 은 nodejs.org index.json 의 최신 LTS(2026-12-17). Node.js `.pkg` 서명자 이름 'Node.js Foundation' 은 아직 확인 안 함 — 틀리면 설치하지 않고 멈추므로 작업 5·7 에서 확인. `.gitattributes` 에 `*.sh text eol=lf`, 실행 권한
 - [ ] 5. CI — `.github/workflows/macos.yml`: macOS 15 Apple Silicon·Intel 러너에서 PATH 를 `/usr/bin:/bin:/usr/sbin:/sbin` 으로 줄여 스크립트 실행 → 앱이 뜸(`pgrep -x AVD`) → 종료 → `~/Library/Application Support/AVD/config.json` 생김. 다시 실행해 설정이 남는지 (after: 4)
   - push 해야 돌아가므로 이 작업의 push 는 그때 따로 묻는다
   - 확인: GitHub Actions 두 러너 모두 통과 (실행 링크를 결과에 적음)
