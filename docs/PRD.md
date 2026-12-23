@@ -1,6 +1,6 @@
 # PRD — AV_Downloader (AVD)
 
-Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
+Status: approved (2026-12-24) | 단계: 8 구현 | 갱신: 2026-12-24
 
 <!-- 상태가 approved (YYYY-MM-DD)가 되기 전에는 코드·뼈대·의존성 설치를 하지 않는다. -->
 <!-- 모든 항목 끝에 출처를 단다: [U] 사용자 · [X] 기존 코드·문서 · [AI] AI 기본값. 근거 결정은 (D###). -->
@@ -32,7 +32,7 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
 - 다국어 [X] WORKLOG 3.4 — F17 로 (D082~D085) [U] — 서른 번째 계획에서 완료, v1.7.0 게시 [X]
 - 앱 안 도움말 창 + F1, macOS 는 ⇧⌘/ 도움말 메뉴도 (F18) [U] (D098, D100~D103)
 ### 2.3 이번에는 안 함
-- macOS .app 빌드·배포 — 로드맵에서도 뺀다. Mac 은 소스 실행(F16)만 [U] (D092)
+- 완성된 macOS 앱 배포(서명·공증) — 하지 않는다. Mac 은 각자 빌드하는 명령(F19)과 소스 실행(F16) [U] (D092, D106)
 - 다운로드 일시정지/재개 — URL 토큰 만료로 사실상 재시작이 되어 보류 [X] WORKLOG 3.3
 ### 2.4 반목표 (절대 그렇게 되면 안 되는 동작)
 - DRM 우회·유료/인증 전용 콘텐츠 무단 접근 (D012) [X] — TLS 위장(curl_cffi)은 해당 없음 (D070) [U]. 본인 계정 쿠키로 그 계정이 볼 수 있는 것을 받는 것도 해당 없음 (D078) [U]
@@ -144,7 +144,7 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
 - 확인 방법: 자동(옵션 조립·cookies.txt 무변경·설정 저장·오류 안내) + 실기(Windows, Firefox·cookies.txt 표본). macOS 는 확인 안 함
 
 ### F16 [스물아홉 번째 계획] macOS 소스 실행 (D081)
-- macOS 에서 venv 로 `python main.py` 를 실행하면 Windows 와 같은 기능으로 동작한다. .app 빌드·배포는 하지 않는다 [U]
+- macOS 에서 venv 로 `python main.py` 를 실행하면 Windows 와 같은 기능으로 동작한다. 완성된 앱 배포는 하지 않는다(각자 빌드하는 명령은 F19) [U]
 - 인수 기준:
   - Given macOS 에서 완료된 항목 / When 폴더 열기를 누른다 / Then Finder 가 열리고 그 파일이 선택돼 있다 (`open -R`) [AI]
   - Given macOS 에서 파일이 없어 폴더만 있는 경로 / When 폴더 열기 / Then Finder 로 그 폴더가 열린다 (`open`) [AI]
@@ -184,6 +184,17 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
   - Given 도움말 문구 / When 사용자가 실제 창에서 본다 / Then 승인한다 (Metarche help.md §4)
 - 확인 방법: 자동(단축키·버튼·창 하나·모달 중 무시·주제 이동·창 높이·언어·테마 전환·번역 완결성·화면 이름 일치) + 실기(라이트·다크·고대비, 6개 언어 훑어보기, 문구 승인. macOS ⇧⌘/ 도움말 메뉴와 F1 은 Mac 실기 때 — 자동 테스트는 등록만, Metarche help.md §5)
 
+### F19 [다음 계획] macOS 붙여넣기 한 번 빌드 (D106~D110)
+- README 의 명령 하나를 터미널에 붙여넣으면 없는 도구를 Homebrew 로 설치하고, 최신 릴리스 태그를 받아 앱을 빌드해 `/Applications/AVD.app` 에 넣고 연다. 서명하지 않은 빌드한 컴퓨터용 앱이다 [U]
+- 인수 기준:
+  - Given Homebrew 만 있는 깨끗한 macOS 14 이상 / When README 명령을 붙여넣는다 / Then ffmpeg·Node.js·Python 이 설치되고 `/Applications/AVD.app` 이 열린다 [U]
+  - Given 설정을 바꾼 채 설치된 AVD / When 명령을 다시 붙여넣는다 / Then 앱이 새로 빌드되고 설정(`~/Library/Application Support/AVD/config.json`)이 그대로다 [AI]
+  - Given macOS 13 / When 명령 / Then 지원 버전을 알리고 아무것도 설치하지 않고 멈춘다 [AI]
+  - Given AVD 가 실행 중 / When 명령 / Then 앱을 끄라고 알리고 멈춘다 [AI]
+  - Given Finder 에서 연 빌드 앱 / When YouTube 영상을 MP4 로 받는다 / Then Homebrew 폴더의 ffmpeg·node 를 찾아 병합까지 끝난다 [AI]
+  - Given Windows exe / When 설정을 저장한다 / Then 지금처럼 exe 옆 `config.json` 에 쓴다 [X] (D039)
+- 확인 방법: 자동(설정 경로·도구 찾기 함수를 OS·frozen 별로) + 실기(깨끗한 Intel macOS 26 VM). Apple Silicon·macOS 14·15 는 시험 안 함 (D107)
+
 ## 4. 기술 결정
 | 항목 | 선택 | 버린 안 (이유) | 근거 |
 |---|---|---|---|
@@ -198,11 +209,11 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
 | TLS 위장 | curl_cffi 0.17.0 (yt-dlp 고정 조합) | 넣지 않음 (Vimeo 임베드 401) | D067, D069 |
 
 ## 5. 비기능 요구
-- 실행 환경 (OS, 언어 버전, 네트워크): Windows 11 정식, macOS 는 소스 실행(`python main.py`)만 안내하고 .app 빌드·배포는 하지 않음, macOS 14 이상(PySide6 6.12 휠 하한) — 2026-12-23 macOS 13.0 Intel 에서 PySide6 6.11.3 으로 실기 통과 (F16, D081, D092, D105), Python ≥3.12 (개발 3.15), 인터넷 필수 (D028) [X]
+- 실행 환경 (OS, 언어 버전, 네트워크): Windows 11 정식, macOS 는 붙여넣기 한 번 빌드 명령(F19)과 소스 실행(`python main.py`)을 안내하고 완성된 앱은 배포하지 않음, macOS 14 이상(PySide6 6.12 휠 하한) — 2026-12-23 macOS 13.0 Intel 에서 PySide6 6.11.3 으로 실기 통과 (F16, F19, D081, D092, D105, D106), Python ≥3.12 (개발 3.15), 인터넷 필수 (D028) [X]
 - 성능 (시작 시간, 반응 속도, 자원): 별도 목표 없음. 참고 — yt-dlp 단일 프로세스 병렬은 1~3개가 경험상 안정 (기본 2) [X] LESSONS
 - README 언어: 영어 `README.md` 기본 + `README.ko.md`·`README.zh-CN.md`·`README.ja.md`·`README.es.md`·`README.ru.md` (번역은 AI 번역, 영어판 우선 안내). 바꿀 때는 여섯 개를 한 커밋에 (D085) [U]
 - 사용자 화면: 데스크톱 GUI — README 에 스크린샷 절을 둔다. 저장소의 스크립트가 표본 데이터로 메인 창·화질 선택 창을 라이트·다크로 그려 `docs/images/` 에 PNG 로 쓴다 (metarche readme.md §7, D089) [U]
-- 배포 형태: PyInstaller onedir exe (Windows x64) — GitHub Release 에 exe zip + 같은 커밋의 소스 zip, exe 옆 `config.json`, 절차는 `docs/RELEASE.md` (D011, D039, D040) [X]
+- 배포 형태: PyInstaller onedir exe (Windows x64) — GitHub Release 에 exe zip + 같은 커밋의 소스 zip, exe 옆 `config.json`, 절차는 `docs/RELEASE.md` (D011, D039, D040) [X]. macOS 는 사용자가 README 명령으로 최신 릴리스 태그를 직접 빌드(`tools/build_macos.sh`, Homebrew, `/Applications/AVD.app`, 설정은 `~/Library/Application Support/AVD/`) (D106~D110) [U]
 - 앱 아이콘: `assets/icons/avd.png`·`avd.ico` 하나로 창·작업표시줄·`AVD.exe` 에 통일 (D042) [X]
 - 로그 (위치, 형식, 상세 모드): 앱 로그 체계 없음, 지금은 도입 안 함 [U] (D030)
 
@@ -262,3 +273,4 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
 | 2026-12-23 | §2.2·F18 도움말 단축키: F1 모든 OS, macOS 는 시스템 도움말 메뉴(⇧⌘/, setHelpMenu) — Mac 실기에서 Cmd+? 가 시스템 단축키에 잡힘 | D103, Q110 |
 | 2026-12-23 | §4 yt-dlp 핀을 릴리스마다 최신판으로 (자동 업데이트는 그대로) — 업데이트 경로가 여러 릴리스·Mac 실기로 검증됨 | D104, Q111 |
 | 2026-12-23 | §5 macOS 소스 실행은 macOS 14 이상(PySide6 6.12 휠 하한), macOS 13 실기 통과 기록 — "실기 미확인" 삭제 | D105, Q112 |
+| 2026-12-24 | §2.3·§5·새 F19 macOS 붙여넣기 한 번 빌드 명령(Homebrew, 최신 릴리스 태그, 설정은 앱 밖) — 완성된 앱 배포는 여전히 안 함. Metarche readme.md §8 반영 | D106~D110, Q113~Q116 |
