@@ -54,9 +54,26 @@ AV Downloader 는 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 를 창 하나로 �
 ## 요구 사항
 
 - **Windows 11** (배포본은 Windows x64). **macOS** 는 소스 실행만 안내합니다 — macOS 14 이상이 필요하고(PySide6 6.12), macOS 앱은 없습니다. macOS 13 에서는 PySide6 6.11.3 으로 동작을 확인했습니다. Linux 는 지원하지 않습니다: 다운로드 폴더 열기가 동작하지 않습니다.
-- PATH 에 있는 **ffmpeg / ffprobe** — 병합, MP3/M4A 변환, 태그 넣기에 씁니다. Windows: `winget install Gyan.FFmpeg` 또는 [Gyan 빌드](https://www.gyan.dev/ffmpeg/builds/).
-- PATH 에 있는 **Node.js** — 일반적으로는 선택이지만 YouTube 에는 필요합니다. YouTube 가 yt-dlp 에 자바스크립트 챌린지를 풀게 하기 때문입니다 ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno 나 Bun 도 됩니다. Windows: `winget install OpenJS.NodeJS`.
+- PATH 에 있는 **ffmpeg / ffprobe** — 병합, MP3/M4A 변환, 태그 넣기에 씁니다.
+- PATH 에 있는 **Node.js** — 일반적으로는 선택이지만 YouTube 에는 필요합니다. YouTube 가 yt-dlp 에 자바스크립트 챌린지를 풀게 하기 때문입니다 ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno 나 Bun 도 됩니다.
 - **Python 3.12 이상** — 소스에서 실행할 때만.
+
+Windows 에서 ffmpeg 와 Node.js 설치:
+
+```powershell
+winget install Gyan.FFmpeg
+winget install OpenJS.NodeJS
+```
+
+둘 다 설치하고 PATH 에 넣습니다. 설치 뒤 터미널을 새로 여세요. ffmpeg 는 [Gyan 빌드](https://www.gyan.dev/ffmpeg/builds/)로 받아도 됩니다.
+
+macOS 에서는 [Homebrew](https://brew.sh)로 설치합니다. Intel Mac 에서는 Homebrew 가 ffmpeg 를 소스에서 빌드해 오래 걸릴 수 있습니다. 그럴 때는 [Martin Riedl 정적 빌드](https://ffmpeg.martin-riedl.de/)로 ffmpeg 를 더 빨리 받을 수 있습니다.
+
+```bash
+brew install ffmpeg node
+```
+
+ffmpeg·ffprobe·Node.js 를 설치하고 PATH 에 넣습니다.
 
 ## 설치
 
@@ -70,19 +87,38 @@ AV Downloader 는 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 를 창 하나로 �
 
 ### 소스에서
 
-```bash
+Windows (PowerShell):
+
+```powershell
 git clone https://github.com/metapbl/AVD.git
 cd AVD
 python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-가상 환경을 만들고 그 안에 앱의 패키지를 설치합니다. macOS 에서는 `venv\Scripts\python` 대신 `venv/bin/python` 을 씁니다.
+macOS (터미널):
+
+```bash
+git clone https://github.com/metapbl/AVD.git
+cd AVD
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+```
+
+가상 환경을 만들고 그 안에 앱의 패키지를 설치합니다.
 
 ## 빠른 시작
 
-```bash
+Windows:
+
+```powershell
 venv\Scripts\python main.py
+```
+
+macOS:
+
+```bash
+venv/bin/python main.py
 ```
 
 **AV Downloader** 와 버전이 제목인 창이 시스템 언어로 열리고, 빈 목록에 링크 추가 안내가 보입니다. 영상 링크를 복사해 창에서 **Ctrl+V** 를 누르고, 화질을 고른 뒤 **다운로드** 를 누릅니다. 파일은 `다운로드` 폴더에 저장되고, 끝나면 **폴더 열기** 로 볼 수 있습니다.
@@ -119,7 +155,7 @@ cookies.txt 만드는 법 (Chrome, Edge):
 ## 프로젝트 상태
 
 - **Windows 11** 에서 소스 실행과 배포본 모두로 개발·검증합니다. 모든 변경마다 자동 테스트(pytest)를 돌립니다.
-- **macOS** 소스 실행을 지원하며 실제 Mac(macOS 13, Intel)에서 확인했습니다. macOS 앱 번들은 없습니다.
+- **macOS** 소스 실행을 지원하며 가상 머신(macOS 13, Intel, VMware)에서 확인했습니다. macOS 앱 번들은 없습니다.
 - 한국어 화면이 원문입니다. 영어는 AI 번역을 개발자가 검토했고, 简体中文·日本語·Español·Русский 는 AI 번역입니다. 고쳐 주시면 환영합니다(아래 참고).
 - 개발자 한 명이 AI 도우미와 함께 만듭니다. 릴리스 사이에 기능이 바뀔 수 있습니다. [CHANGELOG.md](CHANGELOG.md) 를 보세요.
 
@@ -129,14 +165,36 @@ cookies.txt 만드는 법 (Chrome, Edge):
 - **Pull Request** — 번역 수정과 작은 버그 수정은 환영합니다. 큰 변경은 먼저 이슈를 열어 방향을 맞춰 주세요.
 - **Pull Request 를 보내기 전에** 테스트와 린터를 돌려 주세요:
 
-  ```bash
+  Windows:
+
+  ```powershell
   venv\Scripts\python -m pip install -r requirements-dev.txt
   venv\Scripts\python -m pytest
   venv\Scripts\ruff check .
   ```
 
+  macOS:
+
+  ```bash
+  venv/bin/python -m pip install -r requirements-dev.txt
+  venv/bin/python -m pytest
+  venv/bin/ruff check .
+  ```
+
   개발 도구를 설치하고, 전체 테스트를 돌리고, 코드 스타일을 검사합니다. 세 명령 모두 오류 없이 끝나야 합니다.
-- **번역** 은 `i18n/avd_{언어}.ts` 에 있고 Qt Linguist(`venv\Scripts\pyside6-linguist`)로 고칠 수 있습니다. 고친 뒤 `venv\Scripts\python tools/update_translations.py` 를 돌려 `.qm` 파일을 다시 만들고 둘 다 커밋하세요.
+- **번역** 은 `i18n/avd_{언어}.ts` 에 있고 Qt Linguist(가상 환경의 `pyside6-linguist`)로 고칠 수 있습니다. 고친 뒤 `.qm` 파일을 다시 만듭니다. Windows:
+
+  ```powershell
+  venv\Scripts\python tools/update_translations.py
+  ```
+
+  macOS:
+
+  ```bash
+  venv/bin/python tools/update_translations.py
+  ```
+
+  코드에서 `.ts` 파일을 갱신하고 `.qm` 파일을 다시 만듭니다. 둘 다 커밋하세요.
 - 프로젝트 규칙과 설계 기록은 [AGENTS.md](AGENTS.md) 와 [docs/](docs/) 에 있습니다 (한국어).
 
 ## 보안

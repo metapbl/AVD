@@ -54,9 +54,26 @@ AV Downloader — настольное приложение (PySide6), кото�
 ## Требования
 
 - **Windows 11** (сборка для релиза — Windows x64). **macOS**: только запуск из исходного кода — нужна macOS 14 или новее (PySide6 6.12), приложения для macOS нет. На macOS 13 работа проверена с PySide6 6.11.3. Linux не поддерживается: там не работает открытие папки загрузок.
-- **ffmpeg / ffprobe** в PATH — для объединения, преобразования в MP3/M4A и записи тегов. Windows: `winget install Gyan.FFmpeg` или [сборки Gyan](https://www.gyan.dev/ffmpeg/builds/).
-- **Node.js** в PATH — в целом не обязателен, но нужен для YouTube, который заставляет yt-dlp решать JavaScript-задачу ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Подойдут и Deno или Bun. Windows: `winget install OpenJS.NodeJS`.
+- **ffmpeg / ffprobe** в PATH — для объединения, преобразования в MP3/M4A и записи тегов.
+- **Node.js** в PATH — в целом не обязателен, но нужен для YouTube, который заставляет yt-dlp решать JavaScript-задачу ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Подойдут и Deno или Bun.
 - **Python 3.12 или новее** — только для запуска из исходного кода.
+
+Установка ffmpeg и Node.js в Windows:
+
+```powershell
+winget install Gyan.FFmpeg
+winget install OpenJS.NodeJS
+```
+
+Команды устанавливают обе программы и добавляют их в PATH; после этого откройте новый терминал. ffmpeg можно также взять из [сборок Gyan](https://www.gyan.dev/ffmpeg/builds/).
+
+В macOS — через [Homebrew](https://brew.sh). На Mac с Intel Homebrew может собирать ffmpeg из исходного кода, и это бывает долго; [статические сборки Martin Riedl](https://ffmpeg.martin-riedl.de/) — более быстрый способ получить ffmpeg.
+
+```bash
+brew install ffmpeg node
+```
+
+Команда устанавливает ffmpeg, ffprobe и Node.js и добавляет их в PATH.
 
 ## Установка
 
@@ -70,19 +87,38 @@ AV Downloader — настольное приложение (PySide6), кото�
 
 ### Из исходного кода
 
-```bash
+Windows (PowerShell):
+
+```powershell
 git clone https://github.com/metapbl/AVD.git
 cd AVD
 python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Команды создают виртуальное окружение и устанавливают в него пакеты приложения. На macOS используйте `venv/bin/python` вместо `venv\Scripts\python`.
+macOS (Терминал):
+
+```bash
+git clone https://github.com/metapbl/AVD.git
+cd AVD
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+```
+
+Команды создают виртуальное окружение и устанавливают в него пакеты приложения.
 
 ## Быстрый старт
 
-```bash
+Windows:
+
+```powershell
 venv\Scripts\python main.py
+```
+
+macOS:
+
+```bash
+venv/bin/python main.py
 ```
 
 Откроется окно с заголовком **AV Downloader** и номером версии, на языке системы, с пустым списком и подсказкой, как добавить ссылки. Скопируйте ссылку на видео, нажмите **Ctrl+V** в окне, выберите качество и нажмите **Загрузить**. Файл сохраняется в папку `Downloads`; когда загрузка закончится, кнопка **Открыть папку** покажет его.
@@ -119,7 +155,7 @@ venv\Scripts\python main.py
 ## Состояние проекта
 
 - Разрабатывается и проверяется в **Windows 11** — как из исходного кода, так и в релизной сборке. Каждое изменение прогоняет набор автоматических тестов (pytest).
-- Запуск из исходного кода на **macOS** поддерживается и проверен на настоящем Mac (macOS 13, Intel). Пакета приложения для macOS нет.
+- Запуск из исходного кода на **macOS** поддерживается и проверен в виртуальной машине (macOS 13, Intel, VMware). Пакета приложения для macOS нет.
 - Корейский интерфейс — оригинал. Английский переведён ИИ и проверен разработчиком; 简体中文, 日本語, Español и Русский переведены ИИ. Исправления приветствуются (см. ниже).
 - Разрабатывается одним человеком вместе с ИИ-помощниками. Возможности ещё меняются от релиза к релизу; см. [CHANGELOG.md](CHANGELOG.md).
 
@@ -129,14 +165,36 @@ venv\Scripts\python main.py
 - **Pull request** — исправления перевода и небольшие исправления ошибок приветствуются. Для крупных изменений сначала создайте issue, чтобы договориться о подходе.
 - **Перед отправкой pull request** запустите тесты и линтер:
 
-  ```bash
+  Windows:
+
+  ```powershell
   venv\Scripts\python -m pip install -r requirements-dev.txt
   venv\Scripts\python -m pytest
   venv\Scripts\ruff check .
   ```
 
+  macOS:
+
+  ```bash
+  venv/bin/python -m pip install -r requirements-dev.txt
+  venv/bin/python -m pytest
+  venv/bin/ruff check .
+  ```
+
   Команды устанавливают инструменты разработки, запускают все тесты и проверяют стиль кода; все три должны завершиться без ошибок.
-- **Переводы** лежат в `i18n/avd_{язык}.ts`, их можно править в Qt Linguist (`venv\Scripts\pyside6-linguist`). После правки запустите `venv\Scripts\python tools/update_translations.py`, чтобы пересобрать файлы `.qm`, и закоммитьте оба.
+- **Переводы** лежат в `i18n/avd_{язык}.ts`, их можно править в Qt Linguist (`pyside6-linguist` из виртуального окружения). После правки пересоберите файлы `.qm`. Windows:
+
+  ```powershell
+  venv\Scripts\python tools/update_translations.py
+  ```
+
+  macOS:
+
+  ```bash
+  venv/bin/python tools/update_translations.py
+  ```
+
+  Команда обновляет файлы `.ts` по коду и пересобирает `.qm`; закоммитьте оба.
 - Правила проекта и заметки о его устройстве — в [AGENTS.md](AGENTS.md) и [docs/](docs/) (на корейском).
 
 ## Безопасность

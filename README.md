@@ -52,9 +52,26 @@ Rendered from sample data by `tools/make_screenshots.py`; the screens show the E
 ## Requirements
 
 - **Windows 11** (the release build is Windows x64). **macOS**: run from source only — it needs macOS 14 or later (PySide6 6.12), and there is no macOS app. On macOS 13 it was checked working with PySide6 6.11.3. Linux is not supported: opening the download folder does not work there.
-- **ffmpeg / ffprobe** on your PATH — for merging, MP3/M4A conversion and embedding tags. Windows: `winget install Gyan.FFmpeg` or the [builds by Gyan](https://www.gyan.dev/ffmpeg/builds/).
-- **Node.js** on your PATH — optional in general but needed for YouTube, which makes yt-dlp solve a JavaScript challenge ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno or Bun also work. Windows: `winget install OpenJS.NodeJS`.
+- **ffmpeg / ffprobe** on your PATH — for merging, MP3/M4A conversion and embedding tags.
+- **Node.js** on your PATH — optional in general but needed for YouTube, which makes yt-dlp solve a JavaScript challenge ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno or Bun also work.
 - **Python 3.12 or later** — only when running from source.
+
+Installing ffmpeg and Node.js on Windows:
+
+```powershell
+winget install Gyan.FFmpeg
+winget install OpenJS.NodeJS
+```
+
+This installs both and adds them to your PATH; open a new terminal afterwards. The [builds by Gyan](https://www.gyan.dev/ffmpeg/builds/) are another way to get ffmpeg.
+
+On macOS, with [Homebrew](https://brew.sh). On an Intel Mac, Homebrew may build ffmpeg from source, which can take a long time; the [static builds by Martin Riedl](https://ffmpeg.martin-riedl.de/) are a quicker way to get ffmpeg there.
+
+```bash
+brew install ffmpeg node
+```
+
+This installs ffmpeg, ffprobe and Node.js and puts them on your PATH.
 
 ## Install
 
@@ -68,19 +85,38 @@ Settings are kept in `config.json` next to `AVD.exe`, so moving the folder moves
 
 ### From source
 
-```bash
+Windows (PowerShell):
+
+```powershell
 git clone https://github.com/metapbl/AVD.git
 cd AVD
 python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-This creates a virtual environment and installs the app's packages into it. On macOS use `venv/bin/python` instead of `venv\Scripts\python`.
+macOS (Terminal):
+
+```bash
+git clone https://github.com/metapbl/AVD.git
+cd AVD
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+```
+
+This creates a virtual environment and installs the app's packages into it.
 
 ## Quick start
 
-```bash
+Windows:
+
+```powershell
 venv\Scripts\python main.py
+```
+
+macOS:
+
+```bash
+venv/bin/python main.py
 ```
 
 A window titled **AV Downloader** and its version opens, in your system language, with an empty list and a hint for adding links. Copy a video link, press **Ctrl+V** in the window, choose a quality and press **Download**. The file goes to your `Downloads` folder; **Open folder** shows it when it is done.
@@ -117,7 +153,7 @@ Good to know:
 ## Project status
 
 - Developed and tested on **Windows 11**, both from source and as the release build. Every change runs an automated test suite (pytest).
-- **macOS** from source is supported and has been checked on a real Mac (macOS 13, Intel). There is no macOS app bundle.
+- **macOS** from source is supported and has been checked in a virtual machine (macOS 13, Intel, VMware). There is no macOS app bundle.
 - The Korean interface is the original. English is an AI translation reviewed by the developer; 简体中文, 日本語, Español and Русский are AI translations. Corrections are welcome (see below).
 - One developer, working with AI assistants. Features still change between releases; see [CHANGELOG.md](CHANGELOG.md).
 
@@ -125,16 +161,36 @@ Good to know:
 
 - **Questions and bugs** — open an [issue](https://github.com/metapbl/AVD/issues). For a download error, include the text from **Details** on the failed item.
 - **Pull requests** — translation corrections and small bug fixes are welcome. For larger changes, open an issue first so we can agree on the approach.
-- **Before sending a pull request**, run the tests and the linter:
+- **Before sending a pull request**, run the tests and the linter. Windows:
 
-  ```bash
+  ```powershell
   venv\Scripts\python -m pip install -r requirements-dev.txt
   venv\Scripts\python -m pytest
   venv\Scripts\ruff check .
   ```
 
+  macOS:
+
+  ```bash
+  venv/bin/python -m pip install -r requirements-dev.txt
+  venv/bin/python -m pytest
+  venv/bin/ruff check .
+  ```
+
   This installs the development tools, runs the full test suite and checks the code style; all three should finish without errors.
-- **Translations** live in `i18n/avd_{language}.ts` and can be edited with Qt Linguist (`venv\Scripts\pyside6-linguist`). After editing, run `venv\Scripts\python tools/update_translations.py` to rebuild the `.qm` files, and commit both.
+- **Translations** live in `i18n/avd_{language}.ts` and can be edited with Qt Linguist (`pyside6-linguist` in the virtual environment). After editing, rebuild the `.qm` files. Windows:
+
+  ```powershell
+  venv\Scripts\python tools/update_translations.py
+  ```
+
+  macOS:
+
+  ```bash
+  venv/bin/python tools/update_translations.py
+  ```
+
+  This updates the `.ts` files from the code and rebuilds the `.qm` files; commit both.
 - Project rules and design notes are in [AGENTS.md](AGENTS.md) and [docs/](docs/) (in Korean).
 
 ## Security

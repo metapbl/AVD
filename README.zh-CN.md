@@ -54,9 +54,26 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 ## 系统要求
 
 - **Windows 11**（发布版为 Windows x64）。**macOS** 仅支持从源码运行——需要 macOS 14 或更高版本（PySide6 6.12），没有 macOS 应用。在 macOS 13 上已用 PySide6 6.11.3 验证可运行。不支持 Linux：在 Linux 上无法打开下载文件夹。
-- PATH 中的 **ffmpeg / ffprobe**——用于合并、MP3/M4A 转换和嵌入标签。Windows：`winget install Gyan.FFmpeg` 或 [Gyan 的构建](https://www.gyan.dev/ffmpeg/builds/)。
-- PATH 中的 **Node.js**——一般情况下可选，但下载 YouTube 需要，因为 YouTube 要求 yt-dlp 解决一个 JavaScript 挑战（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno 或 Bun 也可以。Windows：`winget install OpenJS.NodeJS`。
+- PATH 中的 **ffmpeg / ffprobe**——用于合并、MP3/M4A 转换和嵌入标签。
+- PATH 中的 **Node.js**——一般情况下可选，但下载 YouTube 需要，因为 YouTube 要求 yt-dlp 解决一个 JavaScript 挑战（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno 或 Bun 也可以。
 - **Python 3.12 或更高版本**——仅在从源码运行时需要。
+
+在 Windows 上安装 ffmpeg 和 Node.js：
+
+```powershell
+winget install Gyan.FFmpeg
+winget install OpenJS.NodeJS
+```
+
+这会安装两者并把它们加入 PATH；安装后请打开新的终端。也可以用 [Gyan 的构建](https://www.gyan.dev/ffmpeg/builds/) 获取 ffmpeg。
+
+在 macOS 上用 [Homebrew](https://brew.sh) 安装。在 Intel Mac 上，Homebrew 可能会从源码编译 ffmpeg，耗时较长；这时用 [Martin Riedl 的静态构建](https://ffmpeg.martin-riedl.de/) 获取 ffmpeg 更快。
+
+```bash
+brew install ffmpeg node
+```
+
+这会安装 ffmpeg、ffprobe 和 Node.js 并把它们加入 PATH。
 
 ## 安装
 
@@ -70,19 +87,38 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 
 ### 从源码
 
-```bash
+Windows（PowerShell）：
+
+```powershell
 git clone https://github.com/metapbl/AVD.git
 cd AVD
 python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-这会创建一个虚拟环境，并把应用所需的包安装进去。在 macOS 上用 `venv/bin/python` 代替 `venv\Scripts\python`。
+macOS（终端）：
+
+```bash
+git clone https://github.com/metapbl/AVD.git
+cd AVD
+python3 -m venv venv
+venv/bin/python -m pip install -r requirements.txt
+```
+
+这会创建一个虚拟环境，并把应用所需的包安装进去。
 
 ## 快速开始
 
-```bash
+Windows：
+
+```powershell
 venv\Scripts\python main.py
+```
+
+macOS：
+
+```bash
+venv/bin/python main.py
 ```
 
 会打开一个标题为 **AV Downloader** 加版本号的窗口，界面使用系统语言，列表为空并提示如何添加链接。复制一个视频链接，在窗口中按 **Ctrl+V**，选择画质后按 **下载**。文件保存到 `Downloads` 文件夹；完成后点击 **打开文件夹** 即可查看。
@@ -119,7 +155,7 @@ venv\Scripts\python main.py
 ## 项目状态
 
 - 在 **Windows 11** 上开发和测试，包括从源码运行和发布版。每次修改都会运行自动化测试（pytest）。
-- 支持在 **macOS** 上从源码运行，并已在真实的 Mac（macOS 13，Intel）上验证。没有 macOS 应用包。
+- 支持在 **macOS** 上从源码运行，并已在虚拟机（macOS 13，Intel，VMware）上验证。没有 macOS 应用包。
 - 韩语界面为原文。英语由 AI 翻译并经开发者审阅；简体中文、日本語、Español 和 Русский 为 AI 翻译。欢迎指正（见下文）。
 - 由一名开发者与 AI 助手共同开发。功能在各版本之间仍可能变化；请参阅 [CHANGELOG.md](CHANGELOG.md)。
 
@@ -129,14 +165,36 @@ venv\Scripts\python main.py
 - **Pull request**——欢迎翻译更正和小的缺陷修复。较大的改动请先提交 issue，以便先商定方案。
 - **提交 pull request 之前**，请运行测试和代码检查：
 
-  ```bash
+  Windows：
+
+  ```powershell
   venv\Scripts\python -m pip install -r requirements-dev.txt
   venv\Scripts\python -m pytest
   venv\Scripts\ruff check .
   ```
 
+  macOS：
+
+  ```bash
+  venv/bin/python -m pip install -r requirements-dev.txt
+  venv/bin/python -m pytest
+  venv/bin/ruff check .
+  ```
+
   这会安装开发工具、运行全部测试并检查代码风格；三条命令都应无错误地完成。
-- **翻译** 位于 `i18n/avd_{语言}.ts`，可以用 Qt Linguist（`venv\Scripts\pyside6-linguist`）编辑。编辑后运行 `venv\Scripts\python tools/update_translations.py` 重新生成 `.qm` 文件，并一起提交。
+- **翻译** 位于 `i18n/avd_{语言}.ts`，可以用 Qt Linguist（虚拟环境中的 `pyside6-linguist`）编辑。编辑后重新生成 `.qm` 文件。Windows：
+
+  ```powershell
+  venv\Scripts\python tools/update_translations.py
+  ```
+
+  macOS：
+
+  ```bash
+  venv/bin/python tools/update_translations.py
+  ```
+
+  这会根据代码更新 `.ts` 文件并重新生成 `.qm` 文件；请一起提交。
 - 项目规则和设计记录见 [AGENTS.md](AGENTS.md) 和 [docs/](docs/)（韩语）。
 
 ## 安全
