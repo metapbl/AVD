@@ -8,10 +8,14 @@ from pathlib import Path
 from PySide6.QtCore import QStandardPaths
 
 # 설정 파일 저장 위치 (앱 폴더 안에 config.json). exe 배포본은 exe 옆 (D039)
-CONFIG_PATH = (
-    Path(sys.executable).parent if getattr(sys, "frozen", False)
-    else Path(__file__).parent.parent
-) / "config.json"
+# macOS 빌드 앱은 앱 밖 — 앱 안에 두면 다시 빌드할 때 지워진다 (F19, D110)
+if getattr(sys, "frozen", False) and sys.platform == "darwin":
+    CONFIG_PATH = Path.home() / "Library" / "Application Support" / "AVD" / "config.json"
+else:
+    CONFIG_PATH = (
+        Path(sys.executable).parent if getattr(sys, "frozen", False)
+        else Path(__file__).parent.parent
+    ) / "config.json"
 
 # 기본 설정값
 DEFAULT_CONFIG = {
@@ -57,6 +61,7 @@ class ConfigManager:
     def save(self):
         """현재 설정을 파일에 저장"""
         try:
+            CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
             with open(CONFIG_PATH, "w", encoding="utf-8") as f:
                 json.dump(self._config, f, ensure_ascii=False, indent=4)
         except Exception as e:

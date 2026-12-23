@@ -23,8 +23,25 @@ def test_config_path_source_run_is_repo_root(reload_config):
 
 def test_config_path_frozen_is_next_to_exe(monkeypatch, tmp_path, reload_config):
     monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "platform", "win32")
     monkeypatch.setattr(sys, "executable", str(tmp_path / "AVD.exe"))
     assert reload_config().CONFIG_PATH == tmp_path / "config.json"
+
+
+# macOS 빌드 앱은 앱 밖에 둔다 — 앱 안에 두면 다시 빌드할 때 지워진다 (F19, D110)
+def test_config_path_frozen_macos_is_application_support(monkeypatch, tmp_path, reload_config):
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(sys, "executable", str(tmp_path / "AVD.app" / "Contents" / "MacOS" / "AVD"))
+    monkeypatch.setattr(Path, "home", lambda: tmp_path / "home")
+    assert reload_config().CONFIG_PATH == tmp_path / "home" / "Library" / "Application Support" / "AVD" / "config.json"
+
+
+def test_save_creates_missing_config_folder(monkeypatch, tmp_path):
+    path = tmp_path / "Application Support" / "AVD" / "config.json"
+    monkeypatch.setattr(config_manager, "CONFIG_PATH", path)
+    config_manager.ConfigManager()  # 첫 실행은 파일을 만든다
+    assert path.is_file()
 
 
 # 업데이트 뒤 재시작 명령 (D041) — exe 는 argv[0] 이 exe 자신이라 빼고, 소스는 main.py 를 넘긴다
