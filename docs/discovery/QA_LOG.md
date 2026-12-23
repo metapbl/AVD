@@ -595,3 +595,18 @@ A: "Homebrew 사용" (추천안)
 Q: 명령이 무엇을 빌드할까 — 추천: 최신 릴리스 태그 (Windows exe 와 같은 버전, readme §8 기본) / 대안: main 브랜치
 A: "최신 릴리스 태그" (추천안)
 → D109
+
+### Q117 · 2026-12-24 · 8 PRD 변경 · [U]
+Q: (CastPlayer 세션 보고 — macOS 26 Intel VM·CI Apple Silicon/Intel macOS 15 에서 한 줄 빌드 통과. CastPlayer D175: Homebrew 는 2026-09 부터 Intel 을 Tier 3 으로 내려 완성 파일이 없어 `brew install` 이 몇 시간 컴파일) 도구 설치 방식(D108)을 바꿀까 — 추천: CastPlayer 방식 — Python 은 python.org, Node.js 는 nodejs.org 공식 설치 파일의 서명 확인 뒤 설치, ffmpeg 는 Apple Silicon 은 brew, Intel 은 evermeet.cx 완성 파일 SHA-256 대조 뒤 앱 데이터 폴더에
+A: "CastPlayer 방식" (추천안)
+→ D111 (D108 대체)
+
+### Q118 · 2026-12-24 · 8 PRD 변경 · [U]
+Q: GitHub Actions macOS 15 러너(Apple Silicon·Intel)에서 빌드 스크립트를 자동으로 돌리는 작업을 넣을까 — 추천: 넣음 (두 CPU 확인, Apple Silicon 도 'CI 러너에서 확인'으로 적을 수 있음)
+A: "넣음" (추천안)
+→ D112
+
+### Q119 · 2026-12-24 · 8 PRD 변경 · [U]
+Q: README 의 Intel ffmpeg 안내 링크 martin-riedl 정적 빌드는 Intel 판이 2027-01 부터 중단된다(CastPlayer D175). 바꿀까 — 추천: evermeet.cx (ffmpeg.org 가 macOS 용으로 연결한 곳)
+A: "evermeet.cx로" (추천안)
+→ D113

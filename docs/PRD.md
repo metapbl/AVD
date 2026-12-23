@@ -184,16 +184,17 @@ Status: approved (2026-12-24) | 단계: 8 구현 | 갱신: 2026-12-24
   - Given 도움말 문구 / When 사용자가 실제 창에서 본다 / Then 승인한다 (Metarche help.md §4)
 - 확인 방법: 자동(단축키·버튼·창 하나·모달 중 무시·주제 이동·창 높이·언어·테마 전환·번역 완결성·화면 이름 일치) + 실기(라이트·다크·고대비, 6개 언어 훑어보기, 문구 승인. macOS ⇧⌘/ 도움말 메뉴와 F1 은 Mac 실기 때 — 자동 테스트는 등록만, Metarche help.md §5)
 
-### F19 [다음 계획] macOS 붙여넣기 한 번 빌드 (D106~D110)
-- README 의 명령 하나를 터미널에 붙여넣으면 없는 도구를 Homebrew 로 설치하고, 최신 릴리스 태그를 받아 앱을 빌드해 `/Applications/AVD.app` 에 넣고 연다. 서명하지 않은 빌드한 컴퓨터용 앱이다 [U]
+### F19 [마흔 번째 계획] macOS 붙여넣기 한 번 빌드 (D106~D113)
+- README 의 명령 하나를 터미널에 붙여넣으면 없는 도구(Python·Node.js·ffmpeg)를 공식 설치 파일의 서명·해시를 확인해 설치하고, 최신 릴리스 태그를 받아 앱을 빌드해 `/Applications/AVD.app` 에 넣고 연다. 서명하지 않은 빌드한 컴퓨터용 앱이다 [U]
 - 인수 기준:
-  - Given Homebrew 만 있는 깨끗한 macOS 14 이상 / When README 명령을 붙여넣는다 / Then ffmpeg·Node.js·Python 이 설치되고 `/Applications/AVD.app` 이 열린다 [U]
+  - Given 도구가 없는 깨끗한 macOS 14 이상 (Apple Silicon 은 Homebrew 있음) / When README 명령을 붙여넣는다 / Then ffmpeg·Node.js·Python 이 설치되고 `/Applications/AVD.app` 이 열린다 [U]
   - Given 설정을 바꾼 채 설치된 AVD / When 명령을 다시 붙여넣는다 / Then 앱이 새로 빌드되고 설정(`~/Library/Application Support/AVD/config.json`)이 그대로다 [AI]
   - Given macOS 13 / When 명령 / Then 지원 버전을 알리고 아무것도 설치하지 않고 멈춘다 [AI]
   - Given AVD 가 실행 중 / When 명령 / Then 앱을 끄라고 알리고 멈춘다 [AI]
-  - Given Finder 에서 연 빌드 앱 / When YouTube 영상을 MP4 로 받는다 / Then Homebrew 폴더의 ffmpeg·node 를 찾아 병합까지 끝난다 [AI]
+  - Given Finder 에서 연 빌드 앱 / When YouTube 영상을 MP4 로 받는다 / Then AVD `bin`·Homebrew 폴더의 ffmpeg·node 를 찾아 병합까지 끝난다 [AI]
+  - Given 받은 설치 파일의 서명·SHA-256 이 맞지 않음 / When 명령 / Then 설치하지 않고 이유를 알리고 멈춘다 [AI] (D111)
   - Given Windows exe / When 설정을 저장한다 / Then 지금처럼 exe 옆 `config.json` 에 쓴다 [X] (D039)
-- 확인 방법: 자동(설정 경로·도구 찾기 함수를 OS·frozen 별로) + 실기(깨끗한 Intel macOS 26 VM). Apple Silicon·macOS 14·15 는 시험 안 함 (D107)
+- 확인 방법: 자동(설정 경로·도구 찾기 함수를 OS·frozen 별로) + 실기(깨끗한 Intel macOS 26 VM) + CI(GitHub Actions macOS 15, Apple Silicon·Intel). macOS 14 는 시험 안 함 (D107, D112)
 
 ## 4. 기술 결정
 | 항목 | 선택 | 버린 안 (이유) | 근거 |
@@ -213,7 +214,7 @@ Status: approved (2026-12-24) | 단계: 8 구현 | 갱신: 2026-12-24
 - 성능 (시작 시간, 반응 속도, 자원): 별도 목표 없음. 참고 — yt-dlp 단일 프로세스 병렬은 1~3개가 경험상 안정 (기본 2) [X] LESSONS
 - README 언어: 영어 `README.md` 기본 + `README.ko.md`·`README.zh-CN.md`·`README.ja.md`·`README.es.md`·`README.ru.md` (번역은 AI 번역, 영어판 우선 안내). 바꿀 때는 여섯 개를 한 커밋에 (D085) [U]
 - 사용자 화면: 데스크톱 GUI — README 에 스크린샷 절을 둔다. 저장소의 스크립트가 표본 데이터로 메인 창·화질 선택 창을 라이트·다크로 그려 `docs/images/` 에 PNG 로 쓴다 (metarche readme.md §7, D089) [U]
-- 배포 형태: PyInstaller onedir exe (Windows x64) — GitHub Release 에 exe zip + 같은 커밋의 소스 zip, exe 옆 `config.json`, 절차는 `docs/RELEASE.md` (D011, D039, D040) [X]. macOS 는 사용자가 README 명령으로 최신 릴리스 태그를 직접 빌드(`tools/build_macos.sh`, Homebrew, `/Applications/AVD.app`, 설정은 `~/Library/Application Support/AVD/`) (D106~D110) [U]
+- 배포 형태: PyInstaller onedir exe (Windows x64) — GitHub Release 에 exe zip + 같은 커밋의 소스 zip, exe 옆 `config.json`, 절차는 `docs/RELEASE.md` (D011, D039, D040) [X]. macOS 는 사용자가 README 명령으로 최신 릴리스 태그를 직접 빌드(`tools/build_macos.sh`, 공식 설치 파일 서명·해시 확인, `/Applications/AVD.app`, 설정은 `~/Library/Application Support/AVD/`) (D106~D113) [U]
 - 앱 아이콘: `assets/icons/avd.png`·`avd.ico` 하나로 창·작업표시줄·`AVD.exe` 에 통일 (D042) [X]
 - 로그 (위치, 형식, 상세 모드): 앱 로그 체계 없음, 지금은 도입 안 함 [U] (D030)
 
@@ -274,3 +275,4 @@ Status: approved (2026-12-24) | 단계: 8 구현 | 갱신: 2026-12-24
 | 2026-12-23 | §4 yt-dlp 핀을 릴리스마다 최신판으로 (자동 업데이트는 그대로) — 업데이트 경로가 여러 릴리스·Mac 실기로 검증됨 | D104, Q111 |
 | 2026-12-23 | §5 macOS 소스 실행은 macOS 14 이상(PySide6 6.12 휠 하한), macOS 13 실기 통과 기록 — "실기 미확인" 삭제 | D105, Q112 |
 | 2026-12-24 | §2.3·§5·새 F19 macOS 붙여넣기 한 번 빌드 명령(Homebrew, 최신 릴리스 태그, 설정은 앱 밖) — 완성된 앱 배포는 여전히 안 함. Metarche readme.md §8 반영 | D106~D110, Q113~Q116 |
+| 2026-12-24 | F19·§5 도구 설치를 Homebrew → 공식 설치 파일 + 서명·SHA-256 확인(Intel 은 Homebrew 완성 파일 없음), CI macOS 15 두 CPU 시험 추가 — CastPlayer 시험 결과 반영 | D111~D113, Q117~Q119 |

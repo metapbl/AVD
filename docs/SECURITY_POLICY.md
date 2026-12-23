@@ -23,7 +23,7 @@ Status: approved (2026-11-16) | 수준: 기본 | 갱신: 2026-12-24
 | curl_cffi (번들, TLS 위장) | 사용자 PC | 바깥 연결 | 사이트 응답 (yt-dlp 경유) | yt-dlp 가 Vimeo 등 요청에 브라우저 TLS 지문으로 접속. 인증서 검증은 끄지 않는다. 런타임 의존성 `==` 고정 (D069, D070) [U] |
 | 로그인 쿠키 (선택, F15) | 사용자 PC (Firefox 쿠키 DB 또는 사용자 cookies.txt) | - | 쿠키 값 | 앱은 출처(Firefox·파일 경로)만 yt-dlp 에 넘긴다. 복사본을 만들지 않고(yt-dlp 의 임시 복사는 끝나면 지움), cookies.txt 를 고치지 않는다 (D078~D080) [U][AI] |
 | GitHub Release (배포) | github.com/metapbl/AVD | 공개 | - | 태그와 같은 커밋의 소스 zip 첨부 (D040) [X] |
-| macOS 빌드 스크립트 (`tools/build_macos.sh`, F19) | 사용자 Mac (터미널에 붙여넣어 실행) | 바깥 연결 | Homebrew 패키지, GitHub 최신 릴리스 태그의 소스, PyPI 패키지 | 저장소에 있어 실행 전에 읽을 수 있다. 함수로 감싸 마지막 줄에서 호출(받다 끊기면 아무것도 실행 안 함). 도구는 Homebrew 로만 설치하고 검증은 Homebrew 에 맡긴다 — 직접 받는 설치 파일은 없다. 릴리스 태그만 빌드, 앱은 서명하지 않으며 빌드한 컴퓨터용. 설정은 앱 밖 (D106~D110) [U][AI] |
+| macOS 빌드 스크립트 (`tools/build_macos.sh`, F19) | 사용자 Mac (터미널에 붙여넣어 실행) | 바깥 연결 | python.org·nodejs.org 설치 파일, evermeet.cx ffmpeg(Intel), Homebrew ffmpeg(Apple Silicon), GitHub 최신 릴리스 태그의 소스, PyPI 패키지 | 저장소에 있어 실행 전에 읽을 수 있다. 함수로 감싸 마지막 줄에서 호출(받다 끊기면 아무것도 실행 안 함). 직접 받는 설치 파일은 모두 확인 뒤 설치 — Python·Node.js .pkg 는 `pkgutil --check-signature` 로 재단 서명, evermeet.cx ffmpeg 는 스크립트에 고정한 SHA-256, 맞지 않으면 멈춘다. Homebrew ffmpeg 검증은 Homebrew 에 맡긴다. 릴리스 태그만 빌드, 앱은 서명하지 않으며 빌드한 컴퓨터용. 설정은 앱 밖 (D106~D113) [U][AI] |
 
 ## 3. 데이터 분류
 | 데이터 | 등급 | 저장 위치 | 저장 보호 | 전송 | 로그·화면 | 보존 기간 | 규제 |
