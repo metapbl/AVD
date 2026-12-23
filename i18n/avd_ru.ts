@@ -57,7 +57,7 @@
     </message>
     <message>
         <source>제거</source>
-        <translation>Удалить</translation>
+        <translation>Убрать</translation>
     </message>
 </context>
 <context>
@@ -95,7 +95,7 @@
     </message>
     <message>
         <source>재생</source>
-        <translation>Играть</translation>
+        <translation>Воспроизвести</translation>
     </message>
     <message>
         <source>기본 앱으로 재생</source>
@@ -598,7 +598,7 @@ AVD не копирует и не хранит cookie и не изменяет c
     </message>
     <message>
         <source>목록의 모든 항목을 제거하시겠습니까?</source>
-        <translation>Удалить все элементы из списка?</translation>
+        <translation>Убрать все элементы из списка?</translation>
     </message>
     <message>
         <source>
