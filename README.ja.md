@@ -53,7 +53,7 @@ AV Downloader は [yt-dlp](https://github.com/yt-dlp/yt-dlp) をウィンドウ�
 
 ## 必要環境
 
-- **Windows 11**（リリース版は Windows x64）。**macOS** はソースからの実行のみです。macOS 用アプリはなく、実際の Mac では確認していません。Linux はサポートしていません：ダウンロードフォルダーを開く機能が動作しません。
+- **Windows 11**（リリース版は Windows x64）。**macOS** はソースからの実行のみです。macOS 14 以降が必要で（PySide6 6.12）、macOS 用アプリはありません。macOS 13 では PySide6 6.11.3 で動作を確認しました。Linux はサポートしていません：ダウンロードフォルダーを開く機能が動作しません。
 - PATH 上の **ffmpeg / ffprobe** — 結合、MP3/M4A 変換、タグの埋め込みに使います。Windows：`winget install Gyan.FFmpeg` または [Gyan のビルド](https://www.gyan.dev/ffmpeg/builds/)。
 - PATH 上の **Node.js** — 通常は任意ですが YouTube には必要です。YouTube が yt-dlp に JavaScript チャレンジを解かせるためです（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno や Bun でも動作します。Windows：`winget install OpenJS.NodeJS`。
 - **Python 3.12 以降** — ソースから実行する場合のみ。
@@ -119,7 +119,7 @@ cookies.txt の作り方（Chrome、Edge）：
 ## プロジェクトの状況
 
 - **Windows 11** で、ソースからの実行とリリース版の両方で開発・テストしています。変更のたびに自動テスト（pytest）を実行します。
-- **macOS** でのソース実行はサポートしていますが、実際の Mac ではまだ確認していません。macOS のアプリバンドルはありません。
+- **macOS** でのソース実行をサポートしており、実際の Mac（macOS 13、Intel）で確認しました。macOS のアプリバンドルはありません。
 - 韓国語の画面が原文です。英語は AI 翻訳を開発者が確認したもので、简体中文・日本語・Español・Русский は AI 翻訳です。修正を歓迎します（下記参照）。
 - 開発者 1 人が AI アシスタントと共に開発しています。リリースごとに機能が変わることがあります。[CHANGELOG.md](CHANGELOG.md) を参照してください。
 

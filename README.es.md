@@ -53,7 +53,7 @@ Generadas con datos de ejemplo por `tools/make_screenshots.py`; las pantallas mu
 
 ## Requisitos
 
-- **Windows 11** (la versión publicada es para Windows x64). **macOS**: solo ejecutándolo desde el código fuente; no hay app para macOS y no se ha comprobado en un Mac real. Linux no es compatible: allí no funciona abrir la carpeta de descargas.
+- **Windows 11** (la versión publicada es para Windows x64). **macOS**: solo ejecutándolo desde el código fuente; necesita macOS 14 o posterior (PySide6 6.12) y no hay app para macOS. En macOS 13 se comprobó que funciona con PySide6 6.11.3. Linux no es compatible: allí no funciona abrir la carpeta de descargas.
 - **ffmpeg / ffprobe** en el PATH — para combinar, convertir a MP3/M4A e incrustar etiquetas. Windows: `winget install Gyan.FFmpeg` o las [compilaciones de Gyan](https://www.gyan.dev/ffmpeg/builds/).
 - **Node.js** en el PATH — opcional en general, pero necesario para YouTube, que obliga a yt-dlp a resolver un desafío de JavaScript ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno o Bun también sirven. Windows: `winget install OpenJS.NodeJS`.
 - **Python 3.12 o posterior** — solo para ejecutar desde el código fuente.
@@ -119,7 +119,7 @@ Conviene saber:
 ## Estado del proyecto
 
 - Desarrollado y probado en **Windows 11**, tanto desde el código fuente como con la versión publicada. Cada cambio ejecuta una batería de pruebas automáticas (pytest).
-- **macOS** desde el código fuente es compatible, pero aún no se ha comprobado en un Mac real. No hay paquete de aplicación para macOS.
+- **macOS** desde el código fuente es compatible y se ha comprobado en un Mac real (macOS 13, Intel). No hay paquete de aplicación para macOS.
 - La interfaz en coreano es la original. El inglés es una traducción con IA revisada por el desarrollador; 简体中文, 日本語, Español y Русский son traducciones automáticas con IA. Las correcciones son bienvenidas (ver abajo).
 - Lo desarrolla una sola persona con asistentes de IA. Las funciones aún cambian entre versiones; consulta [CHANGELOG.md](CHANGELOG.md).
 

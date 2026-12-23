@@ -51,7 +51,7 @@ Rendered from sample data by `tools/make_screenshots.py`; the screens show the E
 
 ## Requirements
 
-- **Windows 11** (the release build is Windows x64). **macOS**: run from source only — there is no macOS app, and it has not been checked on a real Mac. Linux is not supported: opening the download folder does not work there.
+- **Windows 11** (the release build is Windows x64). **macOS**: run from source only — it needs macOS 14 or later (PySide6 6.12), and there is no macOS app. On macOS 13 it was checked working with PySide6 6.11.3. Linux is not supported: opening the download folder does not work there.
 - **ffmpeg / ffprobe** on your PATH — for merging, MP3/M4A conversion and embedding tags. Windows: `winget install Gyan.FFmpeg` or the [builds by Gyan](https://www.gyan.dev/ffmpeg/builds/).
 - **Node.js** on your PATH — optional in general but needed for YouTube, which makes yt-dlp solve a JavaScript challenge ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno or Bun also work. Windows: `winget install OpenJS.NodeJS`.
 - **Python 3.12 or later** — only when running from source.
@@ -117,7 +117,7 @@ Good to know:
 ## Project status
 
 - Developed and tested on **Windows 11**, both from source and as the release build. Every change runs an automated test suite (pytest).
-- **macOS** from source is supported but has not yet been checked on a real Mac. There is no macOS app bundle.
+- **macOS** from source is supported and has been checked on a real Mac (macOS 13, Intel). There is no macOS app bundle.
 - The Korean interface is the original. English is an AI translation reviewed by the developer; 简体中文, 日本語, Español and Русский are AI translations. Corrections are welcome (see below).
 - One developer, working with AI assistants. Features still change between releases; see [CHANGELOG.md](CHANGELOG.md).
 

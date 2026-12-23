@@ -53,7 +53,7 @@ AV Downloader 는 [yt-dlp](https://github.com/yt-dlp/yt-dlp) 를 창 하나로 �
 
 ## 요구 사항
 
-- **Windows 11** (배포본은 Windows x64). **macOS** 는 소스 실행만 안내합니다 — macOS 앱은 없고, 실제 Mac 에서 확인하지 않았습니다. Linux 는 지원하지 않습니다: 다운로드 폴더 열기가 동작하지 않습니다.
+- **Windows 11** (배포본은 Windows x64). **macOS** 는 소스 실행만 안내합니다 — macOS 14 이상이 필요하고(PySide6 6.12), macOS 앱은 없습니다. macOS 13 에서는 PySide6 6.11.3 으로 동작을 확인했습니다. Linux 는 지원하지 않습니다: 다운로드 폴더 열기가 동작하지 않습니다.
 - PATH 에 있는 **ffmpeg / ffprobe** — 병합, MP3/M4A 변환, 태그 넣기에 씁니다. Windows: `winget install Gyan.FFmpeg` 또는 [Gyan 빌드](https://www.gyan.dev/ffmpeg/builds/).
 - PATH 에 있는 **Node.js** — 일반적으로는 선택이지만 YouTube 에는 필요합니다. YouTube 가 yt-dlp 에 자바스크립트 챌린지를 풀게 하기 때문입니다 ([yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)). Deno 나 Bun 도 됩니다. Windows: `winget install OpenJS.NodeJS`.
 - **Python 3.12 이상** — 소스에서 실행할 때만.
@@ -119,7 +119,7 @@ cookies.txt 만드는 법 (Chrome, Edge):
 ## 프로젝트 상태
 
 - **Windows 11** 에서 소스 실행과 배포본 모두로 개발·검증합니다. 모든 변경마다 자동 테스트(pytest)를 돌립니다.
-- **macOS** 소스 실행은 지원하지만 아직 실제 Mac 에서 확인하지 않았습니다. macOS 앱 번들은 없습니다.
+- **macOS** 소스 실행을 지원하며 실제 Mac(macOS 13, Intel)에서 확인했습니다. macOS 앱 번들은 없습니다.
 - 한국어 화면이 원문입니다. 영어는 AI 번역을 개발자가 검토했고, 简体中文·日本語·Español·Русский 는 AI 번역입니다. 고쳐 주시면 환영합니다(아래 참고).
 - 개발자 한 명이 AI 도우미와 함께 만듭니다. 릴리스 사이에 기능이 바뀔 수 있습니다. [CHANGELOG.md](CHANGELOG.md) 를 보세요.
 

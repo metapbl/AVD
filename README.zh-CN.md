@@ -53,7 +53,7 @@ AV Downloader 是一个桌面应用（PySide6），把 [yt-dlp](https://github.c
 
 ## 系统要求
 
-- **Windows 11**（发布版为 Windows x64）。**macOS** 仅支持从源码运行——没有 macOS 应用，也未在真实 Mac 上验证。不支持 Linux：在 Linux 上无法打开下载文件夹。
+- **Windows 11**（发布版为 Windows x64）。**macOS** 仅支持从源码运行——需要 macOS 14 或更高版本（PySide6 6.12），没有 macOS 应用。在 macOS 13 上已用 PySide6 6.11.3 验证可运行。不支持 Linux：在 Linux 上无法打开下载文件夹。
 - PATH 中的 **ffmpeg / ffprobe**——用于合并、MP3/M4A 转换和嵌入标签。Windows：`winget install Gyan.FFmpeg` 或 [Gyan 的构建](https://www.gyan.dev/ffmpeg/builds/)。
 - PATH 中的 **Node.js**——一般情况下可选，但下载 YouTube 需要，因为 YouTube 要求 yt-dlp 解决一个 JavaScript 挑战（[yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS)）。Deno 或 Bun 也可以。Windows：`winget install OpenJS.NodeJS`。
 - **Python 3.12 或更高版本**——仅在从源码运行时需要。
@@ -119,7 +119,7 @@ venv\Scripts\python main.py
 ## 项目状态
 
 - 在 **Windows 11** 上开发和测试，包括从源码运行和发布版。每次修改都会运行自动化测试（pytest）。
-- 支持在 **macOS** 上从源码运行，但尚未在真实的 Mac 上验证。没有 macOS 应用包。
+- 支持在 **macOS** 上从源码运行，并已在真实的 Mac（macOS 13，Intel）上验证。没有 macOS 应用包。
 - 韩语界面为原文。英语由 AI 翻译并经开发者审阅；简体中文、日本語、Español 和 Русский 为 AI 翻译。欢迎指正（见下文）。
 - 由一名开发者与 AI 助手共同开发。功能在各版本之间仍可能变化；请参阅 [CHANGELOG.md](CHANGELOG.md)。
 
