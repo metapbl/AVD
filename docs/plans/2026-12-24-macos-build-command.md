@@ -42,9 +42,10 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
   - 소스 폴더면 그 소스, 아니면 GitHub API 로 최신 릴리스 태그 tar.gz. venv 를 만들고 `requirements.txt` + `requirements-dev.txt` 의 PyInstaller 핀으로 빌드, `/Applications`(못 쓰면 `~/Applications`)의 `AVD.app` 을 바꾸고 연다
   - 확인: `bash -n tools/build_macos.sh` 통과 | 실기·CI 는 작업 5·7
   - 결과: 2026-12-24 `bash -n` 통과. shellcheck 는 이 PC 에 없어 안 돌림. 고정 값: Python 3.13.17·ffmpeg 9.1 SHA-256 은 CastPlayer 가 확인한 값, Node.js 26.15.1 은 nodejs.org index.json 의 최신 LTS(2026-12-17). Node.js `.pkg` 서명자 이름 'Node.js Foundation' 은 아직 확인 안 함 — 틀리면 설치하지 않고 멈추므로 작업 5·7 에서 확인. `.gitattributes` 에 `*.sh text eol=lf`, 실행 권한
-- [ ] 5. CI — `.github/workflows/macos.yml`: macOS 15 Apple Silicon·Intel 러너에서 PATH 를 `/usr/bin:/bin:/usr/sbin:/sbin` 으로 줄여 스크립트 실행 → 앱이 뜸(`pgrep -x AVD`) → 종료 → `~/Library/Application Support/AVD/config.json` 생김. 다시 실행해 설정이 남는지 (after: 4)
+- [x] 5. CI — `.github/workflows/macos.yml`: macOS 15 Apple Silicon·Intel 러너에서 PATH 를 `/usr/bin:/bin:/usr/sbin:/sbin` 으로 줄여 스크립트 실행 → 앱이 뜸(`pgrep -x AVD`) → 종료 → `~/Library/Application Support/AVD/config.json` 생김. 다시 실행해 설정이 남는지 (after: 4)
   - push 해야 돌아가므로 이 작업의 push 는 그때 따로 묻는다
   - 확인: GitHub Actions 두 러너 모두 통과 (실행 링크를 결과에 적음)
+  - 결과: 2026-12-24 통과 — https://github.com/metapbl/AVD/actions/runs/51391124532 . macos-15-intel: Python·Node.js `.pkg` 서명 확인·설치('Node.js Foundation' 맞음), evermeet.cx ffmpeg, 빌드·실행·종료, 설정 파일 앱 밖, codesign 검증, 두 번째 실행은 설치 건너뜀·설정 유지(약 10분). macos-15(Apple Silicon): 첫 시도는 GitHub arm64 러너 부족으로 시작 못 하고 취소 → 실패한 작업만 다시 실행해 같은 단계 모두 통과(ffmpeg 는 brew)
 - [ ] 6. README 6개 — §8 순서: 명령 앞(macOS 14 이상, 비밀번호·Command Line Tools 창, Apple Silicon 은 ffmpeg 가 없으면 Homebrew 먼저), 명령 블록, 명령 뒤(무엇을 어디에 설치, 업데이트는 다시 붙여넣기, 서명 안 됨·빌드한 컴퓨터용), 그 아래 소스 실행. Intel ffmpeg 링크 martin-riedl → evermeet.cx (D113). Project status 에 Intel macOS 26 VM·CI macOS 15 두 CPU 를 그렇게 밝혀 적고 macOS 14 는 시험 안 함 (after: 5)
   - 확인: Metarche readme.md §6 검사 — 문장 속 명령 0건, `##` 개수 같음, 상대 링크 존재, 시험한 OS·CPU 만 적힘
 - [ ] 7. 인수 — F19 인수 기준 전부 (after: 1~6)
