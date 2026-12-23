@@ -117,6 +117,7 @@
 | T39 | 창을 만드는 테스트·스크립트가 `KeyError: 'base'` (자식 프로세스로 도는 테스트 포함) | Arche 테마(2.0~)는 `apply_theme` 전에는 색이 없다(1.4.3 은 다크 기본값이 있었음) | 창을 만들기 전에 `apply_theme` — 테스트는 `tests/conftest.py` 의 세션 장치, 자식 프로세스·도구 스크립트는 직접 부른다 | cc6b7c4, D094 |
 | T40 | README 스크린샷의 "다크" 그림이 밝게 나옴 | 오프스크린 플랫폼에는 색 모드가 없어 Arche 가 OS 팔레트를 다크로 바꾸지 못한다 | `tools/make_screenshots.py` 는 Windows 화면 플랫폼에서 돈다(창이 잠깐 뜸, 강조색은 그 PC 의 것). 그림을 열어 다크인지 본다 | 8c249cb, D094 |
 | T41 | 화질 선택 창의 해상도 행이 "최고 화질" 행과 같은 높이인데 코덱이 다름, AAC 로 적었는데 Opus 를 받음 | yt-dlp `formats` 는 나쁜 것→좋은 것 순이라 같은 높이 중 첫 항목은 가장 나쁜 것이다. `bestaudio` 는 비트레이트보다 코덱(Opus)을 먼저 본다 | 형식을 직접 골라 적지 말고 받을 때와 같은 포맷 문자열을 `InfoFetcher._predict`(yt-dlp 선택기)에 넣어 계산한다. 같은 높이는 목록 뒤의 것을 쓴다 | 68a8827, e0fe7e6, D096 |
+| T42 | 도움말 단축키 테스트가 따로 돌리면 통과하고 전체 실행에서만 실패(`_helps` 비어 있음) | 앞 테스트(`test_playlist_enter_adds_and_keeps_unchecked_rows`)가 `PlaylistSelectDialog` 를 연 채 끝나, `_on_help` 의 `QApplication.activeModalWidget()` 가드가 뒤 테스트에서도 계속 막음 | 창을 여는 테스트는 끝에 `dlg.close()`. 진단: 테스트마다 `activeModalWidget()` 을 기록하는 pytest 플러그인(같은 방식으로 `test_preferences_layout.py` 3개도 남김 발견, PROGRESS 다음 할 일 1) | 4b7e748 |
 
 ## R§5 환경·도구
 - Windows 11, PowerShell 7 (`pwsh`), VS Code (Ruff 저장 시 fixAll, `.vscode/settings.json`)
