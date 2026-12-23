@@ -298,14 +298,17 @@ class MainWindow(QMainWindow):
             self.restoreGeometry(QByteArray.fromBase64(geometry.encode("ascii")))
         self.setAcceptDrops(True)
         QShortcut(QKeySequence(QKeySequence.StandardKey.Paste), self, self._on_paste_links)
-        QShortcut(QKeySequence(Qt.Key.Key_F1), self, self._on_help)  # 모든 OS (D103)
         self._help: HelpDialog | None = None
-        # macOS 만 메뉴 막대에 도움말 메뉴 — 시스템 ⇧⌘/ 가 이 메뉴를 연다 (D103). Windows 는 메뉴 막대 없음
+        # 도움말은 F1 (모든 OS, D103). macOS 만 메뉴 막대에 도움말 메뉴 — 시스템 ⇧⌘/ 가 이 메뉴를 연다.
+        # macOS 에서 F1 은 메뉴 항목의 단축키여야 눌린다 (Mac 실기). 같은 키를 창에도 두면 둘 다 안 눌린다
         self.menu_help = None
         if sys.platform == "darwin":
             self.menu_help = self.menuBar().addMenu("")
             self.act_help = self.menu_help.addAction("", self._on_help)
+            self.act_help.setShortcut(QKeySequence(Qt.Key.Key_F1))
             self.act_help.setMenuRole(QAction.MenuRole.NoRole)  # 이름에 따라 앱 메뉴로 옮겨지지 않게
+        else:
+            QShortcut(QKeySequence(Qt.Key.Key_F1), self, self._on_help)
         self._build_ui()
         self._retranslate()
         self._apply_style()

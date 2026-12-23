@@ -188,6 +188,10 @@ def test_macos_help_menu_opens_help(mac):
     menu = _menu_help(window)
     (action,) = menu.actions()
     assert (menu.title(), action.text()) == ("도움말", "AV Downloader 도움말")
+    # macOS 에서 F1 은 메뉴 항목의 단축키여야 눌린다 (Mac 실기: 창의 QShortcut 은 안 됨, GainDB 는 됨).
+    # 같은 키를 창에도 두면 둘 다 안 눌린다
+    assert action.shortcut() == QKeySequence(Qt.Key.Key_F1)
+    assert [s for s in window.findChildren(QShortcut) if s.key() == QKeySequence(Qt.Key.Key_F1)] == []
     action.trigger()
     (dlg,) = _helps(window)
     assert dlg.isVisible()
