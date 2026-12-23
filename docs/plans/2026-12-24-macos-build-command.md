@@ -65,6 +65,7 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
     - 그대로: 최신 릴리스 태그 경로는 v1.10.0 전에는 옛 AVD.spec 이라 실패 — 계획 전역 제약에 적은 대로, 게시 뒤 README 명령으로 한 번 더 확인
     - 그대로(요청 없이 더함, 해롭지 않음): CI 의 화면 캡처·`codesign --verify`, `CFBundleDisplayName`
     - 그대로(경미): Rosetta 터미널에서는 Apple Silicon 도 Intel 경로(evermeet.cx)로 가지만 동작한다
+    - 고친 뒤 CI 다시 실행: 2026-12-24 두 러너 통과 — https://github.com/metapbl/AVD/actions/runs/51460652981
     - 미해결로: 빌드 앱 안에서 yt-dlp 자동 업데이트(F7)가 번들 안 파일을 바꿀 때의 동작은 시험 안 됨 — 새 yt-dlp 가 나와야 시험할 수 있다
 
 CHANGELOG 항목은 작업마다 커밋할 때 함께 넣는다 (D020).
