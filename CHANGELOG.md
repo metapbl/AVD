@@ -25,6 +25,7 @@
 
 ## 2026-12-24
 
+- **`ci(macos)`**: GitHub Actions macOS 15 러너(Apple Silicon·Intel)에서 미리 깔린 도구를 숨기고 `tools/build_macos.sh` 를 두 번 돌려 앱 실행·설정 유지를 확인한다 (손으로 시작, F19).
 - **`feat(macos)`**: `tools/build_macos.sh` — 붙여넣기 한 번으로 없는 도구(Python·Node.js 는 공식 설치 파일 서명 확인, ffmpeg 는 Apple Silicon Homebrew·Intel evermeet.cx SHA-256)를 설치하고 최신 릴리스를 빌드해 `/Applications/AVD.app` 을 연다. 소스 폴더에서는 그 소스를 빌드 (F19).
 - **`build(macos)`**: macOS 에서 `AVD.spec` 이 `AVD.app` 을 만든다(번들 ID, 아이콘 `avd.icns`, 최소 macOS 14). Windows 빌드 결과는 같다 (F19).
 - **`feat(macos)`**: 빌드한 macOS 앱을 Finder 에서 열어도 ffmpeg·node 를 찾게, PATH 뒤에 AVD `bin`·`/opt/homebrew/bin`·`/usr/local/bin` 을 붙인다 (F19).

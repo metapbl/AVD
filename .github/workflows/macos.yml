@@ -1,0 +1,62 @@
+name: macOS build
+
+# tools/build_macos.sh 를 macOS 러너에서 README 의 한 줄과 같은 조건으로 돌린다 (F19, D112).
+# 체크아웃한 소스를 빌드한다(소스 폴더에서 실행). 손으로만 시작한다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]   # Apple Silicon, Intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # 러너에 미리 깔린 python3.13·node·ffmpeg 를 숨겨 스크립트의 설치 단계(서명·SHA-256 확인)를 거치게 한다
+      - name: Hide preinstalled tools
+        run: |
+          for p in python3.13 node ffmpeg ffprobe; do
+            for d in /usr/local/bin /opt/homebrew/bin; do
+              if [ -e "$d/$p" ]; then sudo mv "$d/$p" "$d/$p.off"; fi
+            done
+          done
+
+      - name: Build with the script (first run)
+        run: PATH=/usr/bin:/bin:/usr/sbin:/sbin bash tools/build_macos.sh
+
+      - name: App starts and writes its settings outside the app
+        run: |
+          data="$HOME/Library/Application Support/AVD"
+          sleep 60                    # 첫 실행은 macOS 가 파일을 검사하느라 느리다
+          pgrep -x AVD
+          mkdir -p capture && screencapture -x capture/first-run.png
+          osascript -e 'quit app "AVD"' || pkill -x AVD || true
+          for i in $(seq 60); do pgrep -x AVD >/dev/null || break; sleep 1; done
+          if pgrep -lx AVD; then echo "still running"; exit 1; fi
+          test -f "$data/config.json"
+          codesign --verify --deep --strict "$(ls -d /Applications/AVD.app "$HOME/Applications/AVD.app" 2>/dev/null | head -1)"
+          # 다시 빌드해도 남는지 볼 값
+          /usr/bin/python3 -c "import json, sys; p = sys.argv[1]; c = json.load(open(p)); c['max_concurrent'] = 3; json.dump(c, open(p, 'w'))" "$data/config.json"
+
+      - name: Build again (update) and keep the settings
+        run: |
+          PATH=/usr/bin:/bin:/usr/sbin:/sbin bash tools/build_macos.sh
+          sleep 30
+          pgrep -x AVD
+          osascript -e 'quit app "AVD"' || pkill -x AVD || true
+          grep '"max_concurrent": 3' "$HOME/Library/Application Support/AVD/config.json"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capture-${{ matrix.runner }}
+          path: capture/
