@@ -1,5 +1,5 @@
 # 스물아홉 번째 계획 — macOS 소스 실행 정식화
-Status: done (2026-11-18, macOS 실기 미확인) | 시작: 2026-11-18 | 근거: 사용자 "3안을 처리하고 1안으로"(PRD §2.2 macOS 실행 정식화) → 범위 "소스 실행만"(2026-11-18 사용자 선택)
+Status: done (2026-11-18, macOS 실기 2026-12-23 통과) | 시작: 2026-11-18 | 근거: 사용자 "3안을 처리하고 1안으로"(PRD §2.2 macOS 실행 정식화) → 범위 "소스 실행만"(2026-11-18 사용자 선택)
 
 목표: macOS 에서 `python main.py` 로 띄운 AVD 가 Windows 와 같은 기능으로 동작한다 — 완료 항목의 📂 가 Finder 에서 파일을 선택해 열고, 한글 UI 가 macOS 기본 한글 글꼴로 보인다.
 구조:
@@ -24,8 +24,9 @@ Status: done (2026-11-18, macOS 실기 미확인) | 시작: 2026-11-18 | 근거:
   - 확인: 작업 1 초록, 전체 테스트 통과, ruff 통과
   - 2026-11-18: 337 passed, ruff All checks passed
 - [x] 3. 문서 — README 운영체제 문구(macOS 소스 실행 지원, .app 없음), CHANGELOG, PROGRESS
-- [ ] 4. 사용자 실기 확인 (macOS, 소스 실행) — 보류: 2026-11-18 사용자 "실기기 확인은 현재 어렵습니다". PROGRESS 확인 대기로 옮김
+- [x] 4. 사용자 실기 확인 (macOS, 소스 실행) — 보류: 2026-11-18 사용자 "실기기 확인은 현재 어렵습니다". PROGRESS 확인 대기로 옮김
   - 영상 1건·mp3 1건 받기 → 완료 항목 📂 → Finder 에서 그 파일이 선택된 채 열림 | ▶ 재생 → 기본 앱으로 열림 | UI 한글이 Apple SD Gothic Neo 로 보임(네모·대체 글꼴 아님) | 저장 파일명 한글이 Finder 에서 정상
+  - 결과: 2026-12-23 사용자 실기 모두 통과 (Apple SD Gothic Neo 글꼴 True, 폴더 열기·재생·한글 파일명, yt-dlp 자동 업데이트·MP3 음량 −7.5dB 도). 환경: macOS 13.0 Intel(x86_64, VMware), 소스 실행 — Python 3.13.18(uv), PySide6 6.11.3(6.12 는 macOS 14 이상 휠만), ffmpeg martin-riedl 정적 빌드, Node 22.24.0
 - [x] 5. 커밋 (`feat(macos): ...`, 작성자 확인)
 
 ## 자가 검토
