@@ -146,6 +146,7 @@ def test_theme_change_redraws_open_window_on_same_page(app):
         assert dlg.size() == size  # 다시 그린 뒤에도 창이 납작해지지 않는다 (실기에서 발견)
     finally:
         theme.apply_theme(app, "light")
+        dlg.close()  # 모달 창이 남으면 뒤 테스트의 activeModalWidget 가드가 막힌다 (T42)
 
 
 def test_redraw_keeps_values_being_edited(app):
@@ -165,6 +166,7 @@ def test_redraw_keeps_values_being_edited(app):
         assert dlg.btn_apply.isEnabled()  # 아직 저장 안 한 값이니 적용할 수 있다
     finally:
         theme.apply_theme(app, "light")
+        dlg.close()  # 모달 창이 남으면 뒤 테스트의 activeModalWidget 가드가 막힌다 (T42)
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows DWM 제목 표시줄")
@@ -189,6 +191,7 @@ def test_title_bar_follows_theme_applied_while_open(app):
             assert dark_title_bar(dlg) == expected, mode
     finally:
         theme.apply_theme(app, "light")
+        dlg.close()  # 모달 창이 남으면 뒤 테스트의 activeModalWidget 가드가 막힌다 (T42)
 
 
 def test_closed_preferences_windows_do_not_pile_up(app, tmp_path, monkeypatch):
