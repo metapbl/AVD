@@ -1,6 +1,7 @@
 # main.py
 # 앱 진입점 - 여기서 실행이 시작됨
 
+import os
 import sys
 from pathlib import Path
 
@@ -40,7 +41,24 @@ def set_window_class_icon(window):
             user32.SetClassLongPtrW(hwnd, index, hicon)
 
 
+def add_macos_tool_dirs():
+    """macOS 빌드 앱은 Finder 에서 열면 셸 PATH 를 못 본다 — ffmpeg·node 를 찾을 폴더를 뒤에 붙인다 (F19, D111).
+
+    yt-dlp·gaindb 모두 PATH 에서 찾으므로 여기 한 곳이면 된다. 빌드 스크립트가 Intel 용 ffmpeg 를 AVD bin 에 넣는다.
+    """
+    if not (getattr(sys, "frozen", False) and sys.platform == "darwin"):
+        return
+    dirs = [d for d in os.environ.get("PATH", "").split(":") if d]
+    avd_bin = str(Path.home() / "Library" / "Application Support" / "AVD" / "bin")
+    for d in (avd_bin, "/opt/homebrew/bin", "/usr/local/bin"):
+        if d not in dirs:
+            dirs.append(d)
+    os.environ["PATH"] = ":".join(dirs)
+
+
 def main():
+    add_macos_tool_dirs()
+
     # 소스 실행 때 작업표시줄이 python.exe 아이콘으로 묶이지 않게 앱 ID 를 따로 준다 (D042)
     if sys.platform == "win32":
         import ctypes

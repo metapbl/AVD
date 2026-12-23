@@ -56,3 +56,25 @@ def test_restart_command_frozen(monkeypatch):
     monkeypatch.setattr(sys, "executable", r"C:\AVD\AVD.exe")
     monkeypatch.setattr(sys, "argv", [r"C:\AVD\AVD.exe"])
     assert updater.restart_command() == [r"C:\AVD\AVD.exe"]
+
+
+# macOS 빌드 앱은 Finder 에서 열면 셸 PATH 를 못 본다 — 도구 폴더를 뒤에 붙인다 (F19, D111)
+def test_macos_frozen_adds_tool_dirs_once(monkeypatch, tmp_path):
+    import main
+    monkeypatch.setattr(sys, "frozen", True, raising=False)
+    monkeypatch.setattr(sys, "platform", "darwin")
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    monkeypatch.setenv("PATH", "/usr/bin:/opt/homebrew/bin")
+    main.add_macos_tool_dirs()
+    avd_bin = str(tmp_path / "Library" / "Application Support" / "AVD" / "bin")
+    assert main.os.environ["PATH"] == f"/usr/bin:/opt/homebrew/bin:{avd_bin}:/usr/local/bin"
+
+
+@pytest.mark.parametrize("frozen, platform", [(True, "win32"), (False, "darwin")])
+def test_other_runs_keep_path(monkeypatch, frozen, platform):
+    import main
+    monkeypatch.setattr(sys, "frozen", frozen, raising=False)
+    monkeypatch.setattr(sys, "platform", platform)
+    monkeypatch.setenv("PATH", "/usr/bin")
+    main.add_macos_tool_dirs()
+    assert main.os.environ["PATH"] == "/usr/bin"

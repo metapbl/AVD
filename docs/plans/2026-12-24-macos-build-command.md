@@ -7,7 +7,8 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
 
 구조:
 - 바뀜: `utils/config_manager.py`(macOS 빌드 앱의 설정 위치), `main.py`(macOS 빌드 앱의 PATH 보강), `AVD.spec`(macOS 에서 `AVD.app`), `README*.md` 6개, `CHANGELOG.md`
-- 새로: `tools/build_macos.sh`, `.github/workflows/macos.yml`, `tests/test_macos_build.py`
+- 새로: `tools/build_macos.sh`, `.github/workflows/macos.yml`
+- 테스트: `tests/test_frozen_paths.py` 에 더함 (계획은 새 파일이었으나 설정 경로 테스트가 이미 여기 있어 맞춤)
 - 안 바뀜: `gaindb/`(D015 — `find_ffmpeg` 는 PATH 를 먼저 보므로 PATH 보강으로 충분), Windows 빌드·설정 위치(D039)
 - 도움말 문구: 설정 파일 위치를 말하는 주제가 없어 바꾸지 않는다 (`ui/`·`i18n/` 에 `config.json` 0건)
 
@@ -21,13 +22,15 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
 시험 접점: `ConfigManager` 의 설정 경로, PATH 보강 함수, 빌드 스크립트(CI·실기)
 
 ## 작업
-- [ ] 1. macOS 빌드 앱의 설정 위치 — `utils/config_manager.py > CONFIG_PATH`
-  - 실패하는 테스트 먼저: `tests/test_macos_build.py` — frozen·darwin 이면 `~/Library/Application Support/AVD/config.json`, frozen·win32 이면 exe 옆(D039), 소스 실행은 저장소 루트. 폴더가 없을 때 저장하면 폴더를 만든다
-  - 확인: `venv\Scripts\python -m pytest tests/test_macos_build.py` 통과 / 전체 pytest 통과
-- [ ] 2. macOS 빌드 앱이 도구를 찾게 — `main.py` (PATH 보강 함수)
+- [x] 1. macOS 빌드 앱의 설정 위치 — `utils/config_manager.py > CONFIG_PATH`
+  - 실패하는 테스트 먼저: `tests/test_frozen_paths.py` — frozen·darwin 이면 `~/Library/Application Support/AVD/config.json`, frozen·win32 이면 exe 옆(D039), 소스 실행은 저장소 루트. 폴더가 없을 때 저장하면 폴더를 만든다
+  - 확인: `venv\Scripts\python -m pytest tests/test_frozen_paths.py` 통과 / 전체 pytest 통과
+  - 결과: 2026-12-24 통과 — 새 테스트 2개 먼저 실패 확인 → 구현 뒤 6 passed, 전체 471 passed (34 s), ruff 통과. 기존 exe 옆 테스트에 `sys.platform = win32` 를 밝힘
+- [x] 2. macOS 빌드 앱이 도구를 찾게 — `main.py` (PATH 보강 함수)
   - 실패하는 테스트 먼저: frozen·darwin 이면 PATH 뒤에 `~/Library/Application Support/AVD/bin`·`/opt/homebrew/bin`·`/usr/local/bin` 중 없는 것을 붙인다(두 번 넣지 않음), 다른 경우는 PATH 를 바꾸지 않는다
   - yt-dlp(ffmpeg·node)·gaindb(`find_ffmpeg`) 모두 PATH 를 보므로 한 곳으로 충분하다
   - 확인: pytest 통과
+  - 결과: 2026-12-24 통과 — `main.py > add_macos_tool_dirs`, 새 테스트 3개 먼저 실패 확인 → 9 passed, 전체 474 passed (33 s), ruff 통과. yt-dlp 는 macOS 에서 `node` 이름으로 실행해 실행 때 PATH 를 따른다(`utils/_jsruntime.py`)
 - [ ] 3. `AVD.spec` macOS 분기 — `BUNDLE` 로 `AVD.app` (번들 ID, 아이콘, 버전, `LSMinimumSystemVersion` 14.0)
   - Windows 결과는 같아야 한다: `venv\Scripts\pyinstaller AVD.spec --noconfirm` 뒤 `dist\AVD\AVD.exe` 가 뜨고 `_internal\` 파일 목록이 이전 빌드와 같음
   - 실기·CI 는 작업 4·5 에서 함께
