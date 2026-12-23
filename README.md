@@ -91,7 +91,7 @@ A window titled **AV Downloader** and its version opens, in your system language
 - **Quality** — *Best quality (auto)* lets yt-dlp choose; *Most compatible* picks H.264 + AAC MP4 that plays almost anywhere; MP3 and M4A save audio only.
 - **Settings** — save folder, number of simultaneous downloads (1–3 recommended), login cookies, MP3 volume normalization, automatic yt-dlp update check, language and theme. Changes apply when you press **Save**, without a restart.
 - **Files** — a file with the same name is never overwritten; the new one is saved as `Title (1).mp4`. While downloading, a `.avd_*` work folder appears in the save folder and disappears when the item finishes. Work folders left behind by a crash are removed a day later, when the app starts.
-- **Help** — the **Help** button or F1 (Cmd+? on macOS) opens a short guide to each feature inside the app. It can stay open while you use the main window.
+- **Help** — the **Help** button or F1 opens a short guide to each feature inside the app. On macOS you can also open it from the **Help** menu in the menu bar; ⇧⌘/ opens that menu. It can stay open while you use the main window.
 
 ## Login cookies
 
