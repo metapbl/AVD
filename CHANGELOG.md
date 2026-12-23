@@ -25,6 +25,7 @@
 
 ## 2026-12-24
 
+- **`build(macos)`**: macOS 에서 `AVD.spec` 이 `AVD.app` 을 만든다(번들 ID, 아이콘 `avd.icns`, 최소 macOS 14). Windows 빌드 결과는 같다 (F19).
 - **`feat(macos)`**: 빌드한 macOS 앱을 Finder 에서 열어도 ffmpeg·node 를 찾게, PATH 뒤에 AVD `bin`·`/opt/homebrew/bin`·`/usr/local/bin` 을 붙인다 (F19).
 - **`feat(macos)`**: 빌드한 macOS 앱은 설정을 `~/Library/Application Support/AVD/config.json` 에 둔다 — 앱 안에 두면 다시 빌드할 때 지워진다. Windows exe 는 exe 옆 그대로 (F19).
 - **`docs(readme)`**: 실행할 명령을 모두 코드 블록으로 — ffmpeg·Node.js 설치(Windows winget, macOS Homebrew·Intel 은 ffmpeg 컴파일이 오래 걸릴 수 있음), 소스 설치·빠른 시작·기여·번역 명령을 Windows/macOS 블록으로 나눔. macOS 확인 환경을 "실제 Mac" 에서 가상 머신(VMware)으로 바로잡음 (6개 언어).

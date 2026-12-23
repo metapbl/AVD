@@ -31,9 +31,10 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
   - yt-dlp(ffmpeg·node)·gaindb(`find_ffmpeg`) 모두 PATH 를 보므로 한 곳으로 충분하다
   - 확인: pytest 통과
   - 결과: 2026-12-24 통과 — `main.py > add_macos_tool_dirs`, 새 테스트 3개 먼저 실패 확인 → 9 passed, 전체 474 passed (33 s), ruff 통과. yt-dlp 는 macOS 에서 `node` 이름으로 실행해 실행 때 PATH 를 따른다(`utils/_jsruntime.py`)
-- [ ] 3. `AVD.spec` macOS 분기 — `BUNDLE` 로 `AVD.app` (번들 ID, 아이콘, 버전, `LSMinimumSystemVersion` 14.0)
+- [x] 3. `AVD.spec` macOS 분기 — `BUNDLE` 로 `AVD.app` (번들 ID, 아이콘, 버전, `LSMinimumSystemVersion` 14.0)
   - Windows 결과는 같아야 한다: `venv\Scripts\pyinstaller AVD.spec --noconfirm` 뒤 `dist\AVD\AVD.exe` 가 뜨고 `_internal\` 파일 목록이 이전 빌드와 같음
   - 실기·CI 는 작업 4·5 에서 함께
+  - 결과: 2026-12-24 Windows 통과 — 임시 폴더 빌드의 파일 목록이 v1.9.1 `dist\AVD` 와 같음(차이 4개 LICENSE·NOTICE·README·THIRD_PARTY_LICENSES 는 `build.ps1` 이 빌드 뒤 복사), 새 AVD.exe 10초 실행 유지. macOS 아이콘은 Pillow 가 없어 `assets/icons/avd.icns`(avd.png 512 를 ic09 하나로) 를 넣음. `AVD.app` 은 작업 5·7 에서 확인
 - [ ] 4. `tools/build_macos.sh` — Metarche readme.md §8 의 스크립트 규칙, D111 (after: 1, 2, 3)
   - 함수로 감싸 마지막 줄에서 호출(`main </dev/null`). macOS 14 미만 → 안내 뒤 멈춤, AVD 실행 중 → 끄라고 안내 뒤 멈춤
   - Command Line Tools 없으면 설치 창 띄우고 기다림
