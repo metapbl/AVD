@@ -310,8 +310,8 @@ class MainWindow(QMainWindow):
         else:
             QShortcut(QKeySequence(Qt.Key.Key_F1), self, self._on_help)
         self._build_ui()
+        self._apply_style()  # 문구보다 먼저 — _retranslate 가 스타일이 걸린 버튼 폭으로 최소 폭을 잰다
         self._retranslate()
-        self._apply_style()
         theme.notifier.changed.connect(self._on_theme_changed)
 
         if self.config.get("auto_update_ytdlp", True):
@@ -1429,6 +1429,8 @@ class MainWindow(QMainWindow):
         ))
         self._refresh_summary()
         self._refresh_save_path()
+        # 긴 번역문(러시아어)이면 800 보다 넓혀 도구 모음 버튼이 잘리지 않게 (setMinimumSize 가 레이아웃 최소를 덮는다)
+        self.setMinimumWidth(max(800, self.btn_add.parentWidget().minimumSizeHint().width()))
 
     def changeEvent(self, event):
         if event.type() == QEvent.Type.LanguageChange:

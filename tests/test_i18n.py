@@ -246,3 +246,26 @@ def test_apply_changes_language_with_settings_still_open(tmp_path, monkeypatch):
     monkeypatch.setattr(mw, "PreferencesDialog", Dialog)
     window._on_preferences()
     assert seen == {"nav": "General", "row": 2, "apply": "Apply", "main": "Add link"}
+
+
+def test_toolbar_fits_at_minimum_width_in_every_language():
+    """창을 가장 좁혀도 도구 모음 글자가 잘리지 않는다 (v1.9.1 exe 확인: 러시아어 800px 에서 잘림).
+
+    창은 언어마다 새로 만든다 — 앱처럼 글꼴·언어를 정한 뒤 창을 연다."""
+    from ui.main_window import MainWindow
+
+    app = QApplication.instance() or QApplication([])
+    try:
+        for lang in ["ko", "en", "zh_CN", "ja", "es", "ru"]:
+            apply_language(app, lang)
+            window = MainWindow()
+            buttons = [window.btn_add, window.btn_clear_done, window.btn_clear_list,
+                       window.btn_prefs, window.btn_help, window.btn_about]
+            window.show()
+            window.resize(window.minimumWidth(), 600)
+            app.processEvents()
+            clipped = [b.text() for b in buttons if b.width() < b.sizeHint().width()]
+            window.close()
+            assert clipped == [], (lang, window.width(), clipped)
+    finally:
+        apply_language(app, "ko")
