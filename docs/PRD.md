@@ -150,7 +150,7 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
   - Given macOS 에서 파일이 없어 폴더만 있는 경로 / When 폴더 열기 / Then Finder 로 그 폴더가 열린다 (`open`) [AI]
   - Given macOS 에서 앱을 켠다 / When UI 를 본다 / Then 한글이 macOS 기본 한글 글꼴(Apple SD Gothic Neo)로 보인다 [AI]
   - Given Windows / When 같은 동작 / Then 지금과 같다 (탐색기 `/select,`, 맑은 고딕) [X]
-- 확인 방법: 자동(`sys.platform`·`subprocess.run` 을 가로채 명령 확인) + 실기(macOS, 소스 실행)
+- 확인 방법: 자동(`sys.platform`·`subprocess.run` 을 가로채 명령 확인) + 실기(macOS, 소스 실행) — 2026-12-23 실기 통과(macOS 13.0 Intel VM)
 
 ### F17 [서른 번째 계획] 다국어 화면 (D082~D085)
 - 앱 화면을 English·한국어·简体中文·日本語·Español·Русский 로 보인다 [U] (D082)
@@ -198,7 +198,7 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
 | TLS 위장 | curl_cffi 0.17.0 (yt-dlp 고정 조합) | 넣지 않음 (Vimeo 임베드 401) | D067, D069 |
 
 ## 5. 비기능 요구
-- 실행 환경 (OS, 언어 버전, 네트워크): Windows 11 정식, macOS 는 소스 실행(`python main.py`)만 안내하고 .app 빌드·배포는 하지 않음, Mac 실기 미확인 (F16, D081, D092), Python ≥3.12 (개발 3.15), 인터넷 필수 (D028) [X]
+- 실행 환경 (OS, 언어 버전, 네트워크): Windows 11 정식, macOS 는 소스 실행(`python main.py`)만 안내하고 .app 빌드·배포는 하지 않음, macOS 14 이상(PySide6 6.12 휠 하한) — 2026-12-23 macOS 13.0 Intel 에서 PySide6 6.11.3 으로 실기 통과 (F16, D081, D092, D105), Python ≥3.12 (개발 3.15), 인터넷 필수 (D028) [X]
 - 성능 (시작 시간, 반응 속도, 자원): 별도 목표 없음. 참고 — yt-dlp 단일 프로세스 병렬은 1~3개가 경험상 안정 (기본 2) [X] LESSONS
 - README 언어: 영어 `README.md` 기본 + `README.ko.md`·`README.zh-CN.md`·`README.ja.md`·`README.es.md`·`README.ru.md` (번역은 AI 번역, 영어판 우선 안내). 바꿀 때는 여섯 개를 한 커밋에 (D085) [U]
 - 사용자 화면: 데스크톱 GUI — README 에 스크린샷 절을 둔다. 저장소의 스크립트가 표본 데이터로 메인 창·화질 선택 창을 라이트·다크로 그려 `docs/images/` 에 PNG 로 쓴다 (metarche readme.md §7, D089) [U]
@@ -261,3 +261,4 @@ Status: approved (2026-12-23) | 단계: 8 구현 | 갱신: 2026-12-23
 | 2026-12-22 | F18 창 배치를 PRD 에서 빼고 인수 기준을 결과로(모든 주제에 갈 수 있음·창 높이·주제 유지·화면 이름 일치), 단축키를 플랫폼 표준(macOS Cmd+?)으로 — Metarche help.md·Designarche Help window 반영 | D101, D102, Q109 |
 | 2026-12-23 | §2.2·F18 도움말 단축키: F1 모든 OS, macOS 는 시스템 도움말 메뉴(⇧⌘/, setHelpMenu) — Mac 실기에서 Cmd+? 가 시스템 단축키에 잡힘 | D103, Q110 |
 | 2026-12-23 | §4 yt-dlp 핀을 릴리스마다 최신판으로 (자동 업데이트는 그대로) — 업데이트 경로가 여러 릴리스·Mac 실기로 검증됨 | D104, Q111 |
+| 2026-12-23 | §5 macOS 소스 실행은 macOS 14 이상(PySide6 6.12 휠 하한), macOS 13 실기 통과 기록 — "실기 미확인" 삭제 | D105, Q112 |
