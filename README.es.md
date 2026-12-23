@@ -77,7 +77,7 @@ python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Esto crea un entorno virtual e instala en él los paquetes de la aplicación. En macOS usa `venv/bin/python` en lugar de `venv\Scripts\python`. `requirements.txt` fija a propósito una versión antigua de yt-dlp; la aplicación la actualiza la primera vez que se inicia.
+Esto crea un entorno virtual e instala en él los paquetes de la aplicación. En macOS usa `venv/bin/python` en lugar de `venv\Scripts\python`.
 
 ## Inicio rápido
 

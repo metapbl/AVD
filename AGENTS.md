@@ -31,7 +31,7 @@ yt-dlp 기반 영상·오디오 다운로더 (PySide6 다크·라이트 테마 G
 - `gaindb/` 는 고치지 않는다. 본체는 `gaindb.api` 공개 함수만 호출 (D015, D017)
 - "썸네일"은 UI 미리보기와 파일 임베드 중 어느 쪽인지 밝힌다 (D004)
 - info dict 가공은 `pre_process` PostProcessor 로, NFC 정규화는 진입점에서 (D006, R§4 T5)
-- `requirements.txt` 의 yt-dlp 핀을 올리지 않는다 — 기동 시 자동 업데이트 리허설 장치 (D002)
+- `requirements.txt` 의 yt-dlp 핀은 릴리스 때 PyPI 최신판으로 올린다 (RELEASE §3, D104). 기동 시 자동 업데이트는 그대로 (D002)
 - 커밋: Conventional Commits, 작성자 `metapbl <ggoyong2@gmail.com>`. 커밋 후 `git log -1 --format="%an <%ae>"` 확인 (D014, R§4 T11)
 - 의미 단위 커밋마다 `CHANGELOG.md` 맨 위에 항목 추가 (D020)
 - 문서 서식: 불릿 `- ` 뒤 하위는 2칸 들여쓰기, `##`/`###` 헤더에 1, 1.1 번호 (D018)

@@ -77,7 +77,7 @@ python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-가상 환경을 만들고 그 안에 앱의 패키지를 설치합니다. macOS 에서는 `venv\Scripts\python` 대신 `venv/bin/python` 을 씁니다. `requirements.txt` 는 일부러 예전 yt-dlp 를 고정해 두었고, 앱이 처음 시작할 때 새 버전으로 바꿉니다.
+가상 환경을 만들고 그 안에 앱의 패키지를 설치합니다. macOS 에서는 `venv\Scripts\python` 대신 `venv/bin/python` 을 씁니다.
 
 ## 빠른 시작
 

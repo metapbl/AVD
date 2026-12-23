@@ -24,6 +24,9 @@ Test seam: `MainWindow` 의 `QShortcut`·`menuBar()` 액션, `sys.platform`·`re
   - F1(VM·키보드에 따라 fn+F1) → 도움말 창 | ⇧⌘/ → 도움말 메뉴(검색 칸) → "AV Downloader 도움말" → 창 | 환경설정에서 언어를 English 로 바꾼 뒤 ⇧⌘/ 다시 | 화질 선택 창이 떠 있을 때 F1 → 안 열림
   - 함께: F16 남은 항목 — 폴더 열기(Finder 에서 파일 선택), 재생(기본 앱), 한글 파일명
   - 확인: 사용자 결과. 실패하면 Windows 에서는 통과라고 적지 않고 macOS 미확인으로 남긴다
+- [x] 4. (계획 중 PRD 변경으로 덧붙임, D104) yt-dlp 핀 2026.3.17 → 2026.12.12, AGENTS 규칙·README 6개 설명·RELEASE §1·§3·REFERENCE T21/T29·CHANGELOG
+  - 확인: pip-audit 종료 0, 전체 테스트 통과
+  - 결과: 2026-12-23 — pip-audit "No known vulnerabilities found"(이전 릴리스마다 yt-dlp 핀 9건), 전체 468 통과·ruff 통과. venv 는 이미 2026.12.12 라 설치 변화 없음
 
 ## Self-review
 - PRD features missing: 없음 (F18 단축키 부분만)

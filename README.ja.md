@@ -77,7 +77,7 @@ python -m venv venv
 venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-仮想環境を作成し、アプリに必要なパッケージをその中にインストールします。macOS では `venv\Scripts\python` の代わりに `venv/bin/python` を使います。`requirements.txt` は意図的に古い yt-dlp を固定しており、アプリが最初の起動時に更新します。
+仮想環境を作成し、アプリに必要なパッケージをその中にインストールします。macOS では `venv\Scripts\python` の代わりに `venv/bin/python` を使います。
 
 ## クイックスタート
 
