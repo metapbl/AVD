@@ -25,6 +25,7 @@
 
 ## 2026-12-24
 
+- **`docs`**: v1.10.0 게시 — GitHub Release Latest, README macOS 명령을 그대로 실행해 Intel macOS 26 VM 에서 v1.10.0 앱 빌드 확인.
 - **`chore(release)`**: v1.10.0 — macOS 앱을 내 Mac 에서 빌드하는 명령 한 줄(F19, macOS 14 이상), README 명령 블록 정리. 번들 yt-dlp 2026.12.12 (PyPI 최신 그대로).
 - **`docs`**: F19 macOS 빌드 명령 인수 — Intel macOS 26 VM 실기 4항목(설치·빌드, 다시 실행 설정 유지, 실행 중 거부, Finder 에서 연 앱으로 MP4 병합) 통과, 계획 완료.
 - **`fix(macos)`**: 빌드 스크립트가 앱과 같은 폴더에서만 도구를 찾는다 — nvm·MacPorts 등의 node·ffmpeg 를 '있음'으로 보고 건너뛰면 Finder 에서 연 앱이 못 찾았다. 서명 확인을 파이프 대신 변수로 (F19 스펙 리뷰).
