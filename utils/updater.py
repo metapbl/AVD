@@ -14,7 +14,7 @@ import yt_dlp
 from PySide6.QtCore import QCoreApplication
 
 # 앱 현재 버전 (배포 시 이 값을 변경)
-APP_VERSION = "1.10.0"
+APP_VERSION = "1.10.1"
 
 # yt-dlp PyPI 정보 주소. 새 판 확인과 설치(pip·exe 의 wheel 교체)가 같은 출처를 봐야
 # GitHub 에만 먼저 올라온 판을 거듭 묻지 않는다
