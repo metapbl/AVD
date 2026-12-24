@@ -38,3 +38,5 @@
 - 2026-12-23 VERIFY 1-C 네트워크 순단 대리 판정 통과(D036), 테마 테스트 간헐 실패는 관찰만으로 (a196e52)
 - 2026-12-23 지난 검증 체크박스 정리 (f014054), Naver TV yt-dlp 2026.12.12 재확인 — 여전히 실패
 - 2026-12-24 서른아홉 번째 계획 done: README 명령 블록 정리 (38587da), PRD 변경 승인 F19 macOS 빌드 명령 D106~D110 (d8a021e)
+- 2026-12-24 PRD 2차 변경 D111~D113 (2da2be8), 마흔 번째 계획 done: F19 macOS 빌드 앱 설정 위치 (ba4ef37)·PATH 보강 (c0babb6)·AVD.spec BUNDLE (d1b018c)·`tools/build_macos.sh` (e15ff8a)·CI macOS 15 두 CPU (68100bb)·README 6개 (1ab45bb)·스펙 리뷰 2건 수정 (85bdb55)·VM 실기 4항목 (3a339bc)
+- 2026-12-24 마흔한 번째 계획 done: v1.10.0 (2a94d0f, 태그 v1.10.0), exe 실기 대리 확인 (7349cd1), README macOS 명령으로 VM 에서 1.10.0 빌드 (f765274)
