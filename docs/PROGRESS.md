@@ -42,3 +42,4 @@
 - 2026-12-24 PRD 2차 변경 D111~D113 (2da2be8), 마흔 번째 계획 done: F19 macOS 빌드 앱 설정 위치 (ba4ef37)·PATH 보강 (c0babb6)·AVD.spec BUNDLE (d1b018c)·`tools/build_macos.sh` (e15ff8a)·CI macOS 15 두 CPU (68100bb)·README 6개 (1ab45bb)·스펙 리뷰 2건 수정 (85bdb55)·VM 실기 4항목 (3a339bc)
 - 2026-12-24 마흔한 번째 계획 done: v1.10.0 (2a94d0f, 태그 v1.10.0), exe 실기 대리 확인 (7349cd1), README macOS 명령으로 VM 에서 1.10.0 빌드 (f765274)
 - 2026-12-24 metarche upgrade U1·U10 (a279b3a), Arche Light/Dark 2.1.2 (30f63d0), 예전 테마 아이콘 임시 폴더 310개 삭제
+- 2026-12-24 PRD §4·F6 테마 표기 2.0.3→2.1.2 (8ddaa1d)·2.1.2→2.1.3 (4a5fb59), Arche Light/Dark 2.1.3 (747c0ef), 마흔세 번째 계획 done: v1.10.2 (b66d08a, 태그 v1.10.2), 기록 (6e357fe)
