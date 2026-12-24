@@ -42,15 +42,13 @@ gaindb.writer - MP3 global_gain 무손실 조정 (쓰기)
   파일은 원본 그대로 남는다(부분 기록 없음).
 """
 
+import ctypes
 import os
+import shutil
+import sys
+import tempfile
 
-from gaindb.frame import (
-    _BitReader,
-    _is_valid_header,
-    _parse_header,
-    _skip_id3v2,
-    _looks_like_info_frame,
-)
+from gaindb.frame import _BitReader, _iter_frames, _read_global_gains
 
 CRC16_POLYNOMIAL = 0x8005
 
@@ -67,6 +65,28 @@ class GainCancelled(Exception):
     failed 가 아니라 정상 취소로 구분해 처리한다. 파일에 쓰기 전 순회 단계
     에서만 발생하므로, 이 예외가 던져진 시점에 파일은 원본 그대로다.
     """
+
+
+def replace_contents(path: str, data) -> None:
+    """파일 내용을 data 로 바꾼다. 같은 폴더의 임시 파일에 다 쓴 뒤 교체해, 중간에 끊겨도 원본이 남는다."""
+    path = os.path.realpath(path)  # 심볼릭 링크는 링크가 아니라 대상을 바꾼다
+    with open(path, "r+b"):
+        pass  # 읽기 전용 파일은 교체하지 않는다
+    fd, tmp = tempfile.mkstemp(prefix=".gaindb-", suffix=".tmp", dir=os.path.dirname(path))
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        shutil.copymode(path, tmp)
+        # Windows: ReplaceFileW 는 만든 날짜와 권한을 지킨다. 지원하지 않는 드라이브면 os.replace.
+        if not (sys.platform == "win32"
+                and ctypes.windll.kernel32.ReplaceFileW(path, tmp, None, 0, None, None)):
+            os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(path):  # ReplaceFileW 가 원본만 없애고 실패했으면 새 내용은 남긴다
+            os.unlink(tmp)
+        raise
 
 
 def _apply_one(gain: int, change: int, wrap: bool) -> int:
@@ -170,25 +190,8 @@ def apply_gain(path: str, left_change: int, right_change: int = None,
     original_len = len(data)
     single_channel = (left_change != right_change)
 
-    pos = _skip_id3v2(data)
-    while pos + 4 <= len(data) and not _is_valid_header(data, pos):
-        pos += 1
-
     count = 0
-    first = True
-    since_cb = 0
-    total_len = original_len if original_len > 0 else 1
-    while pos + 4 <= len(data) and _is_valid_header(data, pos):
-        frame = _parse_header(data, pos)
-        if frame.frame_len <= 0 or pos + frame.frame_len > len(data):
-            break
-
-        if first and _looks_like_info_frame(data, frame):
-            first = False
-            pos += frame.frame_len
-            continue
-        first = False
-
+    for count, frame in enumerate(_iter_frames(data), 1):
         # 단일 채널(좌우 비대칭) 게인은 stereo(0)·dual channel(2) 에서만 허용.
         # mode 비트 & 0x01 이 참인 joint stereo(1)·mono(3) 는 거부(mp3gain 과 동일).
         if single_channel and frame.mode in (1, 3):
@@ -197,30 +200,19 @@ def apply_gain(path: str, left_change: int, right_change: int = None,
             )
 
         _change_frame_gain(data, frame, left_change, right_change, wrap)
-        count += 1
 
         # 취소·진행률: 파일에 쓰기 전(메모리 수정 단계)에서만 확인하므로,
         # 여기서 취소해도 아직 파일은 손대지 않았다(부분 기록 없음).
-        since_cb += 1
-        if since_cb >= _CALLBACK_INTERVAL:
-            since_cb = 0
+        if count % _CALLBACK_INTERVAL == 0:
             if should_cancel is not None and should_cancel():
                 raise GainCancelled()
             if on_progress is not None:
-                on_progress(pos / total_len)
-
-        pos += frame.frame_len
-        if not (pos + 4 <= len(data) and _is_valid_header(data, pos)):
-            scan = pos
-            while scan + 4 <= len(data) and not _is_valid_header(data, scan):
-                scan += 1
-            pos = scan
+                on_progress(frame.offset / original_len)
 
     if len(data) != original_len:
         raise RuntimeError("file length changed - lossless guarantee violated")
 
-    with open(path, "wb") as f:
-        f.write(data)
+    replace_contents(path, data)
     if saved is not None:
         os.utime(path, (saved.st_atime, saved.st_mtime))
 
@@ -242,71 +234,21 @@ def scan_gain(path: str, should_cancel=None, on_progress=None):
     반환: (min_gain, max_gain) 튜플. 유효 프레임이 하나도 없으면 (None, None).
     """
     with open(path, "rb") as f:
-        data = bytearray(f.read())
-
-    pos = _skip_id3v2(data)
-    while pos + 4 <= len(data) and not _is_valid_header(data, pos):
-        pos += 1
+        data = f.read()
 
     min_gain = 256
     max_gain = -1
-    first = True
-    since_cb = 0
-    total_len = len(data) if len(data) > 0 else 1
-    while pos + 4 <= len(data) and _is_valid_header(data, pos):
-        frame = _parse_header(data, pos)
-        if frame.frame_len <= 0 or pos + frame.frame_len > len(data):
-            break
-
-        if first and _looks_like_info_frame(data, frame):
-            first = False
-            pos += frame.frame_len
-            continue
-        first = False
-
-        side_start = frame.offset + (6 if frame.has_crc else 4)
-        nchan = frame.nchan
-
-        if frame.mpegver == 3:  # MPEG1
-            reader = _BitReader(data, side_start + 1, 1)
-            reader.skip(5 if nchan == 1 else 3)
-            reader.skip(nchan * 4)
-            for _gr in range(2):
-                for _ch in range(nchan):
-                    reader.skip(21)
-                    gain = reader.peek8()
-                    if gain < min_gain:
-                        min_gain = gain
-                    if gain > max_gain:
-                        max_gain = gain
-                    reader.skip(38)
-        else:  # MPEG2 / MPEG2.5
-            reader = _BitReader(data, side_start + 1, 0)
-            reader.skip(1 if nchan == 1 else 2)
-            for _ch in range(nchan):
-                reader.skip(21)
-                gain = reader.peek8()
-                if gain < min_gain:
-                    min_gain = gain
-                if gain > max_gain:
-                    max_gain = gain
-                reader.skip(42)
+    for count, frame in enumerate(_iter_frames(data), 1):
+        gains = _read_global_gains(data, frame)
+        min_gain = min(min_gain, *gains)
+        max_gain = max(max_gain, *gains)
 
         # 취소·진행률(읽기 전용이라 언제 멈춰도 안전).
-        since_cb += 1
-        if since_cb >= _CALLBACK_INTERVAL:
-            since_cb = 0
+        if count % _CALLBACK_INTERVAL == 0:
             if should_cancel is not None and should_cancel():
                 raise GainCancelled()
             if on_progress is not None:
-                on_progress(pos / total_len)
-
-        pos += frame.frame_len
-        if not (pos + 4 <= len(data) and _is_valid_header(data, pos)):
-            scan = pos
-            while scan + 4 <= len(data) and not _is_valid_header(data, scan):
-                scan += 1
-            pos = scan
+                on_progress(frame.offset / len(data))
 
     if on_progress is not None:
         on_progress(1.0)

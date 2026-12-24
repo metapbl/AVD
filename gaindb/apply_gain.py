@@ -9,11 +9,9 @@ gaindb/apply_gain.py - MP3 파일의 global_gain 을 무손실 조정하는 라�
 
 제공 함수:
     apply_track_gain      : 한 곡에 Track ReplayGain 을 무손실 적용(89dB 기준).
-    apply_album_gain      : 여러 곡에 Album ReplayGain 을 무손실 적용(단일 스텝).
-    _apply_one_album_file : 앨범 게인 적용의 곡별 본체(CLI/GUI 공유).
+    _apply_one_album_file : 앨범 게인 적용의 곡별 본체.
     _fill_track_info      : track 값 채우기(허용오차 → dirty 판정).
     _fill_album_info      : album 값 채우기(허용오차 → dirty 판정).
-    _album_aggregate      : 곡별 결과에서 앨범 peak/min/max 집계.
 
 auto/album 은 mp3gain 과 동일한 처리 순서를 따른다: 분석으로 89dB 기준 dB·peak·
 min/max 를 얻어 태그(info)에 먼저 채우고(허용오차 비교로 dirty 판정), 그 위에서
@@ -31,9 +29,7 @@ from math import floor, log2
 from gaindb.decode import decode_pcm
 from gaindb.analysis import (
     analyze_track,
-    track_histogram,
     track_peak,
-    gain_from_histograms,
     db_to_steps,
     NOT_ENOUGH_SAMPLES,
 )
@@ -274,7 +270,7 @@ def _apply_one_album_file(
     should_cancel=None,
     on_progress=None,
 ) -> dict:
-    """앨범 게인 적용의 곡별 본체(CLI apply_album_gain 과 GUI api 가 공유).
+    """앨범 게인 적용의 곡별 본체(GUI api 가 쓴다. CLI 는 gaindb_cli.py 가 직접 한다).
 
     앨범 게인 곡별 처리와 동일: 태그 기록 모드면 기존 태그를 읽어 track 값과
     album 값을 둘 다 채운 뒤(track 먼저, album 다음), 정해진 그룹 공통 steps 를
@@ -316,102 +312,3 @@ def _apply_one_album_file(
                         use_id3=use_id3, save_timestamp=save_timestamp,
                         should_cancel=should_cancel, on_progress=on_progress)
     return {"path": path, "frames_changed": None, "tag_written": True}
-
-
-def apply_album_gain(
-    paths,
-    db_gain_mod: float = 0.0,
-    mp3_gain_mod: int = 0,
-    wrap: bool = False,
-    skip_tag: bool = False,
-    use_id3: bool = False,
-) -> dict:
-    """
-    여러 MP3 파일에 Album ReplayGain 을 무손실 적용한다.
-
-    흐름: 각 곡 decode → 히스토그램 누적 + 곡별 track_peak/min/max 수집 →
-    album dB(누적) + album_peak(곡별 peak 의 max) + album_min/max(곡별 min/max
-    의 min/max) → 각 곡 read 로 track+album 값 채우기 → 스텝 양자화 →
-    전 곡에 동일 스텝을 change_gain_and_tag(또는 skip_tag 시 apply_gain) 적용.
-
-    곡별 적용 본체는 _apply_one_album_file 로 추출해 GUI api 경로와 공유한다
-    (태그 결과가 정확히 일치하도록). 이 CLI 경로는 종전대로 통짜 decode_pcm 을
-    쓴다(결과 불변). 스트리밍·씨앗·취소가 필요한 GUI 는 api 계층이 담당한다.
-
-    use_id3 면 APE 대신 ID3v2 경로로 태그를 읽고/쓴다(mp3gain -s i 와 동일).
-
-    반환 dict:
-      - status: "ok" | "no_change" | "not_enough_samples"
-      - db_gain: 앨범 분석 dB(89dB 기준). not_enough_samples 면 None.
-      - steps: 적용한 정수 스텝. not_enough_samples 면 None.
-      - per_file: [{"path": str, ...}] 순서는 입력 순.
-    """
-    histograms = []
-    # 곡별 분석 결과 보관(track 값 채우기·album 누적용).
-    per = []  # [{"path", "track_db", "peak", "min", "max"}]
-    for path in paths:
-        left, right, sample_rate = decode_pcm(path)
-        histograms.append(track_histogram(left, right, sample_rate))
-        track_db = analyze_track(left, right, sample_rate)
-        peak = track_peak(left, right)
-        del left, right
-        min_gain, max_gain = scan_gain(path)
-        per.append({
-            "path": path,
-            "track_db": track_db,
-            "peak": peak,
-            "min": min_gain,
-            "max": max_gain,
-        })
-
-    db_gain = gain_from_histograms(histograms)
-    if db_gain is NOT_ENOUGH_SAMPLES:
-        return {
-            "status": "not_enough_samples",
-            "db_gain": None,
-            "steps": None,
-            "per_file": [{"path": p, "frames_changed": 0} for p in paths],
-        }
-
-    # album peak = 곡별 track_peak 의 max, album min/max = 곡별 min/max 의 min/max.
-    album_peak, album_min, album_max = _album_aggregate(per)
-
-    steps = db_to_steps(db_gain + db_gain_mod) + mp3_gain_mod
-
-    per_file = []
-    for item in per:
-        per_file.append(_apply_one_album_file(
-            item["path"], steps, db_gain, db_gain, item["track_db"],
-            item["peak"], item["min"], item["max"],
-            album_peak, album_min, album_max,
-            wrap=wrap, skip_tag=skip_tag, use_id3=use_id3,
-        ))
-
-    status = "no_change" if steps == 0 else "ok"
-    return {
-        "status": status,
-        "db_gain": db_gain,
-        "steps": steps,
-        "per_file": per_file,
-    }
-
-
-def _album_aggregate(per):
-    """곡별 결과 리스트에서 앨범 peak/min/max 를 집계한다.
-
-    album_peak = 곡별 track_peak 의 max(정규화).
-    album_min/max = 곡별 min/max 의 min/max(global_gain 0~255).
-    per 각 항목은 "peak"/"min"/"max" 키를 가진 dict. min/max 가 None 인 곡은
-    집계에서 제외한다. 반환: (album_peak, album_min, album_max).
-    """
-    album_peak = 0.0
-    album_max = 0
-    album_min = 255
-    for item in per:
-        if item["peak"] > album_peak:
-            album_peak = item["peak"]
-        if item["max"] is not None and item["max"] > album_max:
-            album_max = item["max"]
-        if item["min"] is not None and item["min"] < album_min:
-            album_min = item["min"]
-    return album_peak, album_min, album_max

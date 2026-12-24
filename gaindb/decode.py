@@ -34,7 +34,7 @@ ffmpeg 의 -ac 2 up-mix 는 모노를 스테레오로 펼치며 각 채널을 1/
   보내는 decode_pcm_streaming 을 써서 곡 전체를 메모리에 올리지 않는다.
 
 파일 핸들:
-  Popen 은 subprocess.run 과 달리 stdout/stderr 파이프를 자동으로 닫지 않아
+  Popen 은 subprocess.run 과 달리 stdout 파이프를 자동으로 닫지 않아
   ResourceWarning 이 난다. 그래서 두 디코드 함수 모두 `with proc:` 컨텍스트로
   감싸 블록을 벗어날 때 파이프가 확실히 닫히게 한다.
 """
@@ -46,6 +46,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Callable
 
@@ -128,7 +129,7 @@ def _probe_stream_info(path: Path) -> tuple[int, int, float]:
         "-select_streams", "a:0",
         "-show_entries", "stream=sample_rate,channels,duration:format=duration",
         "-of", "json",
-        str(path),
+        "-i", str(path),
     ]
     try:
         proc = subprocess.run(
@@ -169,11 +170,12 @@ def _probe_stream_info(path: Path) -> tuple[int, int, float]:
     return rate, channels, duration
 
 
-def _spawn_ffmpeg(path: Path, out_channels: int) -> subprocess.Popen:
+def _spawn_ffmpeg(path: Path, out_channels: int, stderr) -> subprocess.Popen:
     """f32le PCM 을 stdout 으로 뱉는 ffmpeg 프로세스를 띄운다(공통 헬퍼).
 
     -ar 을 강제하지 않아 원본 샘플레이트를 유지한다. 32비트 float LE 출력.
     ffmpeg 부재 시 DecodeError 로 변환한다.
+    stderr 는 파일이어야 한다. 파이프로 받으면 오류가 많은 파일에서 파이프가 가득 차 서로 기다린다.
     """
     cmd = [
         find_ffmpeg()[0],
@@ -188,7 +190,7 @@ def _spawn_ffmpeg(path: Path, out_channels: int) -> subprocess.Popen:
         # Linux 등의 ffmpeg 는 키 입력용으로 stdin 을 읽어 클리핑 y/n 응답을 삼킨다.
         return subprocess.Popen(
             cmd, stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            stdout=subprocess.PIPE, stderr=stderr,
             creationflags=_NO_WINDOW,
         )
     except FileNotFoundError as exc:
@@ -244,12 +246,11 @@ def decode_pcm(
         duration * sample_rate * out_channels * _BYTES_PER_SAMPLE
     )
 
-    proc = _spawn_ffmpeg(path, out_channels)
     chunks: list[bytes] = []
     read_bytes = 0
 
-    # with proc: 블록을 벗어날 때 stdout/stderr 파이프를 자동으로 닫는다.
-    with proc:
+    # with 블록을 벗어날 때 stdout 파이프와 오류 파일을 자동으로 닫는다.
+    with tempfile.TemporaryFile() as errors, _spawn_ffmpeg(path, out_channels, errors) as proc:
         try:
             assert proc.stdout is not None
             while True:
@@ -276,14 +277,11 @@ def decode_pcm(
                 proc.wait()
 
         # ffmpeg 가 오류로 끝났으면(취소가 아닌 경우) 실패로 처리.
-        # (with 블록 안이라 아래에서 stderr 를 읽어도 파이프가 아직 열려 있다.)
         if proc.returncode not in (0, None):
-            stderr = b""
-            if proc.stderr is not None:
-                stderr = proc.stderr.read()
+            errors.seek(0)
             raise DecodeError(
                 f"ffmpeg decoding failed: "
-                f"{stderr.decode('utf-8', 'replace').strip()}"
+                f"{errors.read().decode('utf-8', 'replace').strip()}"
             )
 
     if on_progress is not None:
@@ -361,12 +359,11 @@ def decode_pcm_streaming(
             right = frames[:, 1].astype(np.float64) * _PCM_SCALE
             on_chunk(left, right)
 
-    proc = _spawn_ffmpeg(path, out_channels)
     pending = b""          # 프레임 경계에 안 맞는 잔여 바이트 이월
     accum = bytearray()    # on_chunk 로 넘길 청크 누적
     read_bytes = 0
 
-    with proc:
+    with tempfile.TemporaryFile() as errors, _spawn_ffmpeg(path, out_channels, errors) as proc:
         try:
             assert proc.stdout is not None
             while True:
@@ -401,12 +398,10 @@ def decode_pcm_streaming(
                 proc.wait()
 
         if proc.returncode not in (0, None):
-            stderr = b""
-            if proc.stderr is not None:
-                stderr = proc.stderr.read()
+            errors.seek(0)
             raise DecodeError(
                 f"ffmpeg decoding failed: "
-                f"{stderr.decode('utf-8', 'replace').strip()}"
+                f"{errors.read().decode('utf-8', 'replace').strip()}"
             )
 
     # 남은 누적분 방출(마지막 청크). pending(프레임 미달 바이트)은 버린다

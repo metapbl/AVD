@@ -20,7 +20,7 @@
 # Changes relative to the original id3tag.c: translated from C to
 # Python; restructured into dataclasses (Id3Frame/Id3Tag) and module
 # functions; frame lists replace linked lists; error codes exposed as
-# module constants; atomic rewrite via tempfile + os.replace; snake_case
+# module constants; atomic rewrite via writer.replace_contents; snake_case
 # naming; integration with gaindb.tag helpers.
 """ID3v2 (RVA2 + TXXX) 태그 읽기/쓰기 — mp3gain 의 id3tag.c 를 Python 으로
 개작(파생)한 모듈. mp3gain 과 동일한 결과·포맷을 산출한다.
@@ -33,7 +33,7 @@
     ID3v2.2/2.3/2.4 를 모두 내부적으로 2.4 로 통일해 파싱하고,
     RVA2 / TXXX(ReplayGain) / TXXX(MP3GAIN_*) 에서 게인 정보를 추출한다.
   - 쓰기: 항상 파일 앞 단일 ID3v2.4, 전체 unsync, ext header 없음, 2KB 패딩,
-    footer 없음, 임시파일(.TMP) 재기록 후 rename(os.replace).
+    footer 없음, 새 내용으로 파일 교체(writer.replace_contents).
 
 게인 정보 구조체·문자열/포맷 헬퍼는 gaindb.tag 의 것을 재사용한다(snake_case).
 """
@@ -45,6 +45,7 @@ from dataclasses import dataclass, field
 from typing import Optional, List
 
 from gaindb.tag import MP3GainTagInfo, _atof, _fmt_gain, _fmt_peak
+from gaindb.writer import replace_contents
 
 
 # ---- 오류 코드 (음수) -----------------------------------------------------
@@ -815,24 +816,6 @@ def _restore_timestamp(filename: str, saved) -> None:
         os.utime(filename, (saved.st_atime, saved.st_mtime))
 
 
-def _copy_data(inf, outf, offset: int, count: int) -> None:
-    """inf 의 offset 부터 count 바이트를 outf 로 복사. count<0 이면 끝까지.
-
-    64KB 청크로 복사한다. 에러는 예외로 전파.
-    """
-    bufsize = 65536
-    inf.seek(offset, 0)
-    remaining = count
-    while remaining != 0:
-        k = bufsize if (remaining < 0 or remaining > bufsize) else remaining
-        chunk = inf.read(k)
-        if not chunk:
-            break
-        outf.write(chunk)
-        if remaining > 0:
-            remaining -= len(chunk)
-
-
 def write_mp3gain_id3_tag(
     filename: str,
     info: MP3GainTagInfo,
@@ -842,8 +825,8 @@ def write_mp3gain_id3_tag(
 
     항상 파일 앞 단일 ID3v2.4 태그를 쓰거나 갱신한다. 기존 RG 프레임은 제거하고
     새 프레임을 고정 순서로 append. 변경할 게 없으면(need_update 거짓) 파일을
-    건드리지 않고 0 반환. 변경 시 임시파일(.TMP)에 새 태그 + 원본 잔여를 쓰고
-    os.replace 로 교체.
+    건드리지 않고 0 반환. 변경 시 새 태그 + 원본 잔여로 파일을 교체한다
+    (writer.replace_contents).
 
     반환: 1=기록함, 0=변경 불필요, 음수=에러.
     """
@@ -950,23 +933,15 @@ def write_mp3gain_id3_tag(
             # 빈 ID3v2 태그를 쓰지 않고 원본에서 기존 태그만 들어낸다.
             new_tag = b""
 
-        # 임시파일에 새 태그 + 원본 잔여 기록.
-        tmpname = filename + ".TMP"
-        with open(tmpname, "wb") as outf:
-            if new_tag:
-                outf.write(new_tag)
-            if tag.version == 0:
-                # 원본에 ID3v2 없음 → 전체 복사(ID3v1 꼬리 포함 보존).
-                _copy_data(f, outf, 0, -1)
-            else:
-                # 원본 앞 ID3v2 만 들어내고 나머지 복사.
-                _copy_data(f, outf, 0, tag.offset)
-                _copy_data(f, outf, tag.offset + tag.length, -1)
+        # 새 태그 + 원본 잔여. 원본에 ID3v2 가 있으면(version != 0) 그것만 들어낸다.
+        f.seek(0)
+        data = f.read()
+        if tag.version != 0:
+            data = data[:tag.offset] + data[tag.offset + tag.length:]
     finally:
         f.close()
 
-    # 원자적 교체(Windows 포함: os.replace 가 기존 파일 덮어씀).
-    os.replace(tmpname, filename)
+    replace_contents(filename, new_tag + data)
 
     if save_timestamp:
         _restore_timestamp(filename, saved_stat)

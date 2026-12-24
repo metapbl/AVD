@@ -208,6 +208,7 @@ def shift_after_apply(result: dict, applied_steps: int) -> dict:
     진폭(peak·curr_max_amp)은 아는 행이면 상태와 관계없이 옮긴다(원본 AlterDb, D109).
     """
     updated = dict(result)
+    updated["min_gain"] = updated["max_gain"] = None  # 옛 값. 다음 적용 때 파일에서 다시 읽는다
 
     factor = 2.0 ** (applied_steps / 4.0)
     peak = result.get("peak")
@@ -501,7 +502,7 @@ def apply_file_album_gain(
 
     앨범 게인 곡별 적용: 그룹 공통 스텝(db_to_steps(album_db + mod))을 적용하며
     track 값(씨앗)과 album 값(그룹 집계)을 둘 다 채운다. 실제 적용 본체는
-    apply_gain._apply_one_album_file 을 호출해 CLI album 경로와 태그 결과가
+    apply_gain._apply_one_album_file 을 호출하며 CLI album 경로와 태그 결과가
     정확히 일치한다. track_seed 로 재디코딩을 생략한다(이중 디코딩 제거).
     """
     db_gain_mod = target_db - DEFAULT_TARGET_DB

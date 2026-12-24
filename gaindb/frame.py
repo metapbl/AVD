@@ -214,6 +214,52 @@ def _looks_like_info_frame(data: bytes, frame: FrameInfo) -> bool:
     return tag in (b"Xing", b"Info")
 
 
+def _same_format(a: FrameInfo, b: FrameInfo) -> bool:
+    return (a.mpegver, a.samplerate_hz) == (b.mpegver, b.samplerate_hz)
+
+
+def _find_first_frame(data: bytes) -> FrameInfo | None:
+    """첫 프레임. 바로 뒤에 같은 형식의 헤더가 이어지는 것만 받는다(mp3gain 과 다름, D148).
+
+    그런 것이 없으면(프레임이 하나뿐인 파일) 처음 나온 온전한 헤더를 쓴다.
+    """
+    fallback = None
+    for pos in range(_skip_id3v2(data), len(data) - 3):
+        if not _is_valid_header(data, pos):
+            continue
+        frame = _parse_header(data, pos)
+        end = pos + frame.frame_len
+        if _is_valid_header(data, end) and _same_format(frame, _parse_header(data, end)):
+            return frame
+        if fallback is None and end <= len(data):
+            fallback = frame
+    return fallback
+
+
+def _iter_frames(data):
+    """data 의 오디오 프레임을 차례로 낸다(gains 는 비어 있음, Xing/Info 정보 프레임 제외).
+
+    첫 프레임과 MPEG 버전이나 샘플레이트가 다른 헤더는 mp3gain 처럼 가짜로 보고 건너뛴다.
+    """
+    first = _find_first_frame(data)
+    if first is None:
+        return
+    pos = first.offset
+    while pos + 4 <= len(data):
+        if not _is_valid_header(data, pos):
+            pos += 1
+            continue
+        frame = _parse_header(data, pos)
+        if not _same_format(frame, first):
+            pos += 1
+            continue
+        if pos + frame.frame_len > len(data):
+            break
+        if pos != first.offset or not _looks_like_info_frame(data, frame):
+            yield frame
+        pos += frame.frame_len
+
+
 def parse_file(path: str):
     """
     MP3 파일을 순회하며 FrameInfo 리스트를 생성하는 제너레이터.
@@ -222,32 +268,6 @@ def parse_file(path: str):
     with open(path, "rb") as f:
         data = f.read()
 
-    pos = _skip_id3v2(data)
-
-    # 첫 유효 프레임 탐색
-    while pos + 4 <= len(data) and not _is_valid_header(data, pos):
-        pos += 1
-
-    first = True
-    while pos + 4 <= len(data) and _is_valid_header(data, pos):
-        frame = _parse_header(data, pos)
-        if frame.frame_len <= 0 or pos + frame.frame_len > len(data):
-            break
-
-        # 첫 프레임이 Xing/Info 정보 프레임이면 게인 읽지 말고 건너뜀
-        if first and _looks_like_info_frame(data, frame):
-            first = False
-            pos += frame.frame_len
-            continue
-        first = False
-
+    for frame in _iter_frames(data):
         frame.gains = _read_global_gains(data, frame)
         yield frame
-
-        pos += frame.frame_len
-        # 다음 위치가 유효 헤더가 아니면 재동기화 시도
-        if not (pos + 4 <= len(data) and _is_valid_header(data, pos)):
-            scan = pos
-            while scan + 4 <= len(data) and not _is_valid_header(data, scan):
-                scan += 1
-            pos = scan
