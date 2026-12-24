@@ -25,6 +25,7 @@
 
 ## 2026-12-24
 
+- **`docs`**: F19 macOS 빌드 명령 인수 — Intel macOS 26 VM 실기 4항목(설치·빌드, 다시 실행 설정 유지, 실행 중 거부, Finder 에서 연 앱으로 MP4 병합) 통과, 계획 완료.
 - **`fix(macos)`**: 빌드 스크립트가 앱과 같은 폴더에서만 도구를 찾는다 — nvm·MacPorts 등의 node·ffmpeg 를 '있음'으로 보고 건너뛰면 Finder 에서 연 앱이 못 찾았다. 서명 확인을 파이프 대신 변수로 (F19 스펙 리뷰).
 - **`docs(readme)`**: macOS 앱을 내 Mac 에서 빌드하는 명령 하나(`tools/build_macos.sh`)를 안내 — 명령 앞에 macOS 14 이상·암호·Command Line Tools·Apple Silicon 은 Homebrew, 뒤에 설치 내용·업데이트·서명 안 됨. Intel Mac 은 Homebrew 대신 evermeet.cx·nodejs.org, 확인 환경(VM·GitHub Actions 러너) 표기 (6개 언어, F19).
 - **`ci(macos)`**: GitHub Actions macOS 15 러너(Apple Silicon·Intel)에서 미리 깔린 도구를 숨기고 `tools/build_macos.sh` 를 두 번 돌려 앱 실행·설정 유지를 확인한다 (손으로 시작, F19).

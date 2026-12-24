@@ -1,5 +1,5 @@
 # 마흔 번째 계획 — macOS 붙여넣기 한 번 빌드 명령
-Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋 `2da2be8`
+Status: done | 시작: 2026-12-24 | 끝: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋 `2da2be8`
 
 목표: README 의 명령 하나를 깨끗한 macOS 14 이상에 붙여넣으면 없는 도구를 서명·해시를 확인해 설치하고, AVD 를 빌드해 `/Applications/AVD.app` 에 넣고 연다. 다시 붙여넣으면 업데이트되고 설정은 남는다. Windows exe 의 동작은 바뀌지 않는다.
 
@@ -49,13 +49,19 @@ Status: active | 시작: 2026-12-24 | 근거: PRD F19 (D106~D113), 시작 커밋
 - [x] 6. README 6개 — §8 순서: 명령 앞(macOS 14 이상, 비밀번호·Command Line Tools 창, Apple Silicon 은 ffmpeg 가 없으면 Homebrew 먼저), 명령 블록, 명령 뒤(무엇을 어디에 설치, 업데이트는 다시 붙여넣기, 서명 안 됨·빌드한 컴퓨터용), 그 아래 소스 실행. Intel ffmpeg 링크 martin-riedl → evermeet.cx (D113). Project status 에 Intel macOS 26 VM·CI macOS 15 두 CPU 를 그렇게 밝혀 적고 macOS 14 는 시험 안 함 (after: 5)
   - 확인: Metarche readme.md §6 검사 — 문장 속 명령 0건, `##` 개수 같음, 상대 링크 존재, 시험한 OS·CPU 만 적힘
   - 결과: 2026-12-24 통과 — 6개 파일 문장 속 명령 0건(`curl -fsSL` 포함), `##` 14·`###` 3·코드 블록 경계 22줄로 같음, 상대 링크 모두 있음(`tools/build_macos.sh` 포함), martin-riedl 0건. Project status 의 'Intel macOS 26 VM 에서 빌드 명령 확인' 은 작업 7 실기 통과가 전제 — 실패하면 고친다. push 는 v1.10.0 게시와 함께
-- [ ] 7. 인수 — F19 인수 기준 전부 (after: 1~6)
+- [x] 7. 인수 — F19 인수 기준 전부 (after: 1~6)
   - 확인: 전체 pytest 통과 / `venv\Scripts\ruff.exe check .` 통과 / 작업 5 CI 두 러너 통과
   - 실기 (깨끗한 Intel macOS 26 VM, 도구 없음, 이 계획의 브랜치를 받은 폴더에서 스크립트 실행):
     - 붙여넣기 → Python·Node.js·ffmpeg 설치, `/Applications/AVD.app` 이 열림
     - 설정을 바꾸고 다시 실행 → 앱이 새로 빌드되고 설정 유지
     - AVD 를 켠 채 실행 → 끄라는 안내 뒤 멈춤
     - Finder 에서 연 앱으로 YouTube 영상 MP4 받기 → 병합까지 끝남
+  - 실기 결과 (2026-12-24, Intel macOS 26 VMware VM, main `85bdb55` 소스 폴더에서 `bash tools/build_macos.sh`): 4항목 통과
+    - 설치·빌드 → `Done: /Applications/AVD.app`, 앱 열림. Python·Node.js 는 공식 `.pkg` 로 설치. ffmpeg·ffprobe 는 같은 VM 에서 먼저 돈 GainDB 스크립트가 `/usr/local/bin` 에 깔아 두어 건너뜀 — evermeet.cx 받기·SHA-256 경로는 CI Intel 러너에서만 확인
+    - 설정 바꾸고 다시 실행 → 다시 빌드한 앱에서 값 그대로 (도구 설치는 건너뛰고 라이브러리는 임시 venv 에 새로 설치 — 설계대로)
+    - AVD 켠 채 실행 → `Error: Quit AVD first, then run this again.` 뒤 멈춤
+    - Finder 에서 연 앱으로 YouTube MP4 → 병합 완료, ffprobe 로 `h264` 영상·`aac` 오디오·`mjpeg` 표지 확인, QuickTime 재생. 소리가 안 들린 것은 VM 에 소리 출력 장치가 없어서(파일에 AAC 있음)
+    - 확인: 전체 pytest 474 passed, ruff 통과, CI 두 러너 통과(run 51460652981)
   - 코드로만 확인하고 그렇게 기록: macOS 13 거부(13 VM 이 있으면 실기), 서명·SHA-256 불일치 시 멈춤
   - 스펙 리뷰: 대화 맥락 없는 서브에이전트에 이 파일·PRD F19·`git diff 2da2be8..` 를 주고 빠진 것·요청 없이 더한 것·잘못 구현한 것을 받는다
   - 스펙 리뷰 결과 (2026-12-24, 처리):
