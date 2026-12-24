@@ -203,7 +203,7 @@ Status: approved (2026-12-24) | 단계: 8 구현 | 갱신: 2026-12-24
 | 다운로드 엔진 | yt-dlp (릴리스마다 최신판 핀 + 자동 업데이트) | 저버전 핀 유지 (pip-audit 보고·첫 실행 업데이트·`pip install -r` 이 venv 를 내리는 함정) | D002, D104 |
 | 미디어 처리 | ffmpeg/ffprobe (PATH) | - | D003 |
 | 오케스트레이션 | DownloadManager | MainWindow 허브 | D005 |
-| 음량 정규화 | 벤더링 GaindB 1.6.1 (SciPy 없음) | 1.2.0 유지 | D009, D093, D097 |
+| 음량 정규화 | 벤더링 GaindB 1.7.3 (SciPy 없음) | 1.2.0 유지 | D009, D093, D097, D114 |
 | 화면 테마 | Arche Light/Dark 2.1.3 (OS 팔레트·고대비) | Graphite/Paper 1.4.3 | D065, D094 |
 | 배포 | PyInstaller onedir | onefile | D011 |
 | 본체 라이선스 | MIT (`gaindb/` 는 LGPL) | Apache-2.0 (단순함 우선) | D017 |
@@ -278,3 +278,4 @@ Status: approved (2026-12-24) | 단계: 8 구현 | 갱신: 2026-12-24
 | 2026-12-24 | F19·§5 도구 설치를 Homebrew → 공식 설치 파일 + 서명·SHA-256 확인(Intel 은 Homebrew 완성 파일 없음), CI macOS 15 두 CPU 시험 추가 — CastPlayer 시험 결과 반영 | D111~D113, Q117~Q119 |
 | 2026-12-24 | §4·F6 테마 버전 2.0.3 → 2.1.2 (화면 변화 없는 수정판: 아이콘 임시 폴더 정리, `30f63d0`) | D094 |
 | 2026-12-24 | §4·F6 테마 버전 2.1.2 → 2.1.3 (macOS 흐린 글자 색 수정판, Windows 화면 변화 없음, `747c0ef`) | D094 |
+| 2026-12-24 | §4 GaindB 1.6.1 → 1.7.3 (손상 MP3 분석 멈춤·저장 중 끊김 수정판, AVD 쪽 API 변화 없음, `9b32789`) | D114 |
