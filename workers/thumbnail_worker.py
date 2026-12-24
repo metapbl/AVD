@@ -74,14 +74,15 @@ class ThumbnailWorker(QThread):
                 self.failed.emit(self.item_id, "cancelled")
                 return
             try:
-                res = requests.get(url, timeout=self.TIMEOUT_SEC, headers=headers)
-                res.raise_for_status()
+                # 크기 한도는 받으면서 지킨다 — 다 받은 뒤 재면 큰 응답이 통째로 메모리에 올라온다
+                with requests.get(url, timeout=self.TIMEOUT_SEC, headers=headers, stream=True) as res:
+                    res.raise_for_status()
+                    data = res.raw.read(self.MAX_BYTES + 1, decode_content=True)
 
                 if self._cancel:
                     self.failed.emit(self.item_id, "cancelled")
                     return
 
-                data = res.content
                 if not data:
                     last_reason = "empty response"
                     continue

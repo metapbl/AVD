@@ -25,6 +25,7 @@
 
 ## 2026-12-24
 
+- **`perf(thumbnail)`**: 미리보기 썸네일 크기 한도(8MB)를 다 받은 뒤가 아니라 받는 중에 지킨다.
 - **`docs`**: v1.10.0 게시 — GitHub Release Latest, README macOS 명령을 그대로 실행해 Intel macOS 26 VM 에서 v1.10.0 앱 빌드 확인.
 - **`chore(release)`**: v1.10.0 — macOS 앱을 내 Mac 에서 빌드하는 명령 한 줄(F19, macOS 14 이상), README 명령 블록 정리. 번들 yt-dlp 2026.12.12 (PyPI 최신 그대로).
 - **`docs`**: F19 macOS 빌드 명령 인수 — Intel macOS 26 VM 실기 4항목(설치·빌드, 다시 실행 설정 유지, 실행 중 거부, Finder 에서 연 앱으로 MP4 병합) 통과, 계획 완료.
