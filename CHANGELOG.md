@@ -25,6 +25,7 @@
 
 ## 2026-12-24
 
+- **`chore(release)`**: v1.10.2 — Arche Light/Dark 2.1.3: 앱을 끈 뒤 아이콘 임시 폴더가 남던 것, macOS 에서 흐린 글자가 검게 보이던 것 수정. 번들 yt-dlp 2026.12.12 (PyPI 최신 그대로).
 - **`fix(theme)`**: Arche Light/Dark 2.1.3 — macOS 에서 꺼진 글자·흐린 글자가 회색이 아니라 검게 보이던 것 수정(반투명 시스템 색을 창 바탕에 섞음). Windows 색은 그대로.
 - **`fix(theme)`**: Arche Light/Dark 2.1.2 — 앱을 끈 뒤 아이콘 임시 폴더가 남던 것, 켜 둔 동안 그 폴더가 지워지면 테마가 반만 바뀌던 것 수정. 색과 화면은 그대로.
 - **`chore`**: metarche upgrade — 훅이 입력을 UTF-8 로 읽고 워크트리에서도 검사, `git -C . push` 처럼 옵션이 앞에 와도 커밋·push 전에 묻는다.
