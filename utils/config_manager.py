@@ -2,6 +2,7 @@
 # 앱 설정을 JSON 파일로 저장하고 불러오는 파일
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -59,11 +60,13 @@ class ConfigManager:
             self.save()  # 최초 실행 시 파일 생성
 
     def save(self):
-        """현재 설정을 파일에 저장"""
+        """현재 설정을 파일에 저장. 임시 파일에 다 쓴 뒤 바꿔 끼워, 쓰다 죽어도 이전 파일이 남는다"""
         try:
             CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
-            with open(CONFIG_PATH, "w", encoding="utf-8") as f:
+            tmp = CONFIG_PATH.with_name(CONFIG_PATH.name + ".tmp")
+            with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(self._config, f, ensure_ascii=False, indent=4)
+            os.replace(tmp, CONFIG_PATH)
         except Exception as e:
             print(f"[ConfigManager] 설정 저장 실패: {e}")
 
@@ -75,7 +78,3 @@ class ConfigManager:
         """설정값 쓰기 후 자동 저장"""
         self._config[key] = value
         self.save()
-
-    def get_all(self) -> dict:
-        """전체 설정값 반환"""
-        return self._config.copy()

@@ -44,6 +44,24 @@ def test_save_creates_missing_config_folder(monkeypatch, tmp_path):
     assert path.is_file()
 
 
+def test_failed_save_keeps_previous_config(monkeypatch, tmp_path):
+    # 쓰다 죽어도 이전 설정이 남아야 한다 — 반쯤 쓴 파일이면 다음 실행 때 모든 설정이 기본값이 된다
+    path = tmp_path / "config.json"
+    monkeypatch.setattr(config_manager, "CONFIG_PATH", path)
+    cfg = config_manager.ConfigManager()
+    cfg.set("save_path", "D:/videos")
+
+    def broken_dump(obj, f, **kw):
+        f.write("{")
+        raise OSError("disk full")
+
+    monkeypatch.setattr(config_manager.json, "dump", broken_dump)
+    cfg.set("save_path", "E:/other")
+    monkeypatch.undo()
+    monkeypatch.setattr(config_manager, "CONFIG_PATH", path)
+    assert config_manager.ConfigManager().get("save_path") == "D:/videos"
+
+
 # 업데이트 뒤 재시작 명령 (D041) — exe 는 argv[0] 이 exe 자신이라 빼고, 소스는 main.py 를 넘긴다
 def test_restart_command_source_run(monkeypatch):
     monkeypatch.setattr(sys, "executable", r"C:\venv\python.exe")
