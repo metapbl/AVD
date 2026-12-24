@@ -25,6 +25,8 @@
 
 ## 2026-12-24
 
+- **`fix(update)`**: yt-dlp 새 판 확인을 설치와 같은 PyPI 에서, 판 번호는 숫자로 비교 (GitHub 에만 먼저 올라온 판을 거듭 묻지 않음). 받는 중이면 업데이트를 묻지 않는다. 쓰지 않는 옛 pip 방식 `YtdlpUpdater.update` 삭제.
+- **`perf(thumbnail)`**: 미리보기 썸네일 크기 한도(8MB)를 다 받은 뒤가 아니라 받는 중에 지킨다.
 - **`perf(thumbnail)`**: 미리보기 썸네일 크기 한도(8MB)를 다 받은 뒤가 아니라 받는 중에 지킨다.
 - **`docs`**: v1.10.0 게시 — GitHub Release Latest, README macOS 명령을 그대로 실행해 Intel macOS 26 VM 에서 v1.10.0 앱 빌드 확인.
 - **`chore(release)`**: v1.10.0 — macOS 앱을 내 Mac 에서 빌드하는 명령 한 줄(F19, macOS 14 이상), README 명령 블록 정리. 번들 yt-dlp 2026.12.12 (PyPI 최신 그대로).

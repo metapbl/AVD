@@ -4,7 +4,6 @@
 import hashlib
 import io
 import shutil
-import subprocess
 import sys
 import tempfile
 import zipfile
@@ -17,10 +16,8 @@ from PySide6.QtCore import QCoreApplication
 # 앱 현재 버전 (배포 시 이 값을 변경)
 APP_VERSION = "1.10.0"
 
-# yt-dlp GitHub API 주소
-YTDLP_API_URL = "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest"
-
-# yt-dlp PyPI 정보 주소 (exe 배포본의 wheel 교체용)
+# yt-dlp PyPI 정보 주소. 새 판 확인과 설치(pip·exe 의 wheel 교체)가 같은 출처를 봐야
+# GitHub 에만 먼저 올라온 판을 거듭 묻지 않는다
 PYPI_YTDLP_URL = "https://pypi.org/pypi/yt-dlp/json"
 
 
@@ -71,6 +68,11 @@ def install_ytdlp_wheel(dest_dir: Path, on_line=print) -> bool:
         return False
 
 
+def _version_key(version: str) -> tuple[int, ...]:
+    """"2026.01.05" 와 PyPI 표기 "2026.1.5" 를 같게 본다 (PyPI 는 앞자리 0 을 뗀다)"""
+    return tuple(int(part) for part in version.split(".") if part.isdigit())
+
+
 class YtdlpUpdater:
     """yt-dlp 버전 체크 및 업데이트 클래스"""
 
@@ -80,13 +82,13 @@ class YtdlpUpdater:
 
     def get_latest_version(self) -> str | None:
         """
-        GitHub에서 yt-dlp 최신 버전 태그 가져오기
+        PyPI 에서 yt-dlp 최신 버전 가져오기
         네트워크 오류 시 None 반환
         """
         try:
-            res = requests.get(YTDLP_API_URL, timeout=5)
+            res = requests.get(PYPI_YTDLP_URL, timeout=5)
             res.raise_for_status()
-            return res.json().get("tag_name")
+            return res.json()["info"]["version"]
         except Exception as e:
             print(f"[YtdlpUpdater] 버전 확인 실패: {e}")
             return None
@@ -102,19 +104,4 @@ class YtdlpUpdater:
         if latest is None:
             return False, current, current
 
-        return current != latest, current, latest
-
-    def update(self) -> bool:
-        """
-        yt-dlp를 최신 버전으로 업그레이드
-        성공 시 True, 실패 시 False 반환
-        """
-        try:
-            subprocess.check_call([
-                sys.executable, "-m", "pip",
-                "install", "--upgrade", "yt-dlp"
-            ])
-            return True
-        except Exception as e:
-            print(f"[YtdlpUpdater] 업데이트 실패: {e}")
-            return False
+        return _version_key(latest) > _version_key(current), current, latest

@@ -1316,7 +1316,8 @@ class MainWindow(QMainWindow):
 
     def _on_update_checked(self, needed: bool, current: str, latest: str):
         """버전 확인 결과 — 새 버전이 있으면 업데이트할지 묻는다."""
-        if not needed:
+        # 받는 중에 폴더를 바꾸면 도는 앱이 옛 판·새 판 모듈을 섞어 쓴다 — 다음 실행 때 묻는다
+        if not needed or self.download_manager.unfinished_count():
             return
         reply = QMessageBox.question(
             self,

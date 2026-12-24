@@ -116,9 +116,14 @@ def test_update_prompt_only_when_needed(monkeypatch):
         QMessageBox, "question",
         lambda *a: asked.append(a) or QMessageBox.StandardButton.No,
     )
-    MainWindow._on_update_checked(SimpleNamespace(), False, "1", "1")
+    idle = SimpleNamespace(download_manager=SimpleNamespace(unfinished_count=lambda: 0))
+    MainWindow._on_update_checked(idle, False, "1", "1")
     assert not asked
-    MainWindow._on_update_checked(SimpleNamespace(), True, "1", "2")
+    MainWindow._on_update_checked(idle, True, "1", "2")
+    assert len(asked) == 1
+    # 받는 중이면 묻지 않는다 — 도는 앱이 옛 판·새 판 모듈을 섞어 쓰게 된다
+    busy = SimpleNamespace(download_manager=SimpleNamespace(unfinished_count=lambda: 1))
+    MainWindow._on_update_checked(busy, True, "1", "2")
     assert len(asked) == 1
 
 

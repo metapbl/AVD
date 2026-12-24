@@ -88,3 +88,15 @@ def test_swap_failure_restores_old(monkeypatch, dest):
     assert updater.install_ytdlp_wheel(dest, on_line=lambda _: None) is False
     assert "OLD" in version_of(dest)
     assert not (dest / "yt_dlp.old").exists()
+
+
+@pytest.mark.parametrize("current, latest, needed", [
+    ("2026.01.05", "2026.1.5", False),   # PyPI 는 앞자리 0 을 뗀다 — 같은 판
+    ("2026.12.12", "2027.1.2", True),
+    ("2026.12.12.123456", "2026.12.12", False),  # 나이틀리가 더 새것이면 내려받지 않는다
+])
+def test_update_needed_compares_numbers(monkeypatch, current, latest, needed):
+    monkeypatch.setattr(updater.YtdlpUpdater, "get_current_version", lambda self: current)
+    monkeypatch.setattr(updater.requests, "get",
+                        lambda url, timeout: FakeResponse({"info": {"version": latest}}))
+    assert updater.YtdlpUpdater().is_update_available() == (needed, current, latest)
