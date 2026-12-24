@@ -253,3 +253,23 @@ def test_gain_runs_before_move(fake, tmp_path, monkeypatch):
     w.run()
     assert Path(seen[0]).parent.name.startswith(".avd_")
     assert got["done"] == [str(tmp_path / "T.mp3")]
+
+
+def test_cancel_during_gain_saves_nothing(fake, tmp_path, monkeypatch):
+    # 음량 조정 중 항목을 지우면 받은 파일을 저장 폴더에 남기지 않는다
+    import gaindb.api
+
+    def analyze(path, target_db):
+        w._downloader._cancelled = True
+        return {"status": "ok", "clip_state": "none"}
+
+    monkeypatch.setattr(gaindb.api, "analyze_file", analyze)
+    monkeypatch.setattr(dw, "apply_file_track_gain", lambda path, target_db, seed: {"steps": 0})
+    fake.actions = [None]
+    w = DownloadWorker("u", "bestaudio/best", "mp3", str(tmp_path), gain_enabled=True)
+    got = _signals(w)
+    w.run()
+    assert got["cancelled"]
+    assert got["done"] == []
+    assert not (tmp_path / "T.mp3").exists()
+    _no_temp_left(tmp_path)

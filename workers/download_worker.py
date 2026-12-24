@@ -14,9 +14,9 @@ from PySide6.QtCore import QT_TRANSLATE_NOOP, QCoreApplication, QThread, Signal
 from core.downloader import Downloader
 from gaindb.api import DB_PER_STEP, apply_file_track_gain
 from utils.file_utils import (
+    child_pids_using,
     ensure_dir,
     move_unique,
-    snapshot_child_pids,
     strip_ansi,
     terminate_pids,
 )
@@ -387,9 +387,6 @@ class DownloadWorker(QThread):
         # 않기 위한 가드. (vcodec, acodec, ext, abr, tbr) 튜플.
         self._last_codec_info: tuple[str, str, str, float, float] | None = None
 
-        # 자식 PID 차분용 스냅샷
-        self._pre_pids: set[int] = set()
-
     def run(self):
         """
         스레드 실행 진입점.
@@ -412,8 +409,6 @@ class DownloadWorker(QThread):
             from yt_dlp.utils import DownloadCancelled
         except ImportError:
             DownloadCancelled = None
-
-        self._pre_pids = snapshot_child_pids()
 
         cancelled = False
         errored   = False
@@ -458,8 +453,6 @@ class DownloadWorker(QThread):
                     and not self._is_cancelled()
                 ):
                     # 직전 시도의 잔여물 정리 (새 세션이 깨끗이 시작하도록).
-                    new_pids = snapshot_child_pids() - self._pre_pids
-                    terminate_pids(new_pids)
                     self._remove_temp_dir()
 
                     attempt += 1
@@ -479,8 +472,6 @@ class DownloadWorker(QThread):
                 break
 
         if cancelled or errored:
-            new_pids = snapshot_child_pids() - self._pre_pids
-            terminate_pids(new_pids)
             self._remove_temp_dir()
 
         if cancelled:
@@ -490,7 +481,12 @@ class DownloadWorker(QThread):
         else:
             # 다운로드 성공 — mp3 이고 음량 정규화가 켜졌으면 게인 적용.
             self._apply_gain_normalization()
-            self._move_to_save_dir()
+            if self._is_cancelled():
+                # 받은 뒤(음량 조정 중) 취소·제거됐으면 저장 폴더에 남기지 않는다
+                self._remove_temp_dir()
+                self.cancelled.emit()
+            else:
+                self._move_to_save_dir()
 
     def _move_to_save_dir(self):
         """
@@ -911,8 +907,9 @@ class DownloadWorker(QThread):
     # ── 임시 폴더 정리 ────────────────────────────────────────
 
     def _remove_temp_dir(self):
-        """이 항목의 임시 폴더를 지운다. 자식 프로세스를 끝낸 뒤 불러야 한다 (파일 잠금)."""
+        """이 항목의 자식 프로세스를 끝내고 임시 폴더를 지운다 (파일 잠금)."""
         if self._temp_dir:
+            terminate_pids(child_pids_using(Path(self._temp_dir).name))
             # yt-dlp 조각 다운로더는 취소 때 .part 를 닫지 않고 참조 순환에 남긴다.
             # 먼저 수거해야 Windows 에서 지울 수 있다 (R§4 T25)
             gc.collect()

@@ -46,24 +46,6 @@ def normalize_info_dict(info):
     return info
 
 
-def sanitize_filename(name: str) -> str:
-    """
-    파일명으로 사용할 수 없는 특수문자를 제거하거나 치환
-    Windows 기준으로 처리 (가장 엄격한 기준)
-    """
-    # 유니코드 정규화 (NFD → NFC). 한글 자모 분리 방지.
-    name = normalize_unicode(name)
-    # 윈도우 금지 문자 제거: \ / : * ? " < > |
-    name = re.sub(r'[\\/:*?"<>|]', "_", name)
-    # 앞뒤 공백 및 점 제거
-    name = name.strip(". ")
-    # 빈 문자열 방지
-    if not name:
-        name = "download"
-    # 최대 파일명 길이 제한 (255자)
-    return name[:200]
-
-
 def ensure_dir(path: str) -> str:
     """
     경로가 존재하지 않으면 폴더를 생성
@@ -201,26 +183,23 @@ def open_file(path: str):
         QDesktopServices.openUrl(QUrl.fromLocalFile(path))
 
 
-# ── 자식 프로세스 추적 헬퍼 ─────────────────────────────────
-# yt-dlp 는 다운로드/후처리 과정에서 ffmpeg.exe 와 node.exe(EJS 챌린지) 를
-# 자식 프로세스로 띄운다. 사용자가 취소를 누른 직후에도 이 자식들이 살아
-# 있으면 Windows 의 파일 잠금 때문에 .part / .ytdl 잔여물 삭제가 실패한다.
+# ── 자식 프로세스 정리 헬퍼 ─────────────────────────────────
+# yt-dlp 는 다운로드/후처리 과정에서 ffmpeg 를 자식 프로세스로 띄운다.
+# 사용자가 취소를 누른 직후에도 이 자식이 살아 있으면 Windows 의 파일
+# 잠금 때문에 임시 폴더 삭제가 실패한다.
 #
-# 동시 다운로드 환경에서 "내 워커가 띄운 자식만" 안전하게 잡으려면 ──
-# 다른 워커의 자식까지 죽이면 그쪽 다운로드가 망가지므로 ── 워커가
-# 시작 직전에 자기 부모(=앱) 프로세스의 자식 PID 를 스냅샷하고, 취소
-# 시점에 다시 스냅샷해서 "내가 도는 동안 새로 늘어난 PID" 만 종료한다.
+# 동시 다운로드 중 다른 워커의 자식까지 죽이면 그쪽 다운로드가 망가지므로,
+# 명령줄에 이 항목의 임시 폴더 이름(.avd_무작위)이 들어간 프로세스만 고른다.
+# 이 항목의 ffmpeg 는 모두 그 폴더의 파일을 다룬다.
 
 _psutil_logger = logging.getLogger(__name__)
 
 
-def snapshot_child_pids() -> set[int]:
+def child_pids_using(marker: str) -> set[int]:
     """
-    현재 우리 파이썬 프로세스의 모든 자손 PID 집합을 반환.
+    명령줄 인자에 marker 가 들어간, 우리 파이썬 프로세스의 자손 PID 집합.
 
-    psutil 이 설치되어 있지 않거나 (선택 의존성) 권한 문제로 조회가
-    실패하면 빈 집합을 반환한다. 호출자는 빈 집합을 "추적 불가" 의
-    의미로 받아들여 자식 종료 로직 자체를 우회한다.
+    psutil 이 없거나 (선택 의존성) 조회가 실패하면 빈 집합을 반환한다.
     """
     try:
         import psutil
@@ -231,11 +210,18 @@ def snapshot_child_pids() -> set[int]:
         return set()
 
     try:
-        me = psutil.Process(os.getpid())
-        return {child.pid for child in me.children(recursive=True)}
+        children = psutil.Process(os.getpid()).children(recursive=True)
     except psutil.Error:
-        # NoSuchProcess / AccessDenied — 무시하고 빈 집합
         return set()
+    pids = set()
+    for child in children:
+        try:
+            if any(marker in arg for arg in child.cmdline()):
+                pids.add(child.pid)
+        except psutil.Error:
+            # NoSuchProcess / AccessDenied — 이미 끝났거나 볼 수 없음
+            continue
+    return pids
 
 
 def terminate_pids(pids: set[int], grace_seconds: float = 5.0) -> None:
