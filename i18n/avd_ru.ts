@@ -44,6 +44,20 @@
         <source>확인</source>
         <translation>ОК</translation>
     </message>
+    <message>
+        <source>입력 오류</source>
+        <translation>Ошибка ввода</translation>
+    </message>
+    <message>
+        <source>URL을 입력해 주세요.</source>
+        <translation>Введите URL.</translation>
+    </message>
+    <message>
+        <source>올바른 URL 형식이 아닙니다.
+http:// 또는 https:// 로 시작해야 합니다.</source>
+        <translation>Неверный формат URL.
+Адрес должен начинаться с http:// или https://.</translation>
+    </message>
 </context>
 <context>
     <name>ConfirmRemoveDialog</name>
@@ -537,6 +551,18 @@ AVD не копирует и не хранит cookie и не изменяет c
         <translation>Возможно, это временная проблема. Попробуйте ещё раз кнопкой «Повторить».</translation>
     </message>
     <message>
+        <source>파일을 찾을 수 없음</source>
+        <translation>Файл не найден</translation>
+    </message>
+    <message>
+        <source>파일이 옮겨졌거나 삭제되었을 수 있습니다.
+
+{0}</source>
+        <translation>Возможно, файл перемещён или удалён.
+
+{0}</translation>
+    </message>
+    <message>
         <source>준비</source>
         <translation>Готово к работе</translation>
     </message>
@@ -635,6 +661,18 @@ AVD не копирует и не хранит cookie и не изменяет c
     <message>
         <source>저장: {0}</source>
         <translation>Сохранять в: {0}</translation>
+    </message>
+    <message>
+        <source>파일 삭제 실패</source>
+        <translation>Не удалось удалить файлы</translation>
+    </message>
+    <message>
+        <source>다음 파일을 삭제하지 못했습니다. 다른 프로그램에서 열려 있을 수 있습니다.
+
+{0}</source>
+        <translation>Не удалось удалить эти файлы. Возможно, они открыты в другой программе.
+
+{0}</translation>
     </message>
     <message>
         <source>진행 중인 다운로드를 취소하고 목록에서 제거하시겠습니까?</source>

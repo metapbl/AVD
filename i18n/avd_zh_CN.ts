@@ -44,6 +44,20 @@
         <source>확인</source>
         <translation>确定</translation>
     </message>
+    <message>
+        <source>입력 오류</source>
+        <translation>输入错误</translation>
+    </message>
+    <message>
+        <source>URL을 입력해 주세요.</source>
+        <translation>请输入 URL。</translation>
+    </message>
+    <message>
+        <source>올바른 URL 형식이 아닙니다.
+http:// 또는 https:// 로 시작해야 합니다.</source>
+        <translation>URL 格式不正确。
+必须以 http:// 或 https:// 开头。</translation>
+    </message>
 </context>
 <context>
     <name>ConfirmRemoveDialog</name>
@@ -537,6 +551,18 @@ AVD 不会复制或保存 Cookie，也不会修改 cookies.txt。cookies.txt 的
         <translation>可能是临时问题。请用“重试”按钮再试一次。</translation>
     </message>
     <message>
+        <source>파일을 찾을 수 없음</source>
+        <translation>找不到文件</translation>
+    </message>
+    <message>
+        <source>파일이 옮겨졌거나 삭제되었을 수 있습니다.
+
+{0}</source>
+        <translation>文件可能已被移动或删除。
+
+{0}</translation>
+    </message>
+    <message>
         <source>준비</source>
         <translation>就绪</translation>
     </message>
@@ -635,6 +661,18 @@ AVD 不会复制或保存 Cookie，也不会修改 cookies.txt。cookies.txt 的
     <message>
         <source>저장: {0}</source>
         <translation>保存到：{0}</translation>
+    </message>
+    <message>
+        <source>파일 삭제 실패</source>
+        <translation>无法删除文件</translation>
+    </message>
+    <message>
+        <source>다음 파일을 삭제하지 못했습니다. 다른 프로그램에서 열려 있을 수 있습니다.
+
+{0}</source>
+        <translation>无法删除以下文件。它们可能正在被其他程序使用。
+
+{0}</translation>
     </message>
     <message>
         <source>진행 중인 다운로드를 취소하고 목록에서 제거하시겠습니까?</source>

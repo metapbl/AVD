@@ -44,6 +44,20 @@ Notices for bundled components are in the THIRD_PARTY_LICENSES file.</translatio
         <source>확인</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>입력 오류</source>
+        <translation>Input error</translation>
+    </message>
+    <message>
+        <source>URL을 입력해 주세요.</source>
+        <translation>Please enter a URL.</translation>
+    </message>
+    <message>
+        <source>올바른 URL 형식이 아닙니다.
+http:// 또는 https:// 로 시작해야 합니다.</source>
+        <translation>This is not a valid URL.
+It must start with http:// or https://.</translation>
+    </message>
 </context>
 <context>
     <name>ConfirmRemoveDialog</name>
@@ -537,6 +551,18 @@ What to do:
         <translation>This may be a temporary problem. Try again with the Retry button.</translation>
     </message>
     <message>
+        <source>파일을 찾을 수 없음</source>
+        <translation>File not found</translation>
+    </message>
+    <message>
+        <source>파일이 옮겨졌거나 삭제되었을 수 있습니다.
+
+{0}</source>
+        <translation>The file may have been moved or deleted.
+
+{0}</translation>
+    </message>
+    <message>
         <source>준비</source>
         <translation>Ready</translation>
     </message>
@@ -635,6 +661,18 @@ What to do:
     <message>
         <source>저장: {0}</source>
         <translation>Save to: {0}</translation>
+    </message>
+    <message>
+        <source>파일 삭제 실패</source>
+        <translation>Could not delete files</translation>
+    </message>
+    <message>
+        <source>다음 파일을 삭제하지 못했습니다. 다른 프로그램에서 열려 있을 수 있습니다.
+
+{0}</source>
+        <translation>These files could not be deleted. They may be open in another program.
+
+{0}</translation>
     </message>
     <message>
         <source>진행 중인 다운로드를 취소하고 목록에서 제거하시겠습니까?</source>

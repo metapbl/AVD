@@ -182,8 +182,8 @@ def _warn_if_missing(parent, path: str) -> bool:
         return False
     QMessageBox.warning(
         parent,
-        "파일을 찾을 수 없음",
-        f"파일이 옮겨졌거나 삭제되었을 수 있습니다.\n\n{path}",
+        translate("MainWindow", "파일을 찾을 수 없음"),
+        translate("MainWindow", "파일이 옮겨졌거나 삭제되었을 수 있습니다.\n\n{0}").format(path),
     )
     return True
 
@@ -1188,9 +1188,9 @@ class MainWindow(QMainWindow):
         if failed:
             QMessageBox.warning(
                 self,
-                "파일 삭제 실패",
-                "다음 파일을 삭제하지 못했습니다. 다른 프로그램에서 열려 있을 수 있습니다.\n\n"
-                + "\n".join(failed),
+                translate("MainWindow", "파일 삭제 실패"),
+                translate("MainWindow", "다음 파일을 삭제하지 못했습니다. 다른 프로그램에서 열려 있을 수 있습니다.\n\n{0}")
+                .format("\n".join(failed)),
             )
 
     def _on_open_folder(self, item_id: str):

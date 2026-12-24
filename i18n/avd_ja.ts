@@ -44,6 +44,20 @@
         <source>확인</source>
         <translation>OK</translation>
     </message>
+    <message>
+        <source>입력 오류</source>
+        <translation>入力エラー</translation>
+    </message>
+    <message>
+        <source>URL을 입력해 주세요.</source>
+        <translation>URL を入力してください。</translation>
+    </message>
+    <message>
+        <source>올바른 URL 형식이 아닙니다.
+http:// 또는 https:// 로 시작해야 합니다.</source>
+        <translation>URL の形式が正しくありません。
+http:// または https:// で始める必要があります。</translation>
+    </message>
 </context>
 <context>
     <name>ConfirmRemoveDialog</name>
@@ -537,6 +551,18 @@ AVD は Cookie をコピー・保存せず、cookies.txt を変更しません�
         <translation>一時的な問題の可能性があります。再試行ボタンでもう一度試してください。</translation>
     </message>
     <message>
+        <source>파일을 찾을 수 없음</source>
+        <translation>ファイルが見つかりません</translation>
+    </message>
+    <message>
+        <source>파일이 옮겨졌거나 삭제되었을 수 있습니다.
+
+{0}</source>
+        <translation>ファイルが移動または削除された可能性があります。
+
+{0}</translation>
+    </message>
+    <message>
         <source>준비</source>
         <translation>準備完了</translation>
     </message>
@@ -635,6 +661,18 @@ AVD は Cookie をコピー・保存せず、cookies.txt を変更しません�
     <message>
         <source>저장: {0}</source>
         <translation>保存先: {0}</translation>
+    </message>
+    <message>
+        <source>파일 삭제 실패</source>
+        <translation>ファイルを削除できません</translation>
+    </message>
+    <message>
+        <source>다음 파일을 삭제하지 못했습니다. 다른 프로그램에서 열려 있을 수 있습니다.
+
+{0}</source>
+        <translation>次のファイルを削除できませんでした。ほかのプログラムで開かれている可能性があります。
+
+{0}</translation>
     </message>
     <message>
         <source>진행 중인 다운로드를 취소하고 목록에서 제거하시겠습니까?</source>

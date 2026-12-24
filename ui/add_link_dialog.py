@@ -115,15 +115,16 @@ class AddLinkDialog(QDialog):
         url = self.input_url.text().strip()
 
         if not url:
-            QMessageBox.warning(self, "입력 오류", "URL을 입력해 주세요.")
+            QMessageBox.warning(self, translate("AddLinkDialog", "입력 오류"),
+                                translate("AddLinkDialog", "URL을 입력해 주세요."))
             return
 
         urls = extract_urls(url)
         if not urls:
             QMessageBox.warning(
-                self, "입력 오류",
-                "올바른 URL 형식이 아닙니다.\n"
-                "http:// 또는 https:// 로 시작해야 합니다."
+                self, translate("AddLinkDialog", "입력 오류"),
+                translate("AddLinkDialog", "올바른 URL 형식이 아닙니다.\n"
+                          "http:// 또는 https:// 로 시작해야 합니다.")
             )
             return
 
